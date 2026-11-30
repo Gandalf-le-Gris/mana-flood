@@ -3,12 +3,21 @@
     class="wrapper d-flex flex-column ga-8"
     :class="{ 'fade-in': fadeIn }"
   >
-    <h1
-      class="text-center beleren-small-caps text-shadow"
-      style="font-size: 3em;"
-    >
-      {{ $t('planes.next') }}
-    </h1>
+    <div class="d-flex position-relative">
+      <h1
+        class="text-center w-100 beleren-small-caps text-shadow"
+        style="font-size: 3em;"
+      >
+        {{ $t('planes.next') }}
+      </h1>
+      <text-button
+        :text="$t('shop.reroll', [game.rerolls])"
+        size="40"
+        class="reroll-btn"
+        @click="reroll"
+        :disabled="!game.rerolls"
+      />
+    </div>
     <v-row>
       <v-col
         v-for="plane in options"
@@ -31,6 +40,7 @@ import { buildPlane, planes } from '@/types/planes/planes';
 import { choice, shuffleCopy } from '@/utils/ArrayUtils';
 import { ref, type Ref } from 'vue';
 import PlanePortal from './PlanePortal.vue';
+import TextButton from './TextButton.vue';
 
 const props = withDefaults(defineProps<{
   fadeIn?: boolean,
@@ -79,9 +89,23 @@ function selectPlane(plane: string) {
   selecting.value = true;
   emits('select', plane);
 }
+
+function reroll() {
+  if (game.rerolls) {
+    game.rerolls--;
+    options.value = getOptions();
+  }
+}
 </script>
 
 <style lang="scss" scoped>
+.reroll-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .wrapper {
   position: relative;
   top: 50%;

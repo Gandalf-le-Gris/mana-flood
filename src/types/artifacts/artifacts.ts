@@ -1,6 +1,7 @@
 import { AdaptiveOmnitool } from "./AdaptiveOmnitool";
 import type { Artifact } from "./Artifact";
 import { CharcoalDiamond } from './CharcoalDiamond';
+import { ChromaticStar } from './ChromaticStar';
 import { FireDiamond } from './FireDiamond';
 import { GildedLotus } from './GildedLotus';
 import { GoblinFirebomb } from './GoblinFirebomb';
@@ -31,6 +32,7 @@ export const artifacts: typeof Artifact[] = [
   UrzasSylex,
   TheMightstoneAndWeakstone,
   GoblinFirebomb,
+  ChromaticStar,
 ];
 
 export function buildArtifact(artifact: string | Artifact): Artifact {

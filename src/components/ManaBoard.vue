@@ -386,9 +386,6 @@ async function convertOrbs(count: number, toColor: ExtendedColor, fromColor?: Ex
     });
 
     if (eligibleOrbs.length === 0) return false;
-    if (count >= 3) {
-      count += GameUtils.countEffectActive(game.value, 'shared.enhanced-conversion');
-    }
 
     const shuffled = [...eligibleOrbs].sort(() => Math.random() - 0.5);
     const selected = shuffled.slice(0, count);

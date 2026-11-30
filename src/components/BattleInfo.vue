@@ -73,9 +73,12 @@ function checkEnemiesStatus() {
 async function dealDamageToEnemy(damage: number, color: ExtendedColor, targetIndex?: number) {
   if (damage > 0) {
     const target: number = targetIndex !== undefined
-      ? targetIndex
-      : (priorities.value.length ? priorities.value[0] : enemies.value.findIndex(c => c.hp > 0));
+    ? targetIndex
+    : (priorities.value.length ? priorities.value[0] : enemies.value.findIndex(c => c.hp > 0));
     if (target !== -1 && enemies.value[target] && enemies.value[target].hp > 0) {
+      damage = Math.round(damage * (1
+        + .5 * Number(enemies.value[target].hp >= .9 * CreatureUtils.getEnemyHp(enemies.value[target])) * GameUtils.countEffectActive(game, 'team.sneak-attack')
+      ));
       CreatureUtils.visualDamage(damage, color, enemiesRefs.value[target]?.$el);
       enemies.value[target].hp = Math.max(0, enemies.value[target].hp - damage);
       if (enemies.value[target].hp <= 0) {

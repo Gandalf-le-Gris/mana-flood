@@ -1,9 +1,18 @@
 <template>
   <div>
     <div class="wrapper">
-      <h1 class="text-center beleren-small-caps">
-        {{ $t('shop.title') }}
-      </h1>
+      <div class="d-flex position-relative">
+        <h1 class="my-2 text-center w-100 beleren-small-caps">
+          {{ $t('shop.title') }}
+        </h1>
+        <text-button
+          :text="$t('shop.reroll', [game.rerolls])"
+          size="40"
+          class="reroll-btn"
+          @click="reroll"
+          :disabled="!game.rerolls"
+        />
+      </div>
       <v-row class="ma-6 shop-content">
         <template v-if="game.shopContent.creature">
           <v-col
@@ -122,6 +131,8 @@ import UiCard from './UiCard.vue';
 import type { Spell } from '@/types/spells/Spell.ts';
 import { buildSpell } from '@/types/spells/spells.ts';
 import SpellPortrait from './SpellPortrait.vue';
+import TextButton from './TextButton.vue';
+import { ShopUtils } from '@/utils/ShopUtils.ts';
 
 const game: Game = useGameStore().current!;
 
@@ -175,9 +186,23 @@ function commitTeamEdit() {
   showTeamDetail.value = false;
   emits('close');
 }
+
+function reroll() {
+  if (game.rerolls) {
+    game.rerolls--;
+    game.shopContent = ShopUtils.getShop(game);
+  }
+}
 </script>
 
 <style lang="scss" scoped>
+.reroll-btn {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .wrapper {
   user-select: none;
   touch-action: none;

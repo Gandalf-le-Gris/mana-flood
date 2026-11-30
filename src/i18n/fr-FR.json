@@ -17,7 +17,8 @@
     "heal": {
       "title": "Soin",
       "amount": "Récupérez {0}% PV"
-    }
+    },
+    "reroll": "Relancer ({0})"
   },
   "team": {
     "title": "Mon équipe",
@@ -72,7 +73,8 @@
       "gilded-lotus": "Lotus doré",
       "urza-s-sylex": "Sylex d'Urza",
       "the-mightstone-and-weakstone": "La Lithopuissance et la Lithorpeur",
-      "goblin-firebomb": "Bombe incendiaire gobeline"
+      "goblin-firebomb": "Bombe incendiaire gobeline",
+      "chromatic-star": "Étoile chromatique"
     }
   },
   "enchantments": {
@@ -81,7 +83,12 @@
       "mirari-s-wake": "Éveil du Mirari",
       "pacifism": "Pacifisme",
       "teferi-s-tutelage": "Tutelle de Téfeiri",
-      "fertile-ground": "Terrain fertile"
+      "fertile-ground": "Terrain fertile",
+      "parallel-lives": "Vies parallèles",
+      "sneak-attack": "Attaque furtive",
+      "seismic-assault": "Assaut sismique",
+      "tectonic-instability": "Instabilité tectonique",
+      "one-with-the-multiverse": "En harmonie avec le Multivers"
     }
   },
   "spells": {
@@ -122,7 +129,8 @@
       "red-hatred": "Réduit la fréquence des orbes rouges.",
       "green-hatred": "Réduit la fréquence des orbes verts.",
       "colorless-hatred": "Réduit la fréquence des orbes incolores.",
-      "enhanced-conversion": "Convertit 1 orbe supplémentaire lorsqu'au moins 3 orbes sont convertis à la fois.",
+      "enhanced-conversion": "Convertit 1 orbe supplémentaire lorsqu'au moins 3 orbes sont convertis à la fois (non cumulable).",
+      "enhanced-destruction": "Détruit 2 orbe supplémentaire lorsqu'au moins 4 orbes sont détruits à la fois (non cumulable).",
       "turn-end-destruction-white": "À la fin de chaque tour, détruit 2 orbes aléatoires non-blancs.",
       "turn-end-destruction-blue": "À la fin de chaque tour, détruit 2 orbes aléatoires non-bleus.",
       "turn-end-destruction-black": "À la fin de chaque tour, détruit 2 orbes aléatoires non-noirs.",
@@ -278,7 +286,10 @@
       "destruction-conversion": "Quand au moins 10 orbes sont détruits en évitant une couleur, convertit 3 orbes en cette couleur.",
       "spell-creature-recharge": "Quand un sort est lancé, réduit le temps de recharge d'une créature aléatoire de 3 tours.",
       "spell-artifact-recharge": "Quand un sort est lancé, réduit le temps de recharge d'un artefact aléatoire de 3 tours.",
-      "artifact-cycling": "À la fin du combat, 50% de chances de perdre l'artefact équipé et de recharger entièrement sa propre compétence."
+      "artifact-cycling": "À la fin du combat, 50% de chances de perdre l'artefact équipé et de recharger entièrement sa propre compétence.",
+      "better-creature-rewards": "Garantit une récompense de créature aléatoire améliorée après chaque combat.",
+      "sneak-attack": "Les ennemis avec au moins 90% de PV subissent 50% de dégâts supplémentaires.",
+      "extra-rerolls": "Confère une relance supplémentaire aux étages impairs et augmente la limite de relances de 5."
     }
   },
   "abilities": {
@@ -289,11 +300,13 @@
       "minor-convert-red": "Conversion mineure : rouge",
       "minor-convert-green": "Conversion mineure : vert",
       "minor-convert-colorless": "Conversion mineure : incolore",
+      "minor-convert-adaptive": "Conversion mineure : adaptation",
       "convert-white": "Conversion : blanc",
       "convert-blue": "Conversion : bleu",
       "convert-black": "Conversion : noir",
       "convert-red": "Conversion : rouge",
       "convert-green": "Conversion : vert",
+      "convert-adaptive": "Conversion : adaptation",
       "convert-colorless": "Conversion : incolore",
       "major-convert-white": "Conversion majeure : blanc",
       "major-convert-blue": "Conversion majeure : bleu",
@@ -301,6 +314,7 @@
       "major-convert-red": "Conversion majeure : rouge",
       "major-convert-green": "Conversion majeure : vert",
       "major-convert-colorless": "Conversion majeure : incolore",
+      "major-convert-adaptive": "Conversion majeure : adaptation",
       "minor-destruction-white": "Destruction mineure : blanc",
       "minor-destruction-blue": "Destruction mineure : bleu",
       "minor-destruction-black": "Destruction mineure : noir",
@@ -360,18 +374,21 @@
       "minor-convert-red": "Convertit 3 orbes aléatoires en orbes rouges.",
       "minor-convert-green": "Convertit 3 orbes aléatoires en orbes verts.",
       "minor-convert-colorless": "Convertit 3 orbes aléatoires en orbes incolores.",
+      "minor-convert-adaptive": "Convertit 3 orbes aléatoires en orbes d'une couleur définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
       "convert-white": "Convertit 6 orbes aléatoires en orbes blancs.",
       "convert-blue": "Convertit 6 orbes aléatoires en orbes bleus.",
       "convert-black": "Convertit 6 orbes aléatoires en orbes noirs.",
       "convert-red": "Convertit 6 orbes aléatoires en orbes rouges.",
       "convert-green": "Convertit 6 orbes aléatoires en orbes verts.",
       "convert-colorless": "Convertit 6 orbes aléatoires en orbes incolores.",
+      "convert-adaptive": "Convertit 6 orbes aléatoires en orbes d'une couleur définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
       "major-convert-white": "Convertit 12 orbes aléatoires en orbes blancs.",
       "major-convert-blue": "Convertit 12 orbes aléatoires en orbes bleus.",
       "major-convert-black": "Convertit 12 orbes aléatoires en orbes noirs.",
       "major-convert-red": "Convertit 12 orbes aléatoires en orbes rouges.",
       "major-convert-green": "Convertit 12 orbes aléatoires en orbes verts.",
       "major-convert-colorless": "Convertit 12 orbes aléatoires en orbes incolores.",
+      "major-convert-adaptive": "Convertit 12 orbes aléatoires en orbes d'une couleur définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
       "minor-destruction-white": "Détruit 5 orbes aléatoires non-blancs.",
       "minor-destruction-blue": "Détruit 5 orbes aléatoires non-bleus.",
       "minor-destruction-black": "Détruit 5 orbes aléatoires non-noirs.",

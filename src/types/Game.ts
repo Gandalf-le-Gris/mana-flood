@@ -22,6 +22,7 @@ export class Game {
   spells: (string | null)[] = [null, null, null];
   currentEnemies: string[] = [];
   shopContent: ShopContent = {};
+  rerolls: number = 0;
 
   killedEnemies: string[] = [];
 

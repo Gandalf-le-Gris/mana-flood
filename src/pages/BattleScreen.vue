@@ -143,6 +143,9 @@ const battleContext: BattleContext = {
   },
   async convertOrbs(count: number, toColor: ExtendedColor, fromColor?: ExtendedColor) {
     if (manaBoard.value?.isBusy() || isBattleEnding.value) return false;
+    if (count >= 3 && GameUtils.countEffectActive(game, 'shared.enhanced-conversion')) {
+      count += 1;
+    }
     const res = (await manaBoard.value?.convertOrbs(count, toColor, fromColor)) ?? false;
     await GameUtils.broadcastEvent(battleContext, EffectTrigger.CONVERSION, {
       color: toColor,
@@ -152,6 +155,9 @@ const battleContext: BattleContext = {
   },
   async destroyOrbs(count: number, avoidColor?: ExtendedColor) {
     if (manaBoard.value?.isBusy() || isBattleEnding.value) return false;
+    if (count >= 4 && GameUtils.countEffectActive(game, 'shared.enhanced-destruction')) {
+      count += 2;
+    }
     const res = (await manaBoard.value?.destroyOrbs(count, avoidColor)) ?? false;
     await GameUtils.broadcastEvent(battleContext, EffectTrigger.DESTRUCTION, {
       color: avoidColor,

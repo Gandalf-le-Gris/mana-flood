@@ -7,6 +7,19 @@ export class Rarity {
   static UNCOMMON: number = 10;
   static RARE: number = 4;
   static BOSS: number = 0;
+
+  static getHigerRarity(rarity: Rarity) {
+    switch (rarity) {
+      case Rarity.COMMON:
+        return Rarity.UNCOMMON;
+      case Rarity.UNCOMMON:
+        return Rarity.RARE;
+      case Rarity.RARE:
+        return Rarity.BOSS;
+      default:
+        return Rarity.BOSS;
+    }
+  }
 }
 
 export class Creature {

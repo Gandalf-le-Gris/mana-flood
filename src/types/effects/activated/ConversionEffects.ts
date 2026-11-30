@@ -1,6 +1,7 @@
 import { getColorName, type ExtendedColor } from '@/types/Color';
 import { ActivatedEffect } from './ActivatedEffect';
 import type { BattleContext } from '@/types/BattleContext';
+import type { EventParams } from '@/utils/GameUtils';
 
 class ConversionStrength {
   readonly value: number = 0;
@@ -29,6 +30,34 @@ class ConversionEffect extends ActivatedEffect {
   }
 }
 
+class AdaptiveConversionEffect extends ActivatedEffect {
+  readonly strength: ConversionStrength;
+
+  constructor(strength: ConversionStrength) {
+    super();
+    this.id = `${strength.name}-adaptive`;
+    this.cooldown = strength.cooldown + 1;
+    this.strength = strength;
+  }
+
+  async execute(context: BattleContext, { sourceIndex }: EventParams): Promise<boolean> {
+    switch (sourceIndex) {
+      case 0:
+        return await context.convertOrbs(this.strength.value, 'W');
+      case 1:
+        return await context.convertOrbs(this.strength.value, 'U');
+      case 2:
+        return await context.convertOrbs(this.strength.value, 'B');
+      case 3:
+        return await context.convertOrbs(this.strength.value, 'R');
+      case 4:
+        return await context.convertOrbs(this.strength.value, 'G');
+      default:
+        return false;
+    }
+  }
+}
+
 export const conversionEffects = {
   minorWhiteConversion: new ConversionEffect('W', ConversionStrength.MINOR),
   minorBlueConversion: new ConversionEffect('U', ConversionStrength.MINOR),
@@ -36,16 +65,19 @@ export const conversionEffects = {
   minorRedConversion: new ConversionEffect('R', ConversionStrength.MINOR),
   minorGreenConversion: new ConversionEffect('G', ConversionStrength.MINOR),
   minorColorlessConversion: new ConversionEffect('C', ConversionStrength.MINOR),
+  minorAdaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.MINOR),
   whiteConversion: new ConversionEffect('W', ConversionStrength.NORMAL),
   blueConversion: new ConversionEffect('U', ConversionStrength.NORMAL),
   blackConversion: new ConversionEffect('B', ConversionStrength.NORMAL),
   redConversion: new ConversionEffect('R', ConversionStrength.NORMAL),
   greenConversion: new ConversionEffect('G', ConversionStrength.NORMAL),
   colorlessConversion: new ConversionEffect('C', ConversionStrength.NORMAL),
+  adaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.NORMAL),
   majorWhiteConversion: new ConversionEffect('W', ConversionStrength.MAJOR),
   majorBlueConversion: new ConversionEffect('U', ConversionStrength.MAJOR),
   majorBlackConversion: new ConversionEffect('B', ConversionStrength.MAJOR),
   majorRedConversion: new ConversionEffect('R', ConversionStrength.MAJOR),
   majorGreenConversion: new ConversionEffect('G', ConversionStrength.MAJOR),
   majorColorlessConversion: new ConversionEffect('C', ConversionStrength.MAJOR),
+  majorAdaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.MAJOR),
 }
