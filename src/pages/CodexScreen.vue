@@ -76,7 +76,7 @@
         @click="sort.ascending = !sort.ascending"
       />
     </div>
-    <div class="list">
+    <div class="list" :class="{ enchantments: currentCategory === 'enchantment' }">
       <template v-if="currentCategory === 'creature'">
         <character-portrait
           v-for="creature in cardList"
@@ -332,6 +332,10 @@ watch(() => currentCategory.value, (newVal, oldVal) => {
   grid-template-columns: repeat(10, 160px);
   gap: 20px;
   overflow-y: auto;
+
+  &.enchantments {
+    grid-template-columns: repeat(9, 180px);
+  }
 
   > * {
     margin-left: inherit;

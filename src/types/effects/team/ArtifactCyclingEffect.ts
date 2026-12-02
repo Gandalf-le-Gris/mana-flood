@@ -9,7 +9,7 @@ class ArtifactCyclingEffect extends Effect {
   id = 'team.artifact-cycling';
 
   effect = async (context: BattleContext, { sourceIndex }: EventParams) => {
-    if (sourceIndex != undefined && Math.random() < .5) {
+    if (sourceIndex != undefined && Math.random() < .2) {
       context.game.artifacts[sourceIndex] = null;
       context.game.artifactCooldowns[sourceIndex] = 0;
       await context.rechargeCreature(sourceIndex, 9999);
