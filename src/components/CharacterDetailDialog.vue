@@ -120,13 +120,13 @@
 </template>
 
 <script setup lang="ts">
+import { useGameStore } from '@/stores/gameStore.ts';
+import { extendedColors } from '@/types/Color.ts';
 import type { Creature } from '@/types/creatures/Creature';
+import { CreatureUtils } from '@/utils/CreatureUtils.ts';
+import { computed } from 'vue';
 import CharacterPortrait from './CharacterPortrait.vue';
 import IconButton from './IconButton.vue';
-import { extendedColors } from '@/types/Color.ts';
-import { computed } from 'vue';
-import { CreatureUtils } from '@/utils/CreatureUtils.ts';
-import { useGameStore } from '@/stores/gameStore.ts';
 
 const props = withDefaults(defineProps<{
   character: Creature,

@@ -188,6 +188,12 @@ const battleContext: BattleContext = {
   async rechargeArtifact(index: number, turns: number) {
     await battleInfo.value?.rechargeArtifact(index, turns);
   },
+  async delayEnemy(turns: number, targetIndex?: number) {
+    await battleInfo.value?.delayEnemy(turns, targetIndex);
+  },
+  async delayAllEnemies(turns: number) {
+    await battleInfo.value?.delayAllEnemies(turns);
+  },
   canAct() {
     return !(manaBoard.value?.isBusy() || isBattleEnding.value || isActionBusy.value);
   },

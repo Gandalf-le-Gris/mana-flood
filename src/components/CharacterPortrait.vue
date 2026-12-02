@@ -53,6 +53,12 @@
           />
         </div>
       </div>
+      <card-rarity-icon
+        v-if="character"
+        :card="character"
+        :size="size / 8"
+        class="rarity"
+      />
     </div>
     <character-detail-dialog
       v-if="character"
@@ -67,6 +73,7 @@
 import type { Creature } from '@/types/creatures/Creature';
 import { computed, onBeforeUnmount, ref, type Ref } from 'vue';
 import CharacterDetailDialog from './CharacterDetailDialog.vue';
+import CardRarityIcon from './CardRarityIcon.vue';
 
 const props = withDefaults(defineProps<{
   character: Creature | null,
@@ -328,5 +335,13 @@ defineExpose({
     opacity: 0;
     transform: scale(0.85);
   }
+}
+
+.rarity {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%);
+  z-index: 2;
 }
 </style>

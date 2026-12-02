@@ -18,11 +18,22 @@
       "title": "Soin",
       "amount": "Récupérez {0}% PV"
     },
+    "rerolls": {
+      "title": "Pari",
+      "text": "Gagnez 2 relances"
+    },
     "reroll": "Relancer ({0})"
   },
   "team": {
     "title": "Mon équipe",
     "new": "Nouvelle carte"
+  },
+  "rarity": {
+    "common": "Commun",
+    "uncommon": "Peu commun",
+    "rare": "Rare",
+    "boss": "Boss",
+    "token": "Jeton"
   },
   "creatures": {
     "one": "Créature",
@@ -100,7 +111,9 @@
       "dark-ritual": "Messe noire",
       "giant-growth": "Croissance gigantesque",
       "nature-s-lore": "Sapience naturaliste",
-      "teferi-s-protection": "Protection de Téfeiri"
+      "teferi-s-protection": "Protection de Téfeiri",
+      "decimate": "Décimation",
+      "time-stretch": "Étirement temporel"
     }
   },
   "planes": {
@@ -268,7 +281,7 @@
       "hatred-affinity-anthem-TEAM-green": "Réduit l'affinité au vert de toute l'équipe de 10.",
       "hatred-affinity-anthem-TEAM-colorless": "Réduit l'affinité à l'incolore de toute l'équipe de 10.",
       "hatred-affinity-anthem-TEAM-all": "Réduit toutes les affinités de toute l'équipe de 3.",
-      "minor-delay": "Ralentit les ennemis faibles de 1 tour au début du combat.",
+      "minor-delay": "Ralentit les ennemis communs de 1 tour au début du combat.",
       "delay": "Ralentit la plupart des enenmis de 1 tour au début du combat.",
       "major-delay": "Ralentit les ennemis non-boss de 1 tour au début du combat."
     },
@@ -379,7 +392,9 @@
       "annihilate": "Annihilation",
       "detonate": "Détonation",
       "cataclysm": "Cataclysme",
-      "prepare": "Préparation"
+      "prepare": "Préparation",
+      "time-walk": "Marche temporelle",
+      "time-warp": "Distorsion temporelle"
     },
     "description": {
       "minor-convert-white": "Convertit 3 orbes aléatoires en orbes blancs.",
@@ -461,7 +476,9 @@
       "annihilate": "Détruit tous les orbes.",
       "detonate": "Se détruit pour détruire tous les orbes.",
       "cataclysm": "Se détruit pour détruire tous les orbes et infliger 1000 dégâts à tous les ennemis.",
-      "prepare": "Ajoute 3 relances."
+      "prepare": "Ajoute 3 relances.",
+      "time-walk": "Ralentit tous les ennemis de 2 tours.",
+      "time-warp": "Ralentit tous les ennemis de 3 tours."
     }
   },
   "results": {

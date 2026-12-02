@@ -9,6 +9,7 @@
           class="d-flex justify-center position-relative"
         >
           <enemy-frame
+            :ref="(el) => setEnemyFrameRef(el, index)"
             :enemy
             :priority="priorities.indexOf(index)"
             @click="targetEnemy(index)"
@@ -43,7 +44,12 @@ const emit = defineEmits(['battle-end', 'check-victory']);
 
 const enemies = ref<Creature[]>([]);
 const enemiesRefs = ref<InstanceType<typeof EnemyFrame>[]>([]);
+const enemyFrameRefs = ref<(InstanceType<typeof EnemyFrame> | null)[]>([]);
 const teamInfo = ref<InstanceType<typeof TeamInfo> | null>(null);
+
+function setEnemyFrameRef(el: any, index: number) {
+  enemyFrameRefs.value[index] = el;
+}
 
 const priorities = ref<number[]>([]);
 
@@ -118,6 +124,22 @@ async function rechargeArtifact(index: number, turns: number) {
   await teamInfo.value?.rechargeArtifact(index, turns);
 }
 
+async function delayEnemy(turns: number, targetIndex?: number) {
+  const target: number = targetIndex !== undefined
+    ? targetIndex
+    : (priorities.value.length ? priorities.value[0] : enemies.value.findIndex(c => c.hp > 0));
+  if (target !== -1 && enemies.value[target] && enemies.value[target].hp > 0) {
+    enemies.value[target].timer = Math.max(1, enemies.value[target].timer + turns);
+    await enemyFrameRefs.value[target]?.triggerDelay();
+  }
+}
+
+async function delayAllEnemies(turns: number) {
+  await Promise.all(
+    enemies.value.map((enemy, i) => enemy.hp > 0 ? delayEnemy(turns, i) : Promise.resolve())
+  );
+}
+
 async function enemyTurn() {
   for (const enemy of enemies.value) {
     if (enemy.hp > 0) {
@@ -141,6 +163,8 @@ defineExpose({
   hasAliveEnemies,
   rechargeCreature,
   rechargeArtifact,
+  delayEnemy,
+  delayAllEnemies,
 });
 
 async function rebuildEnemies() {

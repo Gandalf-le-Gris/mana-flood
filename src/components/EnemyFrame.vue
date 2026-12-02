@@ -51,6 +51,19 @@
         <span class="beleren">{{ priority + 1 }}</span>
       </div>
       <div
+        v-if="isDelaying"
+        :key="delayKey"
+        class="delay-overlay"
+      >
+        <div class="delay-halo">
+          <v-icon
+            icon="mtg:stopwatch"
+            :size="delayIconSize"
+            class="delay-icon"
+          />
+        </div>
+      </div>
+      <div
         v-if="isBoss"
         class="boss-icon"
       >
@@ -60,6 +73,12 @@
           size="40"
         />
       </div>
+      <card-rarity-icon
+        v-else
+        :card="enemy"
+        :size="24"
+        class="rarity"
+      />
     </div>
     <character-detail-dialog
       v-model="showDetail"
@@ -75,8 +94,9 @@ import { useGameStore } from '@/stores/gameStore.ts';
 import { Creature } from '@/types/creatures/Creature';
 import type { Game } from '@/types/Game.ts';
 import { CreatureUtils } from '@/utils/CreatureUtils.ts';
-import { computed, ref, type Ref } from 'vue';
+import { computed, onBeforeUnmount, ref, type Ref } from 'vue';
 import CharacterDetailDialog from './CharacterDetailDialog.vue';
+import CardRarityIcon from './CardRarityIcon.vue';
 
 const props = defineProps<{
   enemy: Creature,
@@ -111,7 +131,39 @@ const skullColor = computed(() => {
     default:
       return 'rgb(var(--v-theme-WUBRG-light))'
   }
-})
+});
+
+const isDelaying = ref(false);
+const delayKey = ref(0);
+const delayIconSize = 110;
+let delayTimer: ReturnType<typeof setTimeout> | null = null;
+
+function triggerDelay(): Promise<void> {
+  if (delayTimer) {
+    clearTimeout(delayTimer);
+    delayTimer = null;
+  }
+  delayKey.value++;
+  isDelaying.value = true;
+  return new Promise(resolve => {
+    delayTimer = setTimeout(() => {
+      isDelaying.value = false;
+      delayTimer = null;
+      resolve();
+    }, 750);
+  });
+}
+
+onBeforeUnmount(() => {
+  if (delayTimer) {
+    clearTimeout(delayTimer);
+    delayTimer = null;
+  }
+});
+
+defineExpose({
+  triggerDelay,
+});
 </script>
 
 <style lang="scss" scoped>
@@ -217,5 +269,67 @@ const skullColor = computed(() => {
   left: 50%;
   transform: translateX(-50%);
   z-index: 9999;
+}
+
+.rarity {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%);
+  z-index: 2;
+}
+
+.delay-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+  animation: delay-animation 750ms ease-in-out forwards;
+}
+
+.delay-halo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 15, 28, 0.7) 0%, rgba(10, 15, 28, 0.4) 45%, transparent 70%);
+  padding: 16px;
+}
+
+.delay-icon {
+  color: #29b6f6;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.95))
+          drop-shadow(0 0 5px rgba(0, 0, 0, 0.85))
+          drop-shadow(0 0 10px rgba(41, 182, 246, 0.9))
+          drop-shadow(0 0 18px rgba(41, 182, 246, 0.6));
+}
+
+@keyframes delay-animation {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
 }
 </style>

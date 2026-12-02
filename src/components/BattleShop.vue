@@ -90,6 +90,25 @@
             />
           </v-col>
         </template>
+        <template v-if="game.shopContent.rerolls">
+          <v-col
+            class="d-flex flex-column ma-auto hover-scale"
+            @click="addRerolls"
+          >
+            <ui-card src="ui/reroll.jpg" :size="200" />
+            <h2 class="mt-3 mb-0 text-center">{{ $t('shop.rerolls.title') }}</h2>
+            <h3 class="my-0 text-center">{{ $t('shop.rerolls.text') }}</h3>
+          </v-col>
+          <v-col cols="auto">
+            <v-divider
+              vertical
+              opacity=".7"
+              thickness="3"
+              gradient
+              class="h-100"
+            />
+          </v-col>
+        </template>
         <v-col
           class="d-flex flex-column ma-auto hover-scale"
           @click="healTeam"
@@ -179,6 +198,11 @@ function addSpell(spell: Spell) {
 function healTeam() {
   const maxHp: number = GameUtils.getTotalHp(game);
   game.hp = Math.min(maxHp, game.hp + .1 * maxHp);
+  emits('close');
+}
+
+function addRerolls() {
+  game.rerolls = Math.min(GameUtils.getMaxRerolls(game), game.rerolls + 2);
   emits('close');
 }
 

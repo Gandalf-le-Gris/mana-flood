@@ -5,6 +5,7 @@ export interface ShopContent {
   artifact?: string,
   enchantment?: string,
   spell?: string,
+  rerolls?: boolean,
 }
 
 export class Game {
@@ -12,7 +13,7 @@ export class Game {
   lastUpdated: number = Date.now();
   current: boolean = true;
 
-  floor: number = 0;
+  floor: number = 6;
   plane: string = basePlanes[0];
   team: (string | null)[] = baseCreatures;
   cooldowns: number[] = [0, 0, 0, 0, 0];

@@ -62,6 +62,8 @@ import Enchantment from './Enchantment.vue';
 import Spell from './Spell.vue';
 import Stopwatch from './Stopwatch.vue';
 import Reroll from './Reroll.vue';
+import GemDiamond from './GemDiamond.vue';
+import Death from './Death.vue';
 
 const customSvgNameToComponent: any = {
   B,
@@ -126,6 +128,8 @@ const customSvgNameToComponent: any = {
   boss: Boss,
   stopwatch: Stopwatch,
   reroll: Reroll,
+  'gem-diamond': GemDiamond,
+  death: Death,
 };
 
 export function iconExists(icon: string) {

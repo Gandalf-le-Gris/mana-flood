@@ -16,6 +16,8 @@ export interface BattleContext {
 
   rechargeCreature(index: number, turns: number): Promise<void>;
   rechargeArtifact(index: number, turns: number): Promise<void>;
+  delayEnemy(turns: number, targetIndex?: number): Promise<void>;
+  delayAllEnemies(turns: number): Promise<void>;
 
   canAct(): boolean;
   setBusy(busy: boolean): void;

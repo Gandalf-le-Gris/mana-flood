@@ -42,6 +42,12 @@
           />
         </div>
       </div>
+      <card-rarity-icon
+        v-if="artifact"
+        :card="artifact"
+        :size="size / 8"
+        class="rarity"
+      />
     </div>
     <artifact-detail-dialog
       v-if="artifact"
@@ -55,6 +61,7 @@
 import type { Artifact } from '@/types/artifacts/Artifact';
 import { computed, onBeforeUnmount, ref, type Ref } from 'vue';
 import ArtifactDetailDialog from './ArtifactDetailDialog.vue';
+import CardRarityIcon from './CardRarityIcon.vue';
 
 const props = withDefaults(defineProps<{
   artifact: Artifact | null,
@@ -313,5 +320,13 @@ defineExpose({
     opacity: 0;
     transform: scale(0.85);
   }
+}
+
+.rarity {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%);
+  z-index: 2;
 }
 </style>

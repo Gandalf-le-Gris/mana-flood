@@ -28,7 +28,11 @@ const theme = {
     'B-light': '#afa8a8',
     'R-light': '#f2c5b2',
     'G-light': '#d0e0d6',
-    'WUBRG-light': '#f2ecd6'
+    'WUBRG-light': '#f2ecd6',
+    common: '#222222',
+    uncommon: '#c3d3ef',
+    rare: '#d6bb7a',
+    boss: '#cf642d'
   }
 }
 

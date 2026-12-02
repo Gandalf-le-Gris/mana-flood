@@ -17,6 +17,12 @@
         v-else
         class="masked background"
       ></div>
+      <card-rarity-icon
+        v-if="enchantment"
+        :card="enchantment"
+        :size="size / 8.5"
+        class="rarity"
+      />
     </div>
     <enchantment-detail-dialog
       v-if="enchantment"
@@ -30,6 +36,7 @@
 import type { Enchantment } from '@/types/enchantments/Enchantment';
 import { computed, ref, type Ref } from 'vue';
 import EnchantmentDetailDialog from './EnchantmentDetailDialog.vue';
+import CardRarityIcon from './CardRarityIcon.vue';
 
 const props = withDefaults(defineProps<{
   enchantment: Enchantment | null,
@@ -115,5 +122,13 @@ const frameColor = computed(() => {
   height: 100%;
   width: 100%;
   background: #000a;
+}
+
+.rarity {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%);
+  z-index: 2;
 }
 </style>

@@ -37,6 +37,10 @@ export class ShopUtils {
       }
       shopContent.creature = CreatureUtils.getRandomCreature(game.plane, targetRarity);
     }
+
+    if (Object.values(shopContent).filter(v => v).length < 2)
+      shopContent.rerolls = true;
+
     return shopContent;
   }
 }

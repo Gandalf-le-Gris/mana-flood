@@ -18,6 +18,12 @@
         v-else
         class="masked background"
       ></div>
+      <card-rarity-icon
+        v-if="spell"
+        :card="spell"
+        :size="size / 8"
+        class="rarity"
+      />
     </div>
     <spell-detail-dialog
       v-if="spell"
@@ -31,6 +37,7 @@
 import type { Spell } from '@/types/spells/Spell';
 import { computed, ref, type Ref } from 'vue';
 import SpellDetailDialog from './SpellDetailDialog.vue';
+import CardRarityIcon from './CardRarityIcon.vue';
 
 const props = withDefaults(defineProps<{
   spell: Spell | null,
@@ -170,5 +177,13 @@ const ready = computed(() => props.isReady === true);
   height: 100%;
   width: 100%;
   background: #000a;
+}
+
+.rarity {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%);
+  z-index: 2;
 }
 </style>
