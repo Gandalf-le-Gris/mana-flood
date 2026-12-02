@@ -58,9 +58,13 @@ export class GameUtils {
   static async nextFloor(game: Game) {
     await sleep(500);
     if (game.floor % 2 === 0 || this.countEffectActive(game, 'team.extra-rerolls')) {
-      game.rerolls = Math.min(5 + 5 * this.countEffectActive(game, 'team.extra-rerolls'), game.rerolls + 1);
+      game.rerolls = Math.min(this.getMaxRerolls(game), game.rerolls + 1);
     }
     GameUtils.populateFloor(game);
+  }
+
+  static getMaxRerolls(game: Game) {
+    return 5 + 5 * this.countEffectActive(game, 'team.extra-rerolls');
   }
 
   static getTotalHp(game: Game) {

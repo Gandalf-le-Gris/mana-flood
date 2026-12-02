@@ -61,6 +61,7 @@ import Boss from './Boss.vue';
 import Enchantment from './Enchantment.vue';
 import Spell from './Spell.vue';
 import Stopwatch from './Stopwatch.vue';
+import Reroll from './Reroll.vue';
 
 const customSvgNameToComponent: any = {
   B,
@@ -124,6 +125,7 @@ const customSvgNameToComponent: any = {
   'keyword-Vigilance': KeywordVigilance,
   boss: Boss,
   stopwatch: Stopwatch,
+  reroll: Reroll,
 };
 
 export function iconExists(icon: string) {

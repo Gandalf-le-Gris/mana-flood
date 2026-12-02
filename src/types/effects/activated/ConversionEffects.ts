@@ -2,6 +2,7 @@ import { getColorName, type ExtendedColor } from '@/types/Color';
 import { ActivatedEffect } from './ActivatedEffect';
 import type { BattleContext } from '@/types/BattleContext';
 import type { EventParams } from '@/utils/GameUtils';
+import { CreatureUtils } from '@/utils/CreatureUtils';
 
 class ConversionStrength {
   readonly value: number = 0;
@@ -58,6 +59,21 @@ class AdaptiveConversionEffect extends ActivatedEffect {
   }
 }
 
+class SmartConversionEffect extends ActivatedEffect {
+  readonly strength: ConversionStrength;
+
+  constructor(strength: ConversionStrength) {
+    super();
+    this.id = `${strength.name}-smart`;
+    this.cooldown = strength.cooldown + 1;
+    this.strength = strength;
+  }
+
+  async execute(context: BattleContext): Promise<boolean> {
+    return await context.convertOrbs(this.strength.value, CreatureUtils.getBestEffectiveTeamAffinity(context.game));
+  }
+}
+
 export const conversionEffects = {
   minorWhiteConversion: new ConversionEffect('W', ConversionStrength.MINOR),
   minorBlueConversion: new ConversionEffect('U', ConversionStrength.MINOR),
@@ -66,6 +82,7 @@ export const conversionEffects = {
   minorGreenConversion: new ConversionEffect('G', ConversionStrength.MINOR),
   minorColorlessConversion: new ConversionEffect('C', ConversionStrength.MINOR),
   minorAdaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.MINOR),
+  minorSmartConversion: new SmartConversionEffect(ConversionStrength.MINOR),
   whiteConversion: new ConversionEffect('W', ConversionStrength.NORMAL),
   blueConversion: new ConversionEffect('U', ConversionStrength.NORMAL),
   blackConversion: new ConversionEffect('B', ConversionStrength.NORMAL),
@@ -73,6 +90,7 @@ export const conversionEffects = {
   greenConversion: new ConversionEffect('G', ConversionStrength.NORMAL),
   colorlessConversion: new ConversionEffect('C', ConversionStrength.NORMAL),
   adaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.NORMAL),
+  smartConversion: new SmartConversionEffect(ConversionStrength.NORMAL),
   majorWhiteConversion: new ConversionEffect('W', ConversionStrength.MAJOR),
   majorBlueConversion: new ConversionEffect('U', ConversionStrength.MAJOR),
   majorBlackConversion: new ConversionEffect('B', ConversionStrength.MAJOR),
@@ -80,4 +98,5 @@ export const conversionEffects = {
   majorGreenConversion: new ConversionEffect('G', ConversionStrength.MAJOR),
   majorColorlessConversion: new ConversionEffect('C', ConversionStrength.MAJOR),
   majorAdaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.MAJOR),
+  majoSmartConversion: new SmartConversionEffect(ConversionStrength.MAJOR),
 }

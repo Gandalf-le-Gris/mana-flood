@@ -1,7 +1,7 @@
 import type { ExtendedColor } from "@/types/Color";
 import { Creature, Rarity } from "@/types/creatures/Creature";
 import { buildCreature, creatures } from "@/types/creatures/creatures";
-import { shuffle } from "./ArrayUtils";
+import { shuffle, shuffleCopy } from "./ArrayUtils";
 import { PoolUtils } from "./PoolUtils";
 import type { Game } from '@/types/Game';
 import { buildArtifact } from '@/types/artifacts/artifacts';
@@ -65,7 +65,7 @@ export class CreatureUtils {
     for (const e of game.currentEnemies.map(e => buildCreature(e))) {
       for (const effect of e.enemyEffects) {
         if (effect.affinityModifier && (!effect.activeCondition || effect.activeCondition(game))) {
-          res = mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 0));
+          res = this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 0));
         }
       }
     }
@@ -74,10 +74,10 @@ export class CreatureUtils {
         for (const effect of buildCreature(game.team[i]!).teamEffects) {
           if (effect.affinityModifier && (!effect.activeCondition || effect.activeCondition(game))) {
             res = Math.abs(index - i) === 0
-              ? mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 0))
+              ? this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 0))
               : Math.abs(index - i) === 1
-                ? mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 1))
-                : mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 2));
+                ? this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 1))
+                : this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 2));
           }
         }
       }
@@ -87,10 +87,10 @@ export class CreatureUtils {
         for (const effect of buildArtifact(game.artifacts[i]!).teamEffects) {
           if (effect.affinityModifier && (!effect.activeCondition || effect.activeCondition(game))) {
             res = Math.abs(index - i) === 0
-              ? mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 0))
+              ? this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 0))
               : Math.abs(index - i) === 1
-                ? mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 1))
-                : mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 2));
+                ? this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 1))
+                : this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 2));
           }
         }
       }
@@ -100,10 +100,10 @@ export class CreatureUtils {
         for (const effect of buildEnchantment(game.enchantments[i]!).teamEffects) {
           if (effect.affinityModifier && (!effect.activeCondition || effect.activeCondition(game))) {
             res = Math.abs(index - i) === 0
-              ? mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 0))
+              ? this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 0))
               : Math.abs(index - i) === 1
-                ? mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 1))
-                : mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 2));
+                ? this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 1))
+                : this.mergeAffinities(res, getAffinityForDistance(effect.affinityModifier, 2));
           }
         }
       }
@@ -128,16 +128,30 @@ export class CreatureUtils {
         C: a.C?.[dist] ?? 0,
       }
     }
+  }
 
-    function mergeAffinities(a: Record<ExtendedColor, number>, b: Record<ExtendedColor, number>): Record<ExtendedColor, number> {
-      return {
-        W: a.W + b.W,
-        U: a.U + b.U,
-        B: a.B + b.B,
-        R: a.R + b.R,
-        G: a.G + b.G,
-        C: a.C + b.C,
-      }
+  static getEffectiveTeamAffinity(game: Game): Record<ExtendedColor, number> {
+    const blankAffinity = { W: 0, U: 0, B: 0, R: 0, G: 0, C: 0 };
+    return game.team
+      .map((c, i) => c ? this.getEffectiveAffinities(buildCreature(c), i, game) : blankAffinity)
+      .reduce(this.mergeAffinities, blankAffinity);
+  }
+
+  static getBestEffectiveTeamAffinity(game: Game): ExtendedColor {
+    return Object.entries(this.getEffectiveTeamAffinity(game))
+      .sort(() => .5 - Math.random())
+      .sort(([c1, v1], [c2, v2]) => v2 - v1)
+      [0][0] as ExtendedColor;
+  }
+
+  private static mergeAffinities(a: Record<ExtendedColor, number>, b: Record<ExtendedColor, number>): Record<ExtendedColor, number> {
+    return {
+      W: a.W + b.W,
+      U: a.U + b.U,
+      B: a.B + b.B,
+      R: a.R + b.R,
+      G: a.G + b.G,
+      C: a.C + b.C,
     }
   }
 

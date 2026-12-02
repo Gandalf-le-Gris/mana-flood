@@ -27,8 +27,18 @@ class HealingEffect extends ActivatedEffect {
   }
 }
 
+class FullHealEffect extends ActivatedEffect {
+  id = 'full-heal';
+  cooldown = 12;
+  async execute(context: BattleContext): Promise<boolean> {
+    await context.healTeam(9999);
+    return true;
+  }
+}
+
 export const healingEffects = {
   minorHealing: new HealingEffect(HealingStrength.MINOR),
   healing: new HealingEffect(HealingStrength.NORMAL),
   majorHealing: new HealingEffect(HealingStrength.MAJOR),
+  fullHeal: new FullHealEffect(),
 }

@@ -7,8 +7,21 @@
         :style="{ backgroundImage }"
       />
     </transition>
-    <div class="general-info beleren-small-caps">
-      {{ $t(`planes.name.${buildPlane(game.plane).name}`) }}<span v-if=game.floor> - {{ game.floor }}</span>
+    <div class="general-info beleren-small-caps d-flex">
+      {{ $t(`planes.name.${buildPlane(game.plane).name}`) }}<template v-if=game.floor> - {{ game.floor }}</template>
+      <v-divider
+        vertical
+        thickness="2"
+        opacity="1"
+        class="mx-8"
+      />
+      {{ game.rerolls }}
+      <v-icon
+        icon="mtg:reroll"
+        size="xs"
+        class="ml-1 icon-shadow"
+        style="margin-top: -2px"
+      />
     </div>
     <battle-info
       ref="battleInfo"

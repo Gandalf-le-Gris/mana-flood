@@ -14,11 +14,11 @@ class DestructionStrength {
 
 class DestructionEffect extends ActivatedEffect {
   readonly strength: DestructionStrength;
-  readonly color: ExtendedColor;
+  readonly color: ExtendedColor | undefined;
 
-  constructor(color: ExtendedColor, strength: DestructionStrength) {
+  constructor(color: ExtendedColor | undefined, strength: DestructionStrength) {
     super();
-    this.id = `${strength.name}-${getColorName(color)}`;
+    this.id = `${strength.name}-${color ? getColorName(color) : 'any'}`;
     this.cooldown = strength.cooldown;
     this.strength = strength;
     this.color = color;
@@ -36,16 +36,19 @@ export const destructionEffects = {
   minorRedDestruction: new DestructionEffect('R', DestructionStrength.MINOR),
   minorGreenDestruction: new DestructionEffect('G', DestructionStrength.MINOR),
   minorColorlessDestruction: new DestructionEffect('C', DestructionStrength.MINOR),
+  minorDestruction: new DestructionEffect(undefined, DestructionStrength.MINOR),
   whiteDestruction: new DestructionEffect('W', DestructionStrength.NORMAL),
   blueDestruction: new DestructionEffect('U', DestructionStrength.NORMAL),
   blackDestruction: new DestructionEffect('B', DestructionStrength.NORMAL),
   redDestruction: new DestructionEffect('R', DestructionStrength.NORMAL),
   greenDestruction: new DestructionEffect('G', DestructionStrength.NORMAL),
   colorlessDestruction: new DestructionEffect('C', DestructionStrength.NORMAL),
+  destruction: new DestructionEffect(undefined, DestructionStrength.NORMAL),
   majorWhiteDestruction: new DestructionEffect('W', DestructionStrength.MAJOR),
   majorBlueDestruction: new DestructionEffect('U', DestructionStrength.MAJOR),
   majorBlackDestruction: new DestructionEffect('B', DestructionStrength.MAJOR),
   majorRedDestruction: new DestructionEffect('R', DestructionStrength.MAJOR),
   majorGreenDestruction: new DestructionEffect('G', DestructionStrength.MAJOR),
   majorColorlessDestruction: new DestructionEffect('C', DestructionStrength.MAJOR),
+  majorDestruction: new DestructionEffect(undefined, DestructionStrength.MAJOR),
 }

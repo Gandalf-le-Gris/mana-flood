@@ -92,6 +92,10 @@ img.icon {
   text-shadow: black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px
 }
 
+.icon-shadow {
+  filter: drop-shadow(0 0 1px black) drop-shadow(0 0 1px black) drop-shadow(0 0 1px black);
+}
+
 .large-input .v-field__input {
   font-size: 1.25rem;
 }
