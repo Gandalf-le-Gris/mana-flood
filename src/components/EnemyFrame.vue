@@ -64,6 +64,19 @@
         </div>
       </div>
       <div
+        v-if="isExecuting"
+        :key="executeKey"
+        class="execute-overlay"
+      >
+        <div class="execute-halo">
+          <v-icon
+            icon="mtg:death"
+            :size="delayIconSize"
+            class="execute-icon"
+          />
+        </div>
+      </div>
+      <div
         v-if="isBoss"
         class="boss-icon"
       >
@@ -138,6 +151,10 @@ const delayKey = ref(0);
 const delayIconSize = 110;
 let delayTimer: ReturnType<typeof setTimeout> | null = null;
 
+const isExecuting = ref(false);
+const executeKey = ref(0);
+let executeTimer: ReturnType<typeof setTimeout> | null = null;
+
 function triggerDelay(): Promise<void> {
   if (delayTimer) {
     clearTimeout(delayTimer);
@@ -154,15 +171,36 @@ function triggerDelay(): Promise<void> {
   });
 }
 
+function triggerExecute(): Promise<void> {
+  if (executeTimer) {
+    clearTimeout(executeTimer);
+    executeTimer = null;
+  }
+  executeKey.value++;
+  isExecuting.value = true;
+  return new Promise(resolve => {
+    executeTimer = setTimeout(() => {
+      isExecuting.value = false;
+      executeTimer = null;
+      resolve();
+    }, 750);
+  });
+}
+
 onBeforeUnmount(() => {
   if (delayTimer) {
     clearTimeout(delayTimer);
     delayTimer = null;
   }
+  if (executeTimer) {
+    clearTimeout(executeTimer);
+    executeTimer = null;
+  }
 });
 
 defineExpose({
   triggerDelay,
+  triggerExecute,
 });
 </script>
 
@@ -279,7 +317,8 @@ defineExpose({
   z-index: 2;
 }
 
-.delay-overlay {
+.delay-overlay,
+.execute-overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -302,12 +341,29 @@ defineExpose({
   padding: 16px;
 }
 
+.execute-halo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(28, 10, 12, 0.7) 0%, rgba(28, 10, 12, 0.4) 45%, transparent 70%);
+  padding: 16px;
+}
+
 .delay-icon {
   color: #29b6f6;
   filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.95))
           drop-shadow(0 0 5px rgba(0, 0, 0, 0.85))
           drop-shadow(0 0 10px rgba(41, 182, 246, 0.9))
           drop-shadow(0 0 18px rgba(41, 182, 246, 0.6));
+}
+
+.execute-icon {
+  color: #ef5350;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.95))
+          drop-shadow(0 0 5px rgba(0, 0, 0, 0.85))
+          drop-shadow(0 0 10px rgba(239, 83, 80, 0.9))
+          drop-shadow(0 0 18px rgba(239, 83, 80, 0.6));
 }
 
 @keyframes delay-animation {

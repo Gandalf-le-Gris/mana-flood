@@ -1,0 +1,35 @@
+import type { BattleContext } from "@/types/BattleContext";
+import { ActivatedEffect } from "./ActivatedEffect";
+import { Rarity } from '@/types/creatures/Creature';
+
+class ExecuteStrength {
+  readonly value: Rarity = Rarity.COMMON;
+  readonly name: string = "";
+  readonly cooldown: number = 1;
+
+  static MINOR: ExecuteStrength = { value: Rarity.COMMON, name: 'murder', cooldown: 12 };
+  static NORMAL: ExecuteStrength = { value: Rarity.RARE, name: 'assassination', cooldown: 20 };
+  static MAJOR: ExecuteStrength = { value: Rarity.BOSS, name: 'execution', cooldown: 30 };
+}
+
+class ExecutionEffect extends ActivatedEffect {
+  readonly strength: ExecuteStrength;
+
+  constructor(strength: ExecuteStrength) {
+    super();
+    this.id = strength.name;
+    this.cooldown = strength.cooldown;
+    this.strength = strength;
+  }
+
+  async execute(context: BattleContext): Promise<boolean> {
+    await context.executeEnemy(this.strength.value);
+    return true;
+  }
+}
+
+export const executionEffects = {
+  murder: new ExecutionEffect(ExecuteStrength.MINOR),
+  assassination: new ExecutionEffect(ExecuteStrength.NORMAL),
+  execution: new ExecutionEffect(ExecuteStrength.MAJOR),
+}

@@ -26,7 +26,7 @@
 import EnemyFrame from './EnemyFrame.vue';
 import TeamInfo from './TeamInfo.vue';
 import { useGameStore } from '@/stores/gameStore';
-import type { BattleContext } from '@/types/BattleContext.ts';
+import type { BattleContext, HealAmount } from '@/types/BattleContext.ts';
 import type { ExtendedColor } from '@/types/Color';
 import { Creature, Rarity } from '@/types/creatures/Creature';
 import { buildCreature } from '@/types/creatures/creatures';
@@ -96,6 +96,12 @@ async function dealDamageToEnemy(damage: number, color: ExtendedColor, targetInd
         game.killedEnemies.push(name);
         checkEnemiesStatus();
       }
+      if (battleContext) {
+        await GameUtils.broadcastEvent(battleContext, EffectTrigger.DAMAGE_DEALT, {
+          amount: damage,
+          color
+        });
+      }
     }
   }
 }
@@ -140,6 +146,69 @@ async function delayAllEnemies(turns: number) {
   );
 }
 
+function isEligibleForExecution(enemy: Creature, maxRarity?: Rarity): boolean {
+  return enemy.hp > 0 && (maxRarity === undefined || Number(CreatureUtils.getRarity(enemy)) >= Number(maxRarity));
+}
+
+function findExecutionTarget(maxRarity?: Rarity, targetIndex?: number): number {
+  if (targetIndex !== undefined) {
+    return targetIndex;
+  }
+  const priorityTarget = priorities.value.find(i => enemies.value[i] && isEligibleForExecution(enemies.value[i], maxRarity));
+  if (priorityTarget !== undefined) {
+    return priorityTarget;
+  }
+  return enemies.value.findIndex(e => isEligibleForExecution(e, maxRarity));
+}
+
+async function executeEnemy(maxRarity?: Rarity, targetIndex?: number) {
+  const target: number = findExecutionTarget(maxRarity, targetIndex);
+  if (target !== -1 && enemies.value[target] && isEligibleForExecution(enemies.value[target], maxRarity)) {
+    await enemyFrameRefs.value[target]?.triggerExecute();
+    if (enemies.value[target] && enemies.value[target].hp > 0) {
+      enemies.value[target].hp = 0;
+      const i = priorities.value.indexOf(target);
+      if (i !== -1) {
+        priorities.value.splice(i, 1);
+      }
+      const currentIndex = game.currentEnemies.indexOf(enemies.value[target].name);
+      if (currentIndex !== -1) {
+        const [name] = game.currentEnemies.splice(currentIndex, 1);
+        game.killedEnemies.push(name);
+      }
+      checkEnemiesStatus();
+    }
+  }
+}
+
+async function executeAllEnemies(maxRarity?: Rarity) {
+  await Promise.all(
+    enemies.value.map((enemy, i) => isEligibleForExecution(enemy, maxRarity) ? executeEnemy(maxRarity, i) : Promise.resolve())
+  );
+}
+
+async function healEnemy(amount: HealAmount, targetIndex?: number) {
+  const target: number = targetIndex !== undefined
+    ? targetIndex
+    : (priorities.value.length ? priorities.value[0] : enemies.value.findIndex(c => c.hp > 0));
+  if (target !== -1 && enemies.value[target] && enemies.value[target].hp > 0) {
+    const maxHp = CreatureUtils.getEnemyHp(enemies.value[target], game);
+    const healAmount = typeof amount === 'string'
+      ? Math.round(maxHp * parseFloat(amount) / 100)
+      : amount;
+    if (healAmount > 0) {
+      enemies.value[target].hp = Math.min(maxHp, enemies.value[target].hp + healAmount);
+      CreatureUtils.visualDamage(healAmount, 'G', enemiesRefs.value[target]?.$el);
+    }
+  }
+}
+
+async function healAllEnemies(amount: HealAmount) {
+  await Promise.all(
+    enemies.value.map((enemy, i) => enemy.hp > 0 ? healEnemy(amount, i) : Promise.resolve())
+  );
+}
+
 async function enemyTurn() {
   for (const enemy of enemies.value) {
     if (enemy.hp > 0) {
@@ -165,6 +234,10 @@ defineExpose({
   rechargeArtifact,
   delayEnemy,
   delayAllEnemies,
+  executeEnemy,
+  executeAllEnemies,
+  healEnemy,
+  healAllEnemies,
 });
 
 async function rebuildEnemies() {

@@ -1,5 +1,8 @@
 import { AcademyJourneymage } from './AcademyJourneymage';
+import { AnointedChorister } from './AnointedChorister';
 import { Auramancer } from './Auramancer';
+import { BenalishHonorGuard } from './BenalishHonorGuard';
+import { BenalishMarshal } from './BenalishMarshal';
 import { CabalEvangel } from './CabalEvangel';
 import { CabalPaladin } from './CabalPaladin';
 import { CityscapeLeveler } from './CityscapeLeveler';
@@ -8,6 +11,7 @@ import type { Creature } from "./Creature";
 import { Feldon } from './Feldon';
 import { ForgefireAutomaton } from './ForgefireAutomaton';
 import { GrizzlyBears } from './GrizzlyBears';
+import { GuardianOfNewBenalia } from './GuardianOfNewBenalia';
 import { HeavyweightDemolisher } from './HeavyweightDemolisher';
 import { Juggernaut } from './Juggernaut';
 import { Karnstruct } from './Karnstruct';
@@ -17,6 +21,7 @@ import { Loran } from './Loran';
 import { Mishra } from './Mishra';
 import { PerennialBehemoth } from './PerennialBehemoth';
 import { ProdigalSorcerer } from './ProdigalSorcerer';
+import { SanctumPrelate } from './SanctumPrelate';
 import { SkirkProspector } from "./SkirkProspector";
 import { SpotterThopter } from './SpotterThopter';
 import { Titania } from './Titania';
@@ -55,6 +60,11 @@ export const creatures: typeof Creature[] = [
   Feldon,
   Titania,
   Mishra,
+  BenalishHonorGuard,
+  AnointedChorister,
+  BenalishMarshal,
+  GuardianOfNewBenalia,
+  SanctumPrelate,
 ];
 
 export function buildCreature(creature: string | Creature): Creature {

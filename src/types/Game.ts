@@ -13,7 +13,7 @@ export class Game {
   lastUpdated: number = Date.now();
   current: boolean = true;
 
-  floor: number = 6;
+  floor: number = 0;
   plane: string = basePlanes[0];
   team: (string | null)[] = baseCreatures;
   cooldowns: number[] = [0, 0, 0, 0, 0];

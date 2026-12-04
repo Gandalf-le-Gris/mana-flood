@@ -94,8 +94,9 @@ import SpellInfo from '@/components/SpellInfo.vue';
 import TeamDetailDialog from '@/components/TeamDetailDialog.vue';
 import { useGameStore } from '@/stores/gameStore';
 import { useUnlockStore } from '@/stores/unlocksStore';
-import type { BattleContext } from '@/types/BattleContext';
+import type { BattleContext, HealAmount } from '@/types/BattleContext';
 import type { ExtendedColor } from '@/types/Color';
+import type { Rarity } from '@/types/creatures/Creature';
 import { Effect } from '@/types/effects/Effect';
 import { EffectTrigger } from '@/types/effects/EffectTrigger';
 import { Game } from '@/types/Game';
@@ -143,7 +144,11 @@ async function checkBattleEnd() {
 const battleContext: BattleContext = {
   game,
   async healTeam(amount: number) {
+    const overheal = game.hp + amount - GameUtils.getTotalHp(game);
     await battleInfo.value?.healTeam(amount);
+    await GameUtils.broadcastEvent(battleContext, EffectTrigger.HEAL, { amount });
+    if (overheal > 0)
+      await GameUtils.broadcastEvent(battleContext, EffectTrigger.OVERHEAL, { amount: overheal });
   },
   async damageTeam(amount: number) {
     await battleInfo.value?.damageTeam(amount);
@@ -153,6 +158,12 @@ const battleContext: BattleContext = {
   },
   async damageAllEnemies(damage: number, color: ExtendedColor = 'C') {
     await battleInfo.value?.dealDamageToAllEnemies(damage, color);
+  },
+  async healEnemy(amount: HealAmount, targetIndex?: number) {
+    await battleInfo.value?.healEnemy(amount, targetIndex);
+  },
+  async healAllEnemies(amount: HealAmount) {
+    await battleInfo.value?.healAllEnemies(amount);
   },
   async convertOrbs(count: number, toColor: ExtendedColor, fromColor?: ExtendedColor) {
     if (manaBoard.value?.isBusy() || isBattleEnding.value) return false;
@@ -193,6 +204,12 @@ const battleContext: BattleContext = {
   },
   async delayAllEnemies(turns: number) {
     await battleInfo.value?.delayAllEnemies(turns);
+  },
+  async executeEnemy(maxRarity?: Rarity, targetIndex?: number) {
+    await battleInfo.value?.executeEnemy(maxRarity, targetIndex);
+  },
+  async executeAllEnemies(maxRarity?: Rarity) {
+    await battleInfo.value?.executeAllEnemies(maxRarity);
   },
   canAct() {
     return !(manaBoard.value?.isBusy() || isBattleEnding.value || isActionBusy.value);

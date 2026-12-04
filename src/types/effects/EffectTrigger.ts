@@ -9,4 +9,7 @@ export enum EffectTrigger {
   BATTLE_START,
   BATTLE_END,
   SPELL,
+  HEAL,
+  OVERHEAL,
+  DAMAGE_DEALT,
 }

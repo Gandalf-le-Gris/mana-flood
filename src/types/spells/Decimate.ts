@@ -7,7 +7,7 @@ export class Decimate extends Spell {
   name = 'decimate';
   colors = ['R', 'G'] as Color[];
   pool = {
-    any: Rarity.UNCOMMON,
+    'dominaria': Rarity.UNCOMMON,
   };
   activatedAbility = annihilateEffect;
 }

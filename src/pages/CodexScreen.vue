@@ -48,6 +48,18 @@
           <v-icon icon="mtg:C" size="x-large" />
         </v-btn>
       </v-btn-toggle>
+      <v-select
+        v-model="filters.plane"
+        :label="$t('team-selector.plane')"
+        :items="allPlanes"
+        :item-value="a => a"
+        :item-title="a => t(`planes.name.${a}`)"
+        variant="outlined"
+        hide-details
+        max-width="300"
+        clearable
+        class="mr-6 large-input"
+      />
       <v-text-field
         v-model="filters.displayName"
         :label="$t('team-selector.name')"
@@ -132,6 +144,7 @@ import { Creature, Rarity } from '@/types/creatures/Creature';
 import { creatures } from '@/types/creatures/creatures';
 import type { Enchantment } from '@/types/enchantments/Enchantment';
 import { enchantments } from '@/types/enchantments/enchantments';
+import { planes } from '@/types/planes/planes';
 import type { Spell } from '@/types/spells/Spell';
 import { spells } from '@/types/spells/spells';
 import { CreatureUtils } from '@/utils/CreatureUtils';
@@ -152,6 +165,7 @@ const currentCategory: Ref<Category> = ref('creature');
 interface Filters {
   displayName?: string,
   colors?: number[],
+  plane?: string,
 }
 
 interface Sort {
@@ -169,6 +183,15 @@ const sort: Ref<Sort> = ref({
   field: 'name',
   ascending: true,
 });
+
+const allPlanes: ComputedRef<string[]> = computed(() => 
+  [
+    'any',
+    ...planes.map(p => new p().name)
+      .filter(p => p !== 'meditation-realm')
+      .sort((a, b) => t(`planes.name.${a}`).localeCompare(t(`planes.name.${b}`)))
+  ]
+);
 
 const allCards: ComputedRef<((Creature | Artifact | Enchantment | Spell) & { displayName: string, cost: number, unlocked: boolean })[]> = computed(() => {
   switch (currentCategory.value) {
@@ -209,11 +232,13 @@ const allCards: ComputedRef<((Creature | Artifact | Enchantment | Spell) & { dis
 
 const cardList: ComputedRef<((Creature | Artifact | Enchantment | Spell) & { displayName: string, cost: number, unlocked: boolean })[]> = computed(() => {
   const displayName: string = filters.value.displayName?.toLowerCase() ?? '';
+  console.log(filters.value.plane)
   return allCards.value
     .filter(c =>
       !(c as Creature).token
       && matchesDisplayName(displayName, c)
       && (matchesColors(c))
+      && (!filters.value.plane || c.pool[filters.value.plane] != undefined)
     )
     .sort((a, b) => {
       if (a.unlocked !== b.unlocked) {
@@ -342,10 +367,10 @@ watch(() => currentCategory.value, (newVal, oldVal) => {
     margin-right: inherit;
   }
 
-  > .grayscale {
-    filter: grayscale(1) brightness(.5);
-    pointer-events: none;
-  }
+  // > .grayscale {
+  //   filter: grayscale(1) brightness(.5);
+  //   pointer-events: none;
+  // }
 }
 
 .selected-icon {

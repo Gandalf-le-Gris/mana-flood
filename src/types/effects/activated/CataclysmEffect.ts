@@ -11,7 +11,7 @@ class CataclysmEffect extends ActivatedEffect {
       context.game.artifacts[sourceIndex] = null;
       context.game.artifactCooldowns[sourceIndex] = 0;
       await context.destroyOrbs(30);
-      await context.damageAllEnemies(1000);
+      await context.executeAllEnemies();
       return true;
     }
 }

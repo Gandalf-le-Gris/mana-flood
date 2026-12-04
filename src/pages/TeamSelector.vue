@@ -310,10 +310,10 @@ function startGame() {
     margin-right: inherit;
   }
 
-  > .grayscale {
-    filter: grayscale(1) brightness(.5);
-    pointer-events: none;
-  }
+  // > .grayscale {
+  //   filter: grayscale(1) brightness(.5);
+  //   pointer-events: none;
+  // }
 
   > .selected {
     position: relative;

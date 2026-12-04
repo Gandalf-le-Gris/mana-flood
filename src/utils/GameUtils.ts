@@ -104,9 +104,14 @@ export class GameUtils {
   }
 
   static async broadcastEvent(battleContext: BattleContext, trigger: EffectTrigger, params: EventParams) {
-    for (const e of battleContext.game.currentEnemies.flatMap(e => buildCreature(e).enemyEffects)) {
-      if (e.trigger === trigger && e.effect && (!e.activeCondition || e.activeCondition(battleContext.game)))
-      await e.effect(battleContext, params);
+    for (let i = 0; i < battleContext.game.currentEnemies.length; i++) {
+      const c = battleContext.game.currentEnemies[i];
+      if (c) {
+        for (const e of buildCreature(c).enemyEffects) {
+          if (e.trigger === trigger && e.effect && (!e.activeCondition || e.activeCondition(battleContext.game)))
+          await e.effect(battleContext, { ...params, sourceIndex: i });
+        }
+      }
     }
     for (let i = 0; i < battleContext.game.team.length; i++) {
       const c = battleContext.game.team[i];

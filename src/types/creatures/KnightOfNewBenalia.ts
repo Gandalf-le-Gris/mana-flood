@@ -22,6 +22,7 @@ export class KnightOfNewBenalia extends Creature {
 
   pool = {
     'dominaria': Rarity.COMMON,
+    'new-benalia': Rarity.COMMON,
   };
   
   enemyEffects = [affinityEffects.whiteAffinity];

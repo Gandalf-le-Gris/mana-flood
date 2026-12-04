@@ -54,6 +54,8 @@ export class CreatureUtils {
   }
 
   static getRarity(creature: Creature): Rarity {
+    if (creature.token)
+      return Rarity.COMMON;
     return Object.values(creature.pool).reduce((acc, x) => x > acc ? x : acc, Rarity.BOSS);
   }
 

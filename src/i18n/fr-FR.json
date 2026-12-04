@@ -64,7 +64,13 @@
       "tormod": "Tormod",
       "feldon": "Feldonn",
       "titania": "Titania",
-      "mishra": "Mishra"
+      "mishra": "Mishra",
+      "benalish-honor-guard": "Garde d'honneur bénaliane",
+      "anointed-chorister": "Choriste consacré",
+      "benalish-marshal": "Maréchal bénalian",
+      "guardian-of-new-benalia": "Vigile de la Nouvelle Bénalia",
+      "sanctum-prelate": "Prélate du sanctuaire",
+      "lyra-dawnbringer": "Lyra Aubevenant"
     }
   },
   "artifacts": {
@@ -113,14 +119,19 @@
       "nature-s-lore": "Sapience naturaliste",
       "teferi-s-protection": "Protection de Téfeiri",
       "decimate": "Décimation",
-      "time-stretch": "Étirement temporel"
+      "time-stretch": "Étirement temporel",
+      "go-for-the-throat": "Droit à la gorge",
+      "raze-to-the-ground": "Rasez tout !",
+      "splitting-the-powerstone": "Fission de la lithoforce"
     }
   },
   "planes": {
     "next": "Choisissez votre prochaine destination",
     "name": {
+      "any": "Partout",
       "meditation-realm": "Royaume de la méditation",
       "dominaria": "Dominaria",
+      "new-benalia": "Nouvelle Bénalia",
       "llanowar": "Llanowar",
       "ravnica": "Ravnica",
       "zendikar": "Zendikar"
@@ -289,7 +300,9 @@
       "artifact-lock": "Les capacités des artefacts ne peuvent pas être activées.",
       "spell-lock": "Les sorts ne peuvent pas être lancés.",
       "battle-start-artifact-delay": "Augmente le temps de recharge de tous les artefacts de 3 tours au début du combat.",
-      "turn-end-decay": "À la fin de chaque tour, vous perdez 10% de vos PV actuels."
+      "turn-end-decay": "À la fin de chaque tour, vous perdez 10% de vos PV actuels.",
+      "turn-end-regenerate-self": "À la fin de chaque tour, récupère 10% de ses PV.",
+      "turn-end-regenerate-enemies": "À la fin de chaque tour, restaure 10% des PV de tous les ennemis."
     },
     "team": {
       "artifact-recharge": "Lorsqu'au moins 5 orbes incolores sont associés, réduit le temps de recharge d'un artefact aléatoire de 1 tour.",
@@ -308,7 +321,12 @@
       "artifact-cycling": "À la fin du combat, 20% de chances de perdre l'artefact équipé et de recharger entièrement sa propre compétence.",
       "better-creature-rewards": "Garantit une récompense de créature aléatoire améliorée après chaque combat.",
       "sneak-attack": "Les ennemis avec au moins 90% de PV subissent 50% de dégâts supplémentaires.",
-      "extra-rerolls": "Confère une relance supplémentaire aux étages impairs et augmente la limite de relances de 5."
+      "extra-rerolls": "Confère une relance supplémentaire aux étages impairs et augmente la limite de relances de 5.",
+      "turn-end-regenerate-team": "À la fin de chaque tour, restaure 3% des PV de l'équipe.",
+      "match-heal": "Lorsque des orbes blancs sont associés, restaure 2 fois ce nombre de PV.",
+      "offensive-heal": "Lorsque vous récupérez des PV, inflige moitié moins de dégâts.",
+      "offensive-overheal": "Lorsque vous récupérez des PV au delà du maximum, inflige autant de dégâts.",
+      "lifelink": "10% des dégâts blancs infligés sont convertis en PV."
     }
   },
   "abilities": {
@@ -394,7 +412,11 @@
       "cataclysm": "Cataclysme",
       "prepare": "Préparation",
       "time-walk": "Marche temporelle",
-      "time-warp": "Distorsion temporelle"
+      "time-warp": "Distorsion temporelle",
+      "murder": "Meurtre",
+      "assassination": "Assassinat",
+      "execution": "Exécution",
+      "destruction-conversion-white": "Détruit 8 orbes non-blancs, puis convertit 3 orbes aléatoires en orbes blancs."
     },
     "description": {
       "minor-convert-white": "Convertit 3 orbes aléatoires en orbes blancs.",
@@ -475,10 +497,19 @@
       "reanimate": "Remplace la créature de la colonne de gauche par le dernier ennemi tué qui ne possède pas cette compétence.",
       "annihilate": "Détruit tous les orbes.",
       "detonate": "Se détruit pour détruire tous les orbes.",
-      "cataclysm": "Se détruit pour détruire tous les orbes et infliger 1000 dégâts à tous les ennemis.",
+      "cataclysm": "Se détruit pour détruire tous les orbes et exécuter tous les ennemis.",
       "prepare": "Ajoute 3 relances.",
       "time-walk": "Ralentit tous les ennemis de 2 tours.",
-      "time-warp": "Ralentit tous les ennemis de 3 tours."
+      "time-warp": "Ralentit tous les ennemis de 3 tours.",
+      "murder": "Exécute un ennemi commun.",
+      "assassination": "Exécute un ennemi non-boss.",
+      "execution": "Exécute un ennemi.",
+      "destruction-conversion-white": "Détruit 8 orbes non-blancs, puis convertit 3 orbes aléatoires en orbes blancs.",
+      "destruction-conversion-blue": "Détruit 8 orbes non-bleus, puis convertit 3 orbes aléatoires en orbes bleus.",
+      "destruction-conversion-black": "Détruit 8 orbes non-noirs, puis convertit 3 orbes aléatoires en orbes noirs.",
+      "destruction-conversion-red": "Détruit 8 orbes non-rouges, puis convertit 3 orbes aléatoires en orbes rouges.",
+      "destruction-conversion-green": "Détruit 8 orbes non-verts, puis convertit 3 orbes aléatoires en orbes verts.",
+      "destruction-conversion-colorless": "Détruit 8 orbes non-incolores, puis convertit 3 orbes aléatoires en orbes incolores."
     }
   },
   "results": {
@@ -490,6 +521,7 @@
   },
   "team-selector": {
     "name": "Nom",
+    "plane": "Plan",
     "sort": {
       "title": "Tri",
       "name": "Nom",

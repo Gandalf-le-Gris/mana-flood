@@ -2,10 +2,13 @@ import { AncestralRecall } from './AncestralRecall';
 import { DarkRitual } from './DarkRitual';
 import { Decimate } from './Decimate';
 import { GiantGrowth } from './GiantGrowth';
+import { GoForTheThroat } from './GoForTheThroat';
 import { HealingSalve } from './HealingSalve';
 import { LightningBolt } from './LightningBolt';
 import { NaturesLore } from './NaturesLore';
+import { RazeToTheGround } from './RazeToTheGround';
 import type { Spell } from './Spell';
+import { SplittingThePowerstone } from './SplittingThePowerstone';
 import { TeferisProtection } from './TeferisProtection';
 import { TimeStretch } from './TimeStretch';
 
@@ -19,6 +22,9 @@ export const spells: typeof Spell[] = [
   TeferisProtection,
   Decimate,
   TimeStretch,
+  GoForTheThroat,
+  RazeToTheGround,
+  SplittingThePowerstone,
 ];
 
 export function buildSpell(spell: string | Spell): Spell {
