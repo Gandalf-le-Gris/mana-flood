@@ -144,9 +144,12 @@ async function checkBattleEnd() {
 const battleContext: BattleContext = {
   game,
   async healTeam(amount: number) {
+    if (GameUtils.countEffectActive(game, 'enemy.heal-block')) return;
     const overheal = game.hp + amount - GameUtils.getTotalHp(game);
+    const healed = amount - overheal;
     await battleInfo.value?.healTeam(amount);
-    await GameUtils.broadcastEvent(battleContext, EffectTrigger.HEAL, { amount });
+    if (healed)
+      await GameUtils.broadcastEvent(battleContext, EffectTrigger.HEAL, { amount: healed });
     if (overheal > 0)
       await GameUtils.broadcastEvent(battleContext, EffectTrigger.OVERHEAL, { amount: overheal });
   },

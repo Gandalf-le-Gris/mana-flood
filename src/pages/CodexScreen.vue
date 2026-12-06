@@ -367,10 +367,10 @@ watch(() => currentCategory.value, (newVal, oldVal) => {
     margin-right: inherit;
   }
 
-  // > .grayscale {
-  //   filter: grayscale(1) brightness(.5);
-  //   pointer-events: none;
-  // }
+  > .grayscale {
+    filter: grayscale(1) brightness(.5);
+    pointer-events: none;
+  }
 }
 
 .selected-icon {

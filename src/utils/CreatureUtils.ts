@@ -6,6 +6,7 @@ import { PoolUtils } from "./PoolUtils";
 import type { Game } from '@/types/Game';
 import { buildArtifact } from '@/types/artifacts/artifacts';
 import { buildEnchantment } from '@/types/enchantments/enchantments';
+import { GameUtils } from "./GameUtils";
 
 export class CreatureUtils {
   static getRandomCreature(plane: string, rarity?: Rarity | number): string {
@@ -13,10 +14,7 @@ export class CreatureUtils {
   }
 
   static getRandomBoss(plane: string): string {
-    const bosses = creatures
-      .map(c => new c())
-      .filter(c => (c.pool[plane] ?? c.pool['any']) === Rarity.BOSS);
-    return shuffle(bosses)[0]?.name ?? 'urza';
+    return this.getRandomCreature(plane, Rarity.BOSS);
   }
 
   static getHp(creature: Creature) {
@@ -43,7 +41,8 @@ export class CreatureUtils {
       * 1.02 ** ((game?.floor ?? 1) - 1)
       * (1 + .3 * Number(this.isBoss(attacker, game?.plane)))
       * (1 - .2 * Number(attacker.token))
-      * (1 - .1 * (game?.currentEnemies.map(buildCreature).filter(c => c.token).length ?? 0) * Number(this.isBoss(attacker, game?.plane))));
+      * (1 - .1 * (game?.currentEnemies.map(buildCreature).filter(c => c.token).length ?? 0) * Number(this.isBoss(attacker, game?.plane)))
+      * (1 + .5 * Number(!!game && GameUtils.countEffectActive(game, 'enemy.lord'))));
   }
 
   static isBoss(creature: Creature, plane?: string) {

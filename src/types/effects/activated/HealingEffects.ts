@@ -1,5 +1,6 @@
 import type { BattleContext } from '@/types/BattleContext';
 import { ActivatedEffect } from './ActivatedEffect';
+import { GameUtils } from '@/utils/GameUtils';
 
 class HealingStrength {
   readonly value: number = 0;
@@ -31,7 +32,7 @@ class FullHealEffect extends ActivatedEffect {
   id = 'full-heal';
   cooldown = 12;
   async execute(context: BattleContext): Promise<boolean> {
-    await context.healTeam(9999);
+    await context.healTeam(GameUtils.getTotalHp(context.game) - context.game.hp);
     return true;
   }
 }

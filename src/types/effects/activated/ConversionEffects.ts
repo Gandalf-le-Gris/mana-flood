@@ -12,6 +12,7 @@ class ConversionStrength {
   static MINOR: ConversionStrength = { value: 3, name: 'minor-convert', cooldown: 3 };
   static NORMAL: ConversionStrength = { value: 6, name: 'convert', cooldown: 5 };
   static MAJOR: ConversionStrength = { value: 12, name: 'major-convert', cooldown: 8 };
+  static FULL: ConversionStrength = { value: 30, name: 'full-convert', cooldown: 20 };
 }
 
 class ConversionEffect extends ActivatedEffect {
@@ -98,5 +99,13 @@ export const conversionEffects = {
   majorGreenConversion: new ConversionEffect('G', ConversionStrength.MAJOR),
   majorColorlessConversion: new ConversionEffect('C', ConversionStrength.MAJOR),
   majorAdaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.MAJOR),
-  majoSmartConversion: new SmartConversionEffect(ConversionStrength.MAJOR),
+  majorSmartConversion: new SmartConversionEffect(ConversionStrength.MAJOR),
+  fullWhiteConversion: new ConversionEffect('W', ConversionStrength.FULL),
+  fullBlueConversion: new ConversionEffect('U', ConversionStrength.FULL),
+  fullBlackConversion: new ConversionEffect('B', ConversionStrength.FULL),
+  fullRedConversion: new ConversionEffect('R', ConversionStrength.FULL),
+  fullGreenConversion: new ConversionEffect('G', ConversionStrength.FULL),
+  fullColorlessConversion: new ConversionEffect('C', ConversionStrength.FULL),
+  fullAdaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.FULL),
+  fullSmartConversion: new SmartConversionEffect(ConversionStrength.FULL),
 }

@@ -71,7 +71,8 @@ export class GameUtils {
     return game.team
       .filter(c => c)
       .map(c => buildCreature(c!))
-      .reduce((acc, x) => CreatureUtils.getHp(x) + acc, 0);
+      .reduce((acc, x) => CreatureUtils.getHp(x) + acc, 0)
+      + this.countEffectRaw(game, 'team.increased-hp') * 150;
   }
 
   static getTotalTimer(game: Game): number {
@@ -99,6 +100,15 @@ export class GameUtils {
 
   static countEffectActive(game: Game, effectId: string): number {
     return this.getActiveEffects(game)
+      .filter(e => e.id === effectId)
+      .length;
+  }
+
+  static countEffectRaw(game: Game, effectId: string): number {
+    return game.currentEnemies.flatMap(e => buildCreature(e).enemyEffects)
+      .concat(game.team.flatMap(c => c ? buildCreature(c).teamEffects : []))
+      .concat(game.artifacts.flatMap(a => a ? buildArtifact(a).teamEffects : []))
+      .concat(game.enchantments.flatMap(a => a ? buildEnchantment(a).teamEffects : []))
       .filter(e => e.id === effectId)
       .length;
   }

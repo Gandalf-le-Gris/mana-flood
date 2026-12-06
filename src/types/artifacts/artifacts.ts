@@ -5,11 +5,15 @@ import { ChromaticStar } from './ChromaticStar';
 import { FireDiamond } from './FireDiamond';
 import { GildedLotus } from './GildedLotus';
 import { GoblinFirebomb } from './GoblinFirebomb';
+import { HerosHeirloom } from "./HerosHeirloom";
+import { JoustingLance } from "./JoustingLance";
 import { MarbleDiamond } from './MarbleDiamond';
 import { MossDiamond } from './MossDiamond';
 import { PowerstoneShard } from './PowerstoneShard';
+import { ShieldOfTheRealm } from "./ShieldOfTheRealm";
 import { SkyDiamond } from './SkyDiamond';
 import { SolRing } from './SolRing';
+import { SparringConstruct } from "./SparringConstruct";
 import { Spellbook } from './Spellbook';
 import { TheMightstoneAndWeakstone } from './TheMightstoneAndWeakstone';
 import { ThranDynamo } from './ThranDynamo';
@@ -33,6 +37,10 @@ export const artifacts: typeof Artifact[] = [
   TheMightstoneAndWeakstone,
   GoblinFirebomb,
   ChromaticStar,
+  ShieldOfTheRealm,
+  HerosHeirloom,
+  SparringConstruct,
+  JoustingLance,
 ];
 
 export function buildArtifact(artifact: string | Artifact): Artifact {

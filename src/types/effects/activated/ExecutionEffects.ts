@@ -1,6 +1,7 @@
 import type { BattleContext } from "@/types/BattleContext";
 import { ActivatedEffect } from "./ActivatedEffect";
 import { Rarity } from '@/types/creatures/Creature';
+import { OrbUtils } from "@/utils/OrbUtils";
 
 class ExecuteStrength {
   readonly value: Rarity = Rarity.COMMON;
@@ -28,8 +29,18 @@ class ExecutionEffect extends ActivatedEffect {
   }
 }
 
+class PrismaticEndingEffect extends ActivatedEffect {
+  id = 'prismatic-ending';
+  cooldown = 15;
+  async execute(context: BattleContext): Promise<boolean> {
+    await context.executeEnemy(OrbUtils.isDomainActive(context.game) ? Rarity.RARE : Rarity.COMMON);
+    return true;
+  }
+}
+
 export const executionEffects = {
   murder: new ExecutionEffect(ExecuteStrength.MINOR),
   assassination: new ExecutionEffect(ExecuteStrength.NORMAL),
   execution: new ExecutionEffect(ExecuteStrength.MAJOR),
+  prismaticEnding: new PrismaticEndingEffect(),
 }

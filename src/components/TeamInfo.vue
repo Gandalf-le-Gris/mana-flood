@@ -163,6 +163,7 @@ async function triggerArtifactAbility(index: number) {
     const ability = artifact.activatedAbility;
     game.artifactCooldowns[index] = ability.cooldown;
     await ability.execute(battleContext, { sourceIndex: index, sourceType: 'artifact' });
+    await GameUtils.broadcastEvent(battleContext, EffectTrigger.ARTIFACT, { sourceIndex: index });
   } finally {
     battleContext.setBusy(false);
   }

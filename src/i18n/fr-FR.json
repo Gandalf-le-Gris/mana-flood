@@ -70,7 +70,12 @@
       "benalish-marshal": "Maréchal bénalian",
       "guardian-of-new-benalia": "Vigile de la Nouvelle Bénalia",
       "sanctum-prelate": "Prélate du sanctuaire",
-      "lyra-dawnbringer": "Lyra Aubevenant"
+      "lyra-dawnbringer": "Lyra Aubevenant",
+      "danitha-capashen": "Danitha Capashen",
+      "serra": "Serra",
+      "serra-angel": "Ange de Serra",
+      "torsten-von-ursus": "Torsten Von Ursus",
+      "soldier": "Soldat"
     }
   },
   "artifacts": {
@@ -91,7 +96,11 @@
       "urza-s-sylex": "Sylex d'Urza",
       "the-mightstone-and-weakstone": "La Lithopuissance et la Lithorpeur",
       "goblin-firebomb": "Bombe incendiaire gobeline",
-      "chromatic-star": "Étoile chromatique"
+      "chromatic-star": "Étoile chromatique",
+      "shield-of-the-realm": "Bouclier du royaume",
+      "hero-s-heirloom": "Héritage du héros",
+      "sparring-construct": "Construction d'entraînement",
+      "jousting-lance": "Lance de joute"
     }
   },
   "enchantments": {
@@ -105,7 +114,11 @@
       "sneak-attack": "Attaque furtive",
       "seismic-assault": "Assaut sismique",
       "tectonic-instability": "Instabilité tectonique",
-      "one-with-the-multiverse": "En harmonie avec le Multivers"
+      "one-with-the-multiverse": "En harmonie avec le Multivers",
+      "divine-sacrament": "Sacrement divin",
+      "dub": "Adoubement",
+      "on-serra-s-wings": "Sur les ailes de Serra",
+      "glasswing-grace": "Grâce aux ailes de verre"
     }
   },
   "spells": {
@@ -122,7 +135,11 @@
       "time-stretch": "Étirement temporel",
       "go-for-the-throat": "Droit à la gorge",
       "raze-to-the-ground": "Rasez tout !",
-      "splitting-the-powerstone": "Fission de la lithoforce"
+      "splitting-the-powerstone": "Fission de la lithoforce",
+      "adamant-will": "Volonté inflexible",
+      "prismatic-ending": "Fin prismatique",
+      "blessed-light": "Lumière bénie",
+      "touch-the-spirit-realm": "Toucher le royaume des esprits"
     }
   },
   "planes": {
@@ -292,6 +309,13 @@
       "hatred-affinity-anthem-TEAM-green": "Réduit l'affinité au vert de toute l'équipe de 10.",
       "hatred-affinity-anthem-TEAM-colorless": "Réduit l'affinité à l'incolore de toute l'équipe de 10.",
       "hatred-affinity-anthem-TEAM-all": "Réduit toutes les affinités de toute l'équipe de 3.",
+      "affinity-anthem-full-hp-white": "Augmente l'affinité au blanc de toute l'équipe de 7 tant que les PV sont au maximum.",
+      "affinity-anthem-full-hp-blue": "Augmente l'affinité au bleu de toute l'équipe de 7 tant que les PV sont au maximum.",
+      "affinity-anthem-full-hp-black": "Augmente l'affinité au noir de toute l'équipe de 7 tant que les PV sont au maximum.",
+      "affinity-anthem-full-hp-red": "Augmente l'affinité au rouge de toute l'équipe de 7 tant que les PV sont au maximum.",
+      "affinity-anthem-full-hp-green": "Augmente l'affinité au vert de toute l'équipe de 7 tant que les PV sont au maximum.",
+      "affinity-anthem-full-hp-colorless": "Augmente l'affinité à l'incolore de toute l'équipe de 7 tant que les PV sont au maximum.",
+      "affinity-anthem-full-hp-all": "Augmente toutes les affinités de toute l'équipe de 2 tant que les PV sont au maximum.",
       "minor-delay": "Ralentit les ennemis communs de 1 tour au début du combat.",
       "delay": "Ralentit la plupart des enenmis de 1 tour au début du combat.",
       "major-delay": "Ralentit les ennemis non-boss de 1 tour au début du combat."
@@ -302,7 +326,10 @@
       "battle-start-artifact-delay": "Augmente le temps de recharge de tous les artefacts de 3 tours au début du combat.",
       "turn-end-decay": "À la fin de chaque tour, vous perdez 10% de vos PV actuels.",
       "turn-end-regenerate-self": "À la fin de chaque tour, récupère 10% de ses PV.",
-      "turn-end-regenerate-enemies": "À la fin de chaque tour, restaure 10% des PV de tous les ennemis."
+      "turn-end-regenerate-enemies": "À la fin de chaque tour, restaure 10% des PV de tous les ennemis.",
+      "artifact-healing": "Lorsqu'un artefact est activé, restaure 20% de ses PV.",
+      "heal-block": "Vous ne pouvez pas vous soigner.",
+      "lord": "Augmente de 30% l'attaque de tous les ennemis."
     },
     "team": {
       "artifact-recharge": "Lorsqu'au moins 5 orbes incolores sont associés, réduit le temps de recharge d'un artefact aléatoire de 1 tour.",
@@ -326,7 +353,9 @@
       "match-heal": "Lorsque des orbes blancs sont associés, restaure 2 fois ce nombre de PV.",
       "offensive-heal": "Lorsque vous récupérez des PV, inflige moitié moins de dégâts.",
       "offensive-overheal": "Lorsque vous récupérez des PV au delà du maximum, inflige autant de dégâts.",
-      "lifelink": "10% des dégâts blancs infligés sont convertis en PV."
+      "lifelink": "10% des dégâts blancs infligés sont convertis en PV.",
+      "artifact-healing": "Lorsqu'un artefact est activé, restaure 20 PV.",
+      "increased-hp": "Augmente les PV de 150."
     }
   },
   "abilities": {
@@ -355,6 +384,14 @@
       "major-convert-colorless": "Conversion majeure : incolore",
       "major-convert-adaptive": "Conversion majeure : adaptation",
       "major-convert-smart": "Conversion majeure : manamorphose",
+      "full-convert-white": "Conversion suprême : blanc",
+      "full-convert-blue": "Conversion suprême : bleu",
+      "full-convert-black": "Conversion suprême : noir",
+      "full-convert-red": "Conversion suprême : rouge",
+      "full-convert-green": "Conversion suprême : vert",
+      "full-convert-colorless": "Conversion suprême : incolore",
+      "full-convert-adaptive": "Conversion suprême : adaptation",
+      "full-convert-smart": "Conversion suprême : manamorphose",
       "minor-destruction-white": "Destruction mineure : blanc",
       "minor-destruction-blue": "Destruction mineure : bleu",
       "minor-destruction-black": "Destruction mineure : noir",
@@ -416,7 +453,25 @@
       "murder": "Meurtre",
       "assassination": "Assassinat",
       "execution": "Exécution",
-      "destruction-conversion-white": "Détruit 8 orbes non-blancs, puis convertit 3 orbes aléatoires en orbes blancs."
+      "prismatic-ending": "Fin prismatique",
+      "destruction-conversion-white": "Façonnage : blanc",
+      "destruction-conversion-blue": "Façonnage : bleu",
+      "destruction-conversion-black": "Façonnage : noir",
+      "destruction-conversion-red": "Façonnage : rouge",
+      "destruction-conversion-green": "Façonnage : vert",
+      "destruction-conversion-colorless": "Façonnage : incolore",
+      "proportionate-heal-white": "Soin proportionné : blanc",
+      "proportionate-heal-blue": "Soin proportionné : bleu",
+      "proportionate-heal-black": "Soin proportionné : noir",
+      "proportionate-heal-red": "Soin proportionné : rouge",
+      "proportionate-heal-green": "Soin proportionné : vert",
+      "proportionate-heal-colorless": "Soin proportionné : incolore",
+      "proportionate-damage-white": "Attaque proportionnée : blanc",
+      "proportionate-damage-blue": "Attaque proportionnée : bleu",
+      "proportionate-damage-black": "Attaque proportionnée : noir",
+      "proportionate-damage-red": "Attaque proportionnée : rouge",
+      "proportionate-damage-green": "Attaque proportionnée : vert",
+      "proportionate-damage-colorless": "Attaque proportionnée : incolore"
     },
     "description": {
       "minor-convert-white": "Convertit 3 orbes aléatoires en orbes blancs.",
@@ -443,6 +498,14 @@
       "major-convert-colorless": "Convertit 12 orbes aléatoires en orbes incolores.",
       "major-convert-adaptive": "Convertit 12 orbes aléatoires en orbes d'une couleur définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
       "major-convert-smart": "Convertit 12 orbes aléatoires en orbes de la couleur la plus adaptée à l'équipe.",
+      "full-convert-white": "Convertit tous les orbes en orbes blancs.",
+      "full-convert-blue": "Convertit tous les orbes en orbes bleus.",
+      "full-convert-black": "Convertit tous les orbes en orbes noirs.",
+      "full-convert-red": "Convertit tous les orbes en orbes rouges.",
+      "full-convert-green": "Convertit tous les orbes en orbes verts.",
+      "full-convert-colorless": "Convertit tous les orbes en orbes incolores.",
+      "full-convert-adaptive": "Convertit tous les orbes en orbes d'une couleur définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
+      "full-convert-smart": "Convertit tous les orbes en orbes de la couleur la plus adaptée à l'équipe.",
       "minor-destruction-white": "Détruit 5 orbes aléatoires non-blancs.",
       "minor-destruction-blue": "Détruit 5 orbes aléatoires non-bleus.",
       "minor-destruction-black": "Détruit 5 orbes aléatoires non-noirs.",
@@ -504,12 +567,25 @@
       "murder": "Exécute un ennemi commun.",
       "assassination": "Exécute un ennemi non-boss.",
       "execution": "Exécute un ennemi.",
+      "prismatic-ending": "Exécute un ennemi commun. S'il y a au moins 4 orbes de chaque couleur, exécute un ennemi non-boss à la place.",
       "destruction-conversion-white": "Détruit 8 orbes non-blancs, puis convertit 3 orbes aléatoires en orbes blancs.",
       "destruction-conversion-blue": "Détruit 8 orbes non-bleus, puis convertit 3 orbes aléatoires en orbes bleus.",
       "destruction-conversion-black": "Détruit 8 orbes non-noirs, puis convertit 3 orbes aléatoires en orbes noirs.",
       "destruction-conversion-red": "Détruit 8 orbes non-rouges, puis convertit 3 orbes aléatoires en orbes rouges.",
       "destruction-conversion-green": "Détruit 8 orbes non-verts, puis convertit 3 orbes aléatoires en orbes verts.",
-      "destruction-conversion-colorless": "Détruit 8 orbes non-incolores, puis convertit 3 orbes aléatoires en orbes incolores."
+      "destruction-conversion-colorless": "Détruit 8 orbes non-incolores, puis convertit 3 orbes aléatoires en orbes incolores.",
+      "proportionate-heal-white": "Restaure 20 PV par orbe blanc.",
+      "proportionate-heal-blue": "Restaure 20 PV par orbe bleu.",
+      "proportionate-heal-black": "Restaure 20 PV par orbe noir.",
+      "proportionate-heal-red": "Restaure 20 PV par orbe rouge.",
+      "proportionate-heal-green": "Restaure 20 PV par orbe vert.",
+      "proportionate-heal-colorless": "Restaure 20 PV par orbe incolore.",
+      "proportionate-damage-white": "Inflige 15 dégâts par orbe blanc.",
+      "proportionate-damage-blue": "Inflige 15 dégâts par orbe bleu.",
+      "proportionate-damage-black": "Inflige 15 dégâts par orbe noir.",
+      "proportionate-damage-red": "Inflige 15 dégâts par orbe rouge.",
+      "proportionate-damage-green": "Inflige 15 dégâts par orbe vert.",
+      "proportionate-damage-colorless": "Inflige 15 dégâts par orbe incolore."
     }
   },
   "results": {

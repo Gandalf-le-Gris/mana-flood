@@ -1,5 +1,7 @@
 import { extendedColors, getColorName, type ExtendedColor } from '@/types/Color';
 import { Effect } from '../Effect';
+import type { Game } from '@/types/Game';
+import { GameUtils } from '@/utils/GameUtils';
 
 class AnthemStrength {
   readonly value: number = 0;
@@ -61,6 +63,28 @@ class AllAffinityAnthemEffects extends Effect {
       ]
     ]));
   }
+}
+
+class AffinityAnthemFullHpEffect extends Effect {
+  readonly color?: ExtendedColor;
+
+  constructor(color?: ExtendedColor) {
+    super();
+    this.id = `shared.affinity-anthem-full-hp-${color ? getColorName(color) : 'all'}`;
+    this.color = color;
+    this.affinityModifier = Object.fromEntries([
+      [
+        color,
+        [
+          AnthemStrength.NORMAL.value,
+          AnthemStrength.NORMAL.value,
+          AnthemStrength.NORMAL.value,
+        ]
+      ]
+    ]);
+  }
+
+  activeCondition = (game: Game) => game.hp === GameUtils.getTotalHp(game);
 }
 
 export const affinityAnthemEffects = {
@@ -188,4 +212,13 @@ export const affinityAnthemEffects = {
   hatredAffinityAnthemTeamGreen: new AffinityAnthemEffects('G', AnthemStrength.HATRED, AnthemTargets.TEAM),
   hatredAffinityAnthemTeamColorless: new AffinityAnthemEffects('C', AnthemStrength.HATRED, AnthemTargets.TEAM),
   hatredAffinityAnthemTeamAll: new AllAffinityAnthemEffects(AnthemStrength.HATRED, AnthemTargets.TEAM),
+
+  // Conditional
+  affinityAnthemConditionalFullHpWhite: new AffinityAnthemFullHpEffect('W'),
+  affinityAnthemConditionalFullHpBlue: new AffinityAnthemFullHpEffect('U'),
+  affinityAnthemConditionalFullHpBlack: new AffinityAnthemFullHpEffect('B'),
+  affinityAnthemConditionalFullHpRed: new AffinityAnthemFullHpEffect('R'),
+  affinityAnthemConditionalFullHpGreen: new AffinityAnthemFullHpEffect('G'),
+  affinityAnthemConditionalFullHpColorless: new AffinityAnthemFullHpEffect('C'),
+  affinityAnthemConditionalFullHpAll: new AffinityAnthemFullHpEffect(),
 };

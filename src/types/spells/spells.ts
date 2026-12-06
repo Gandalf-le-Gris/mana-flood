@@ -1,4 +1,6 @@
+import { AdamantWill } from './AdamantWill';
 import { AncestralRecall } from './AncestralRecall';
+import { BlessedLight } from './BlessedLight';
 import { DarkRitual } from './DarkRitual';
 import { Decimate } from './Decimate';
 import { GiantGrowth } from './GiantGrowth';
@@ -6,11 +8,13 @@ import { GoForTheThroat } from './GoForTheThroat';
 import { HealingSalve } from './HealingSalve';
 import { LightningBolt } from './LightningBolt';
 import { NaturesLore } from './NaturesLore';
+import { PrismaticEnding } from './PrismaticEnding';
 import { RazeToTheGround } from './RazeToTheGround';
 import type { Spell } from './Spell';
 import { SplittingThePowerstone } from './SplittingThePowerstone';
 import { TeferisProtection } from './TeferisProtection';
 import { TimeStretch } from './TimeStretch';
+import { TouchTheSpiritRealm } from './TouchTheSpiritRealm';
 
 export const spells: typeof Spell[] = [
   LightningBolt,
@@ -25,6 +29,10 @@ export const spells: typeof Spell[] = [
   GoForTheThroat,
   RazeToTheGround,
   SplittingThePowerstone,
+  AdamantWill,
+  PrismaticEnding,
+  BlessedLight,
+  TouchTheSpiritRealm,
 ];
 
 export function buildSpell(spell: string | Spell): Spell {

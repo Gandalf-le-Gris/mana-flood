@@ -1,7 +1,11 @@
+import { DivineSacrament } from "./DivineSacrament";
+import { Dub } from "./Dub";
 import type { Enchantment } from "./Enchantment";
 import { FertileGround } from './FertileGround';
+import { GlasswingGrace } from "./GlasswingGrace";
 import { MirarisWake } from "./MirarisWake";
 import { OneWithTheMultiverse } from './OneWithTheMultiverse';
+import { OnSerrasWings } from "./OnSerrasWings";
 import { Pacifism } from './Pacifism';
 import { ParallelLives } from './ParallelLives';
 import { SeismicAssault } from './SeismicAssault';
@@ -19,6 +23,10 @@ export const enchantments: typeof Enchantment[] = [
   SeismicAssault,
   TectonicInstability,
   OneWithTheMultiverse,
+  DivineSacrament,
+  Dub,
+  OnSerrasWings,
+  GlasswingGrace,
 ];
 
 export function buildEnchantment(enchantment: string | Enchantment): Enchantment {

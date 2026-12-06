@@ -4,7 +4,7 @@
       <div class="board" :style="boardStyle">
         <transition-group name="orb-fade">
           <mana-orb
-            v-for="orb in orbs"
+            v-for="orb in game.orbs"
             :key="orb.uuid"
             :color="orb.color"
             :size="orbSize"
@@ -33,7 +33,6 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores/gameStore';
 import { extendedColors, type ExtendedColor } from '@/types/Color';
-import { Game } from '@/types/Game';
 import { Orb } from '@/types/Orb';
 import type { Effect } from '@/types/effects/Effect.ts';
 import { choice } from '@/utils/ArrayUtils';
@@ -61,9 +60,8 @@ const mousePos = ref({ x: 0, y: 0 });
 const boardScale = ref({ x: 1, y: 1 });
 const timer = ref(0);
 
-const orbs = ref<Orb[]>([]);
 
-const game = computed<Game>(() => useGameStore().current!);
+const game = useGameStore().current!;
 
 const boardStyle = computed(() => ({
   width: `${cols.value * orbSize.value}px`,
@@ -79,18 +77,20 @@ const getOrbStyle = (orb: Orb) => {
   };
 };
 
-const getOrbAt = (r: number, c: number) => orbs.value.find(o => o.r === r && o.c === c);
+const getOrbAt = (r: number, c: number) => game.orbs.find(o => o.r === r && o.c === c);
 
 async function initOrbs() {
-  const newOrbs: Orb[] = [];
-  for (let r = 0; r < rows.value; r++) {
-    for (let c = 0; c < cols.value; c++) {
-      newOrbs.push(new Orb(choice(extendedColors), r, c));
+  if (game.orbs.length < cols.value * rows.value) {
+    const newOrbs: Orb[] = [];
+    for (let r = 0; r < rows.value; r++) {
+      for (let c = 0; c < cols.value; c++) {
+        newOrbs.push(new Orb(choice(extendedColors), r, c));
+      }
     }
-  }
-  orbs.value = newOrbs;
-  if (findMatches().length) {
-    await initOrbs();
+    game.orbs = newOrbs;
+    if (findMatches().length) {
+      await initOrbs();
+    }
   }
 }
 
@@ -106,7 +106,7 @@ async function processMatches() {
   const coordsToRemove = new Set(
     matches.flatMap(g => g.coords.map(c => `${c.r},${c.c}`))
   );
-  orbs.value = orbs.value.filter(o => !coordsToRemove.has(`${o.r},${o.c}`));
+  game.orbs = game.orbs.filter(o => !coordsToRemove.has(`${o.r},${o.c}`));
 
   await delay(400);
 
@@ -134,7 +134,7 @@ async function collapseColumns() {
 }
 
 async function refillBoard() {
-  const activeEffects: Effect[] = GameUtils.getActiveEffects(game.value);
+  const activeEffects: Effect[] = GameUtils.getActiveEffects(game);
   const weights: Record<ExtendedColor, number> = {
     W: 1,
     U: 1,
@@ -156,7 +156,7 @@ async function refillBoard() {
   const weightedArray: [ExtendedColor, number][] = Object.entries(weights) as [ExtendedColor, number][];
   const totalWeight: number = weightedArray.reduce((acc, [_, x]) => acc + x, 0);
 
-  const newOrbs = [...orbs.value];
+  const newOrbs = [...game.orbs];
   for (let c = 0; c < cols.value; c++) {
     for (let r = 0; r < rows.value; r++) {
       const idx = r * cols.value + c;
@@ -166,7 +166,7 @@ async function refillBoard() {
       }
     }
   }
-  orbs.value = newOrbs;
+  game.orbs = newOrbs;
 }
 
 function getNextColor(weightedArray: [ExtendedColor, number][], totalWeight: number): ExtendedColor {
@@ -352,7 +352,7 @@ async function onMouseUp() {
   await processMatches();
 }
 
-const totalTimer = computed<number>(() => GameUtils.getTotalTimer(game.value));
+const totalTimer = computed<number>(() => GameUtils.getTotalTimer(game));
 const timerWidth = computed<string>(() => `calc(${timer.value / totalTimer.value * 100}% - 200px)`);
 const timerTimeout = ref<number>(-1);
 
@@ -378,7 +378,7 @@ async function convertOrbs(count: number, toColor: ExtendedColor, fromColor?: Ex
   if (isProcessing.value || isDragging.value) return false;
   isProcessing.value = true;
   try {
-    const eligibleOrbs = orbs.value.filter(o => {
+    const eligibleOrbs = game.orbs.filter(o => {
       if (fromColor) {
         return o.color === fromColor && o.color !== toColor;
       }
@@ -416,7 +416,7 @@ async function destroyOrbs(count: number, avoidColor?: ExtendedColor): Promise<b
   if (isProcessing.value || isDragging.value) return false;
   isProcessing.value = true;
   try {
-    const eligibleOrbs = orbs.value.filter(o => o.color !== avoidColor);
+    const eligibleOrbs = game.orbs.filter(o => o.color !== avoidColor);
 
     if (eligibleOrbs.length === 0) return false;
 
@@ -432,7 +432,7 @@ async function destroyOrbs(count: number, avoidColor?: ExtendedColor): Promise<b
     const coordsToRemove = new Set(
       selected.map(c => `${c.r},${c.c}`)
     );
-    orbs.value = orbs.value.filter(o => !coordsToRemove.has(`${o.r},${o.c}`));
+    game.orbs = game.orbs.filter(o => !coordsToRemove.has(`${o.r},${o.c}`));
     await delay(200);
     await collapseColumns();
     await refillBoard();
@@ -448,8 +448,8 @@ async function shuffleBoard(): Promise<boolean> {
   if (isProcessing.value || isDragging.value) return false;
   isProcessing.value = true;
   try {
-    const colors = orbs.value.map(o => o.color).sort(() => Math.random() - 0.5);
-    orbs.value.forEach((orb, i) => {
+    const colors = game.orbs.map(o => o.color).sort(() => Math.random() - 0.5);
+    game.orbs.forEach((orb, i) => {
       orb.color = colors[i];
     });
     await delay(500);

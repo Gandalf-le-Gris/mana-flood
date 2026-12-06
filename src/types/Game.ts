@@ -1,4 +1,5 @@
 import { baseCreatures, basePlanes } from '@/stores/unlocksStore';
+import type { Orb } from './Orb';
 
 export interface ShopContent {
   creature?: string,
@@ -12,6 +13,8 @@ export class Game {
   uuid: string = crypto.randomUUID();
   lastUpdated: number = Date.now();
   current: boolean = true;
+
+  orbs: Orb[] = [];
 
   floor: number = 0;
   plane: string = basePlanes[0];
