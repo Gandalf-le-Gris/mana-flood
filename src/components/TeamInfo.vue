@@ -127,6 +127,7 @@ function canActivate(index: number): boolean {
   if (!battleContext || !battleContext.canAct()) return false;
   const creature = team.value[index];
   if (!creature?.activatedAbility) return false;
+  if (GameUtils.countEffectActive(game, 'enemy.creature-lock')) return false;
   return (game.cooldowns?.[index] ?? 0) <= 0 && creature?.activatedAbility.condition(game, { sourceIndex: index });
 }
 
@@ -182,6 +183,7 @@ async function heal(amount: number) {
 }
 
 async function rechargeCreature(index: number, turns: number) {
+  if (turns < 0 && GameUtils.countEffectActive(game, 'team.delay-immunity')) return;
   if (game.cooldowns[index] != undefined) {
     game.cooldowns[index] = Math.max(0, game.cooldowns[index] - turns);
   }
@@ -191,6 +193,7 @@ async function rechargeCreature(index: number, turns: number) {
 }
 
 async function rechargeArtifact(index: number, turns: number) {
+  if (turns < 0 && GameUtils.countEffectActive(game, 'team.delay-immunity')) return;
   if (game.artifactCooldowns[index] != undefined) {
     game.artifactCooldowns[index] = Math.max(0, game.artifactCooldowns[index] - turns);
   }

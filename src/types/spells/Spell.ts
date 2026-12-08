@@ -10,4 +10,6 @@ export class Spell {
   pool: Record<string, Rarity> = {};
 
   activatedAbility: ActivatedEffect = conversionEffects.colorlessConversion;
+
+  token: boolean = false;
 }

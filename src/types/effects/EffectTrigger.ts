@@ -13,4 +13,5 @@ export enum EffectTrigger {
   OVERHEAL,
   DAMAGE_DEALT,
   ARTIFACT,
+  ATTACKED,
 }

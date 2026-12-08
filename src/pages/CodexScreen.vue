@@ -95,7 +95,6 @@
           :key="creature.name"
           :character="(creature as Creature)"
           :size="160"
-          :cost="creature.cost"
           :class="{ grayscale: !creature.unlocked }"
         />
       </template>
@@ -232,7 +231,6 @@ const allCards: ComputedRef<((Creature | Artifact | Enchantment | Spell) & { dis
 
 const cardList: ComputedRef<((Creature | Artifact | Enchantment | Spell) & { displayName: string, cost: number, unlocked: boolean })[]> = computed(() => {
   const displayName: string = filters.value.displayName?.toLowerCase() ?? '';
-  console.log(filters.value.plane)
   return allCards.value
     .filter(c =>
       !(c as Creature).token
@@ -241,9 +239,6 @@ const cardList: ComputedRef<((Creature | Artifact | Enchantment | Spell) & { dis
       && (!filters.value.plane || c.pool[filters.value.plane] != undefined)
     )
     .sort((a, b) => {
-      if (a.unlocked !== b.unlocked) {
-        return a.unlocked ? -1 : 1;
-      }
       if (sort.value.field === 'cost' && a.cost !== b.cost) {
         return sort.value.ascending ? (a.cost as number) - (b.cost as number) : (b.cost as number) - (a.cost as number);
       }
@@ -349,6 +344,7 @@ watch(() => currentCategory.value, (newVal, oldVal) => {
 }
 
 .list {
+  max-height: 100%;
   padding: 20px;
   margin-left: auto;
   margin-right: auto;

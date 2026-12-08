@@ -1,6 +1,8 @@
 import { AcademyJourneymage } from './AcademyJourneymage';
+import { AcademyLoremaster } from './AcademyLoremaster';
 import { AnointedChorister } from './AnointedChorister';
 import { Auramancer } from './Auramancer';
+import { Barrin } from './Barrin';
 import { BenalishHonorGuard } from './BenalishHonorGuard';
 import { BenalishMarshal } from './BenalishMarshal';
 import { CabalEvangel } from './CabalEvangel';
@@ -9,11 +11,13 @@ import { CityscapeLeveler } from './CityscapeLeveler';
 import { CombatThresher } from './CombatThresher';
 import type { Creature } from "./Creature";
 import { DanithaCapashen } from './DanithaCapashen';
+import { Ertai } from './Ertai';
 import { Feldon } from './Feldon';
 import { ForgefireAutomaton } from './ForgefireAutomaton';
 import { GrizzlyBears } from './GrizzlyBears';
 import { GuardianOfNewBenalia } from './GuardianOfNewBenalia';
 import { HeavyweightDemolisher } from './HeavyweightDemolisher';
+import { Jhoira } from './Jhoira';
 import { Juggernaut } from './Juggernaut';
 import { Karnstruct } from './Karnstruct';
 import { KnightOfNewBenalia } from './KnightOfNewBenalia';
@@ -21,15 +25,20 @@ import { LlanowarElves } from "./LlanowarElves";
 import { Loran } from './Loran';
 import { LyraDawnbringer } from './LyraDawnbringer';
 import { Mishra } from './Mishra';
+import { PeregrineDrake } from './PeregrineDrake';
 import { PerennialBehemoth } from './PerennialBehemoth';
 import { ProdigalSorcerer } from './ProdigalSorcerer';
+import { SageOfLatNam } from './SageOfLatNam';
 import { SanctumPrelate } from './SanctumPrelate';
 import { Serra } from './Serra';
 import { SerraAngel } from './SerraAngel';
 import { SkirkProspector } from "./SkirkProspector";
 import { Soldier } from './Soldier';
 import { SpotterThopter } from './SpotterThopter';
+import { Teferi } from './Teferi';
+import { TeferisProtege } from './TeferisProtege';
 import { Titania } from './Titania';
+import { TolarianScholar } from './TolarianScholar';
 import { Tormod } from './Tormod';
 import { TorstenVonUrsus } from './TorstenVonUrsus';
 import { UniversalAutomaton } from './UniversalAutomaton';
@@ -77,6 +86,15 @@ export const creatures: typeof Creature[] = [
   SerraAngel,
   TorstenVonUrsus,
   Soldier,
+  TeferisProtege,
+  TolarianScholar,
+  AcademyLoremaster,
+  SageOfLatNam,
+  PeregrineDrake,
+  Ertai,
+  Jhoira,
+  Teferi,
+  Barrin,
 ];
 
 export function buildCreature(creature: string | Creature): Creature {

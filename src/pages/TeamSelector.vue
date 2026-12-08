@@ -296,6 +296,7 @@ function startGame() {
 }
 
 .list {
+  max-height: 100%;
   padding: 20px;
   margin-left: auto;
   margin-right: auto;

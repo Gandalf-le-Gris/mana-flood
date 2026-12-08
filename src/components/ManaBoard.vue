@@ -80,17 +80,15 @@ const getOrbStyle = (orb: Orb) => {
 const getOrbAt = (r: number, c: number) => game.orbs.find(o => o.r === r && o.c === c);
 
 async function initOrbs() {
-  if (game.orbs.length < cols.value * rows.value) {
-    const newOrbs: Orb[] = [];
-    for (let r = 0; r < rows.value; r++) {
-      for (let c = 0; c < cols.value; c++) {
-        newOrbs.push(new Orb(choice(extendedColors), r, c));
-      }
+  const newOrbs: Orb[] = [];
+  for (let r = 0; r < rows.value; r++) {
+    for (let c = 0; c < cols.value; c++) {
+      newOrbs.push(new Orb(choice(extendedColors), r, c));
     }
-    game.orbs = newOrbs;
-    if (findMatches().length) {
-      await initOrbs();
-    }
+  }
+  game.orbs = newOrbs;
+  if (findMatches().length) {
+    await initOrbs();
   }
 }
 
@@ -470,7 +468,11 @@ defineExpose({
   isBusy,
 });
 
-onMounted(initOrbs);
+onMounted(() => {
+  if (game.orbs.length < cols.value * rows.value) {
+    initOrbs();
+  }
+});
 </script>
 
 <style lang="scss" scoped>
@@ -540,7 +542,7 @@ onMounted(initOrbs);
 
 .timer {
   position: absolute;
-  top: calc(100% + 40px);
+  top: -60px;
   left: 50%;
   transform: translateX(-50%);
   width: v-bind('timerWidth');

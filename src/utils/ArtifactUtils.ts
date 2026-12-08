@@ -1,9 +1,16 @@
 import { artifacts } from "@/types/artifacts/artifacts";
-import type { Rarity } from "@/types/creatures/Creature";
+import { Rarity } from "@/types/creatures/Creature";
 import { PoolUtils } from "./PoolUtils";
+import type { Artifact } from '@/types/artifacts/Artifact';
 
 export class ArtifactUtils {
   static getRandomArtifact(plane: string, rarity?: Rarity | number): string {
     return PoolUtils.getRandomItem(artifacts, plane, rarity, 'spellbook');
+  }
+
+  static getRarity(artifact: Artifact): Rarity {
+    if (artifact.token)
+      return Rarity.COMMON;
+    return Object.values(artifact.pool).reduce((acc, x) => x > acc ? x : acc, Rarity.BOSS);
   }
 }

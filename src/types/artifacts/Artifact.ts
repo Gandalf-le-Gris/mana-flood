@@ -11,4 +11,6 @@ export class Artifact {
 
   teamEffects: Effect[] = [];
   activatedAbility?: ActivatedEffect;
+
+  token: boolean = false;
 }

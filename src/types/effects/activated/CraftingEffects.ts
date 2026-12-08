@@ -4,7 +4,7 @@ import { ArtifactUtils } from '@/utils/ArtifactUtils';
 import { Rarity } from '@/types/creatures/Creature';
 import { EnchantmentUtils } from '@/utils/EnchantmentsUtils';
 import { CreatureUtils } from '@/utils/CreatureUtils';
-import { GameUtils } from '@/utils/GameUtils';
+import { GameUtils, type EventParams } from '@/utils/GameUtils';
 import type { Game } from '@/types/Game';
 import { SpellUtils } from '@/utils/SpellUtils';
 
@@ -27,7 +27,7 @@ class CreatureCraftingEffect extends ActivatedEffect {
     this.strength = strength;
   }
 
-  async execute(context: BattleContext, { sourceIndex }: { sourceIndex: number } ): Promise<boolean> {
+  async execute(context: BattleContext, { sourceIndex }: { sourceIndex: number }): Promise<boolean> {
     context.game.team[sourceIndex] = CreatureUtils.getRandomCreature(
       context.game.plane,
       this.strength === CraftingStrength.MINOR
@@ -54,7 +54,7 @@ class ArtifactCraftingEffect extends ActivatedEffect {
     this.strength = strength;
   }
 
-  async execute(context: BattleContext, { sourceIndex }: { sourceIndex: number } ): Promise<boolean> {
+  async execute(context: BattleContext, { sourceIndex }: { sourceIndex: number }): Promise<boolean> {
     context.game.artifacts[sourceIndex] = ArtifactUtils.getRandomArtifact(
       context.game.plane,
       this.strength === CraftingStrength.MINOR
@@ -80,7 +80,7 @@ class EnchantmentCraftingEffect extends ActivatedEffect {
     this.strength = strength;
   }
 
-  async execute(context: BattleContext, { sourceIndex }: { sourceIndex: number } ): Promise<boolean> {
+  async execute(context: BattleContext, { sourceIndex }: { sourceIndex: number }): Promise<boolean> {
     context.game.enchantments[sourceIndex] = EnchantmentUtils.getRandomEnchantment(
       context.game.plane,
       this.strength === CraftingStrength.MINOR
@@ -105,7 +105,7 @@ class SpellCraftingEffect extends ActivatedEffect {
     this.strength = strength;
   }
 
-  async execute(context: BattleContext ): Promise<boolean> {
+  async execute(context: BattleContext): Promise<boolean> {
     const index = context.game.spells.findIndex(s => !s);
     if (index < 0) return false;
 
@@ -127,6 +127,36 @@ class SpellCraftingEffect extends ActivatedEffect {
   }
 }
 
+class MemoryJarEffect extends ActivatedEffect {
+  id = 'memory-jar';
+  cooldown = 1;
+  async execute(context: BattleContext, { sourceIndex }: EventParams): Promise<boolean> {
+    if (sourceIndex == undefined) return false;
+    context.game.artifacts[sourceIndex] = null;
+    context.game.artifactCooldowns[sourceIndex] = 0;
+    for (let i = 0; i < context.game.spells.length; i++) {
+      const index = context.game.spells.findIndex(s => !s);
+      if (index < 0) return false;
+      context.game.spells[index] = SpellUtils.getRandomSpell(context.game.plane);
+    }
+    return true;
+  }
+}
+
+class FranticSearchEffect extends ActivatedEffect {
+  id = 'frantic-search';
+  cooldown = 12;
+  async execute(context: BattleContext ): Promise<boolean> {
+    const index = context.game.spells.findIndex(s => !s);
+    if (index < 0) return false;
+    context.game.spells[index] = SpellUtils.getRandomSpell(
+      context.game.plane,
+      Rarity.COMMON
+    );
+    return true;
+  }
+}
+
 export const craftingEffects = {
   minorCreatureCrafting: new CreatureCraftingEffect(CraftingStrength.MINOR),
   creatureCrafting: new CreatureCraftingEffect(CraftingStrength.NORMAL),
@@ -140,4 +170,6 @@ export const craftingEffects = {
   minorSpellCrafting: new SpellCraftingEffect(CraftingStrength.MINOR),
   spellCrafting: new SpellCraftingEffect(CraftingStrength.NORMAL),
   majorSpellCrafting: new SpellCraftingEffect(CraftingStrength.MAJOR),
+  franticSearch: new FranticSearchEffect(),
+  memoryJar: new MemoryJarEffect(),
 }

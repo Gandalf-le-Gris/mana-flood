@@ -131,6 +131,7 @@ async function rechargeArtifact(index: number, turns: number) {
 }
 
 async function delayEnemy(turns: number, targetIndex?: number) {
+  if (turns < 0 && GameUtils.countEffectActive(game, 'enemy.delay-immunity')) return;
   const target: number = targetIndex !== undefined
     ? targetIndex
     : (priorities.value.length ? priorities.value[0] : enemies.value.findIndex(c => c.hp > 0));
@@ -210,12 +211,16 @@ async function healAllEnemies(amount: HealAmount) {
 }
 
 async function enemyTurn() {
-  for (const enemy of enemies.value) {
+  for (let i = 0; i < enemies.value.length; i++) {
+    const enemy = enemies.value[i];
     if (enemy.hp > 0) {
       enemy.timer--;
       if (!enemy.timer) {
         enemy.timer = enemy.speed;
         await teamInfo.value?.takeDamage(GameUtils.computeEnemyDamage(game, enemy, enemies.value.filter(e => e.hp > 0)));
+        if (battleContext) {
+          await GameUtils.broadcastEvent(battleContext, EffectTrigger.ATTACKED, { sourceIndex: i });
+        }
       }
     }
   }

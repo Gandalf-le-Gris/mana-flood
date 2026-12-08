@@ -18,13 +18,11 @@ class ReanimateEffect extends ActivatedEffect {
   }
 
   condition = (game: Game) => {
-    console.log(game.killedEnemies, this.findReanimationTarget(game))
     return !!this.findReanimationTarget(game);
   }
 
   findReanimationTarget(game: Game): string | null {
     for (let i = game.killedEnemies.length - 1; i >= 0; i--) {
-      console.log(buildCreature(game.killedEnemies[i]))
       if (buildCreature(game.killedEnemies[i]).activatedAbility?.id !== this.id) {
         return game.killedEnemies[i];
       }

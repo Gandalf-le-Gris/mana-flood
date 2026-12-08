@@ -4,6 +4,8 @@ import { MeditationRealm } from './MeditationRealm';
 import { NewBenalia } from './NewBenalia';
 import type { Plane } from "./Plane";
 import { Ravnica } from './Ravnica';
+import { Tolaria } from './Tolaria';
+import { Urborg } from './Urborg';
 import { Zendikar } from './Zendikar';
 
 export const planes: typeof Plane[] = [
@@ -11,6 +13,8 @@ export const planes: typeof Plane[] = [
 
   Dominaria,
   NewBenalia,
+  Tolaria,
+  Urborg,
   Llanowar,
 
   Ravnica,

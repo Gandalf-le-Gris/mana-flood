@@ -7,7 +7,6 @@ class OffensiveHealEffect extends Effect {
   id = 'team.offensive-heal';
   trigger = EffectTrigger.HEAL;
   effect = async (context: BattleContext, { amount }: EventParams) => {
-    console.log(amount)
     if (amount)
       await context.damageEnemy(Math.round(amount / 2));
   };

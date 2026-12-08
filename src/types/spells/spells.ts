@@ -3,16 +3,21 @@ import { AncestralRecall } from './AncestralRecall';
 import { BlessedLight } from './BlessedLight';
 import { DarkRitual } from './DarkRitual';
 import { Decimate } from './Decimate';
+import { FranticSearch } from './FranticSearch';
 import { GiantGrowth } from './GiantGrowth';
 import { GoForTheThroat } from './GoForTheThroat';
 import { HealingSalve } from './HealingSalve';
+import { JointExploration } from './JointExploration';
 import { LightningBolt } from './LightningBolt';
+import { Miscast } from './Miscast';
 import { NaturesLore } from './NaturesLore';
 import { PrismaticEnding } from './PrismaticEnding';
 import { RazeToTheGround } from './RazeToTheGround';
 import type { Spell } from './Spell';
 import { SplittingThePowerstone } from './SplittingThePowerstone';
+import { StrokeOfGenius } from './StrokeOfGenius';
 import { TeferisProtection } from './TeferisProtection';
+import { ThinkTwice, ThinkTwiceToken } from './ThinkTwice';
 import { TimeStretch } from './TimeStretch';
 import { TouchTheSpiritRealm } from './TouchTheSpiritRealm';
 
@@ -33,6 +38,12 @@ export const spells: typeof Spell[] = [
   PrismaticEnding,
   BlessedLight,
   TouchTheSpiritRealm,
+  ThinkTwice,
+  ThinkTwiceToken,
+  JointExploration,
+  FranticSearch,
+  StrokeOfGenius,
+  Miscast,
 ];
 
 export function buildSpell(spell: string | Spell): Spell {

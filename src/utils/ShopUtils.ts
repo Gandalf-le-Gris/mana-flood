@@ -7,6 +7,7 @@ import { SpellUtils } from './SpellUtils';
 import { GameUtils } from './GameUtils';
 import { CreatureUtils } from './CreatureUtils';
 import { Rarity } from '@/types/creatures/Creature';
+import { buildArtifact } from '@/types/artifacts/artifacts';
 
 export class ShopUtils {
   static getShop(game: Game): ShopContent {
@@ -36,6 +37,17 @@ export class ShopUtils {
         }
       }
       shopContent.creature = CreatureUtils.getRandomCreature(game.plane, targetRarity);
+    }
+
+    if (GameUtils.countEffectActive(game, 'team.better-artifact-rewards')) {
+      let targetRarity;
+      if (shopContent.artifact) {
+        targetRarity = ArtifactUtils.getRarity(buildArtifact(shopContent.artifact));
+        if (Math.random() < .3) {
+          targetRarity = Rarity.getHigerRarity(targetRarity);
+        }
+      }
+      shopContent.artifact = ArtifactUtils.getRandomArtifact(game.plane, targetRarity);
     }
 
     if (Object.values(shopContent).filter(v => v).length < 2)

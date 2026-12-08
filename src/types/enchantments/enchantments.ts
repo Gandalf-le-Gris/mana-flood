@@ -1,3 +1,5 @@
+import { ArcaneFlight } from './ArcaneFlight';
+import { Confiscate } from './Confiscate';
 import { DivineSacrament } from "./DivineSacrament";
 import { Dub } from "./Dub";
 import type { Enchantment } from "./Enchantment";
@@ -6,12 +8,14 @@ import { GlasswingGrace } from "./GlasswingGrace";
 import { MirarisWake } from "./MirarisWake";
 import { OneWithTheMultiverse } from './OneWithTheMultiverse';
 import { OnSerrasWings } from "./OnSerrasWings";
+import { Opposition } from './Opposition';
 import { Pacifism } from './Pacifism';
 import { ParallelLives } from './ParallelLives';
 import { SeismicAssault } from './SeismicAssault';
 import { SneakAttack } from './SneakAttack';
 import { TectonicInstability } from './TectonicInstability';
 import { TeferisTutelage } from './TeferisTutelage';
+import { Telepathy } from './Telepathy';
 
 export const enchantments: typeof Enchantment[] = [
   MirarisWake,
@@ -27,6 +31,10 @@ export const enchantments: typeof Enchantment[] = [
   Dub,
   OnSerrasWings,
   GlasswingGrace,
+  ArcaneFlight,
+  Telepathy,
+  Confiscate,
+  Opposition,
 ];
 
 export function buildEnchantment(enchantment: string | Enchantment): Enchantment {

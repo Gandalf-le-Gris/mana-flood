@@ -1,5 +1,6 @@
 import { AdaptiveOmnitool } from "./AdaptiveOmnitool";
 import type { Artifact } from "./Artifact";
+import { BarrinsCodex } from './BarrinsCodex';
 import { CharcoalDiamond } from './CharcoalDiamond';
 import { ChromaticStar } from './ChromaticStar';
 import { FireDiamond } from './FireDiamond';
@@ -7,7 +8,9 @@ import { GildedLotus } from './GildedLotus';
 import { GoblinFirebomb } from './GoblinFirebomb';
 import { HerosHeirloom } from "./HerosHeirloom";
 import { JoustingLance } from "./JoustingLance";
+import { LotusBlossom } from './LotusBlossom';
 import { MarbleDiamond } from './MarbleDiamond';
+import { MemoryJar } from './MemoryJar';
 import { MossDiamond } from './MossDiamond';
 import { PowerstoneShard } from './PowerstoneShard';
 import { ShieldOfTheRealm } from "./ShieldOfTheRealm";
@@ -17,6 +20,7 @@ import { SparringConstruct } from "./SparringConstruct";
 import { Spellbook } from './Spellbook';
 import { TheMightstoneAndWeakstone } from './TheMightstoneAndWeakstone';
 import { ThranDynamo } from './ThranDynamo';
+import { UrzasBlueprints } from './UrzasBlueprints';
 import { UrzasSylex } from './UrzasSylex';
 import { WornPowerstone } from './WornPowerstone';
 
@@ -41,6 +45,10 @@ export const artifacts: typeof Artifact[] = [
   HerosHeirloom,
   SparringConstruct,
   JoustingLance,
+  LotusBlossom,
+  BarrinsCodex,
+  UrzasBlueprints,
+  MemoryJar,
 ];
 
 export function buildArtifact(artifact: string | Artifact): Artifact {

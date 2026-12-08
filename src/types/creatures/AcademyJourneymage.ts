@@ -22,6 +22,7 @@ export class AcademyJourneymage extends Creature {
 
   pool = {
     'dominaria': Rarity.COMMON,
+    'tolaria': Rarity.COMMON,
   };
   
   enemyEffects = [affinityEffects.blueAffinity];

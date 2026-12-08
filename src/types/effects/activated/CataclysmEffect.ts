@@ -7,13 +7,13 @@ class CataclysmEffect extends ActivatedEffect {
   id = 'cataclysm';
 
   async execute(context: BattleContext, { sourceIndex }: EventParams): Promise<boolean> {
-      if (sourceIndex == undefined) return false;
-      context.game.artifacts[sourceIndex] = null;
-      context.game.artifactCooldowns[sourceIndex] = 0;
-      await context.destroyOrbs(30);
-      await context.executeAllEnemies();
-      return true;
-    }
+    if (sourceIndex == undefined) return false;
+    context.game.artifacts[sourceIndex] = null;
+    context.game.artifactCooldowns[sourceIndex] = 0;
+    await context.destroyOrbs(30);
+    await context.executeAllEnemies();
+    return true;
+  }
 }
 
 export const cataclysmEffect = new CataclysmEffect();
