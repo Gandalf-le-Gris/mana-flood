@@ -2,6 +2,7 @@ import { extendedColors, getColorName, type ExtendedColor } from '@/types/Color'
 import { Effect } from '../Effect';
 import type { Game } from '@/types/Game';
 import { GameUtils } from '@/utils/GameUtils';
+import { buildCreature } from '@/types/creatures/creatures';
 
 class AnthemStrength {
   readonly value: number = 0;
@@ -85,6 +86,38 @@ class AffinityAnthemFullHpEffect extends Effect {
   }
 
   activeCondition = (game: Game) => game.hp === GameUtils.getTotalHp(game);
+}
+
+class AffinityAnthemLowHpEffect extends Effect {
+  readonly color?: ExtendedColor;
+
+  constructor(color?: ExtendedColor) {
+    super();
+    this.id = `shared.affinity-anthem-low-hp-${color ? getColorName(color) : 'all'}`;
+    this.color = color;
+    this.affinityModifier = Object.fromEntries([
+      [
+        color,
+        [
+          AnthemStrength.NORMAL.value,
+          AnthemStrength.NORMAL.value,
+          AnthemStrength.NORMAL.value,
+        ]
+      ]
+    ]);
+  }
+
+  activeCondition = (game: Game) => game.hp <= GameUtils.getTotalHp(game) * .5;
+}
+
+class TraxosEffect extends Effect {
+  id = 'team.traxos-affinity';
+  affinityModifier = { C: [20, 0, 0] as [number, number, number] };
+  activeCondition = (game: Game) => game.team
+    .filter(c => c)
+    .map(c => buildCreature(c!))
+    .filter(c => !c.colors.length)
+    .length >= 3;
 }
 
 export const affinityAnthemEffects = {
@@ -221,4 +254,15 @@ export const affinityAnthemEffects = {
   affinityAnthemConditionalFullHpGreen: new AffinityAnthemFullHpEffect('G'),
   affinityAnthemConditionalFullHpColorless: new AffinityAnthemFullHpEffect('C'),
   affinityAnthemConditionalFullHpAll: new AffinityAnthemFullHpEffect(),
+
+  affinityAnthemConditionalLowHpWhite: new AffinityAnthemLowHpEffect('W'),
+  affinityAnthemConditionalLowHpBlue: new AffinityAnthemLowHpEffect('U'),
+  affinityAnthemConditionalLowHpBlack: new AffinityAnthemLowHpEffect('B'),
+  affinityAnthemConditionalLowHpRed: new AffinityAnthemLowHpEffect('R'),
+  affinityAnthemConditionalLowHpGreen: new AffinityAnthemLowHpEffect('G'),
+  affinityAnthemConditionalLowHpColorless: new AffinityAnthemLowHpEffect('C'),
+  affinityAnthemConditionalLowHpAll: new AffinityAnthemLowHpEffect(),
+
+  //Unique
+  traxos: new TraxosEffect(),
 };

@@ -1,6 +1,6 @@
 import type { Color } from "../Color";
 import { Rarity } from "../creatures/Creature";
-import { lifelinkEffect } from "../effects/team/LifelinkEffect";
+import { lifelinkEffects } from '../effects/team/LifelinkEffects';
 import { Enchantment } from "./Enchantment";
 
 export class OnSerrasWings extends Enchantment {
@@ -11,5 +11,5 @@ export class OnSerrasWings extends Enchantment {
     'new-benalia': Rarity.RARE,
   }
 
-  teamEffects = [lifelinkEffect];
+  teamEffects = [lifelinkEffects.white];
 }

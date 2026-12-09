@@ -1,5 +1,8 @@
 import { ArcaneFlight } from './ArcaneFlight';
+import { CausticTar } from './CausticTar';
 import { Confiscate } from './Confiscate';
+import { DemonicLore } from './DemonicLore';
+import { DemonicVigor } from './DemonicVigor';
 import { DivineSacrament } from "./DivineSacrament";
 import { Dub } from "./Dub";
 import type { Enchantment } from "./Enchantment";
@@ -13,6 +16,7 @@ import { Pacifism } from './Pacifism';
 import { ParallelLives } from './ParallelLives';
 import { SeismicAssault } from './SeismicAssault';
 import { SneakAttack } from './SneakAttack';
+import { StrongholdArena } from './StrongholdArena';
 import { TectonicInstability } from './TectonicInstability';
 import { TeferisTutelage } from './TeferisTutelage';
 import { Telepathy } from './Telepathy';
@@ -35,6 +39,10 @@ export const enchantments: typeof Enchantment[] = [
   Telepathy,
   Confiscate,
   Opposition,
+  CausticTar,
+  StrongholdArena,
+  DemonicVigor,
+  DemonicLore,
 ];
 
 export function buildEnchantment(enchantment: string | Enchantment): Enchantment {

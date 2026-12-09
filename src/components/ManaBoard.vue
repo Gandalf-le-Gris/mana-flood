@@ -51,7 +51,8 @@ const props = withDefaults(defineProps<{
 const rows = ref(5);
 const cols = ref(6);
 const orbSize = ref(150);
-const isProcessing = ref(false);
+const pendingOpsCount = ref(0);
+const isProcessing = computed(() => pendingOpsCount.value > 0);
 const isDragging = ref(false);
 const activeOrb = ref<Orb | null>(null);
 const boardRect = ref<DOMRect | null>(null);
@@ -59,6 +60,17 @@ const grabOffset = { x: 0, y: 0 };
 const mousePos = ref({ x: 0, y: 0 });
 const boardScale = ref({ x: 1, y: 1 });
 const timer = ref(0);
+
+let boardQueue: Promise<unknown> = Promise.resolve();
+
+function enqueueBoardOp<T>(op: () => Promise<T>): Promise<T> {
+  pendingOpsCount.value++;
+  const run = boardQueue.then(op, op);
+  boardQueue = run.then(() => undefined, () => undefined);
+  return run.finally(() => {
+    pendingOpsCount.value = Math.max(0, pendingOpsCount.value - 1);
+  });
+}
 
 
 const game = useGameStore().current!;
@@ -93,11 +105,8 @@ async function initOrbs() {
 }
 
 async function processMatches() {
-  isProcessing.value = true;
   const matches = findMatches();
   if (!matches.length) {
-    isProcessing.value = false;
-    emit('turn-end');
     return;
   }
 
@@ -339,15 +348,17 @@ async function onMouseUp() {
   stopTimer();
 
   isDragging.value = false;
-  isProcessing.value = true;
   activeOrb.value = null;
-  grabOffset.x + 0;
+  grabOffset.x = 0;
   grabOffset.y = 0;
 
   window.removeEventListener('mousemove', onMouseMove);
   window.removeEventListener('mouseup', onMouseUp);
 
-  await processMatches();
+  await enqueueBoardOp(async () => {
+    await processMatches();
+  });
+  emit('turn-end');
 }
 
 const totalTimer = computed<number>(() => GameUtils.getTotalTimer(game));
@@ -373,9 +384,8 @@ function stopTimer() {
 }
 
 async function convertOrbs(count: number, toColor: ExtendedColor, fromColor?: ExtendedColor): Promise<boolean> {
-  if (isProcessing.value || isDragging.value) return false;
-  isProcessing.value = true;
-  try {
+  if (isDragging.value) return false;
+  return enqueueBoardOp(async () => {
     const eligibleOrbs = game.orbs.filter(o => {
       if (fromColor) {
         return o.color === fromColor && o.color !== toColor;
@@ -405,15 +415,12 @@ async function convertOrbs(count: number, toColor: ExtendedColor, fromColor?: Ex
     }
 
     return true;
-  } finally {
-    isProcessing.value = false;
-  }
+  });
 }
 
 async function destroyOrbs(count: number, avoidColor?: ExtendedColor): Promise<boolean> {
-  if (isProcessing.value || isDragging.value) return false;
-  isProcessing.value = true;
-  try {
+  if (isDragging.value) return false;
+  return enqueueBoardOp(async () => {
     const eligibleOrbs = game.orbs.filter(o => o.color !== avoidColor);
 
     if (eligibleOrbs.length === 0) return false;
@@ -437,24 +444,19 @@ async function destroyOrbs(count: number, avoidColor?: ExtendedColor): Promise<b
     await delay(200);
 
     return true;
-  } finally {
-    isProcessing.value = false;
-  }
+  });
 }
 
 async function shuffleBoard(): Promise<boolean> {
-  if (isProcessing.value || isDragging.value) return false;
-  isProcessing.value = true;
-  try {
+  if (isDragging.value) return false;
+  return enqueueBoardOp(async () => {
     const colors = game.orbs.map(o => o.color).sort(() => Math.random() - 0.5);
     game.orbs.forEach((orb, i) => {
       orb.color = colors[i];
     });
     await delay(500);
     return true;
-  } finally {
-    isProcessing.value = false;
-  }
+  });
 }
 
 function isBusy(): boolean {

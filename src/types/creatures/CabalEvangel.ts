@@ -22,6 +22,7 @@ export class CabalEvangel extends Creature {
 
   pool = {
     'dominaria': Rarity.COMMON,
+    'urborg': Rarity.COMMON,
   };
   
   enemyEffects = [affinityEffects.blackAffinity];

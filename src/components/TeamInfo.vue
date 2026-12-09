@@ -171,6 +171,13 @@ async function triggerArtifactAbility(index: number) {
 }
 
 async function takeDamage(damage: number) {
+  if (
+    damage >= game.hp
+    && game.hp >= GameUtils.getTotalHp(game) * .3
+    && GameUtils.countEffectActive(game, 'team.sturdy')
+  ) {
+    damage = game.hp - 1;
+  }
   game.hp -= damage;
   CreatureUtils.visualDamage(damage, 'C', healthBar.value?.$el);
 }

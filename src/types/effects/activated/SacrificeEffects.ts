@@ -1,6 +1,7 @@
 import type { BattleContext } from '@/types/BattleContext';
 import { ActivatedEffect } from './ActivatedEffect';
 import type { Game } from '@/types/Game';
+import { GameUtils } from '@/utils/GameUtils';
 
 class SacrificeStrength {
   readonly value: number = 0;
@@ -33,8 +34,21 @@ class SacrificeEffect extends ActivatedEffect {
   }
 }
 
+class GrandSacrificeEffect extends ActivatedEffect {
+  id = 'grand-sacrifice';
+  cooldown = 15;
+  async execute(context: BattleContext): Promise<boolean> {
+    const value = Math.floor(context.game.hp / 2);
+    await context.damageTeam(value);
+    await context.damageAllEnemies(value);
+    await context.convertOrbs(Math.floor(value / 40), 'B');
+    return true;
+  }
+}
+
 export const sacrificeEffects = {
   minorSacrifice: new SacrificeEffect(SacrificeStrength.MINOR),
   sacrifice: new SacrificeEffect(SacrificeStrength.NORMAL),
   majorSacrifice: new SacrificeEffect(SacrificeStrength.MAJOR),
+  grandSacrifice: new GrandSacrificeEffect(),
 }

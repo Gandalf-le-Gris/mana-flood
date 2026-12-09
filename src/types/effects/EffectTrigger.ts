@@ -14,4 +14,5 @@ export enum EffectTrigger {
   DAMAGE_DEALT,
   ARTIFACT,
   ATTACKED,
+  KILL,
 }

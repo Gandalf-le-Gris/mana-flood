@@ -1,6 +1,8 @@
 import { AdamantWill } from './AdamantWill';
 import { AncestralRecall } from './AncestralRecall';
 import { BlessedLight } from './BlessedLight';
+import { CabalRitual } from './CabalRitual';
+import { DarkBargain } from './DarkBargain';
 import { DarkRitual } from './DarkRitual';
 import { Decimate } from './Decimate';
 import { FranticSearch } from './FranticSearch';
@@ -20,6 +22,8 @@ import { TeferisProtection } from './TeferisProtection';
 import { ThinkTwice, ThinkTwiceToken } from './ThinkTwice';
 import { TimeStretch } from './TimeStretch';
 import { TouchTheSpiritRealm } from './TouchTheSpiritRealm';
+import { TributeToUrborg } from './TributeToUrborg';
+import { UrborgRepossession } from './UrborgRepossession';
 
 export const spells: typeof Spell[] = [
   LightningBolt,
@@ -44,6 +48,10 @@ export const spells: typeof Spell[] = [
   FranticSearch,
   StrokeOfGenius,
   Miscast,
+  TributeToUrborg,
+  UrborgRepossession,
+  DarkBargain,
+  CabalRitual,
 ];
 
 export function buildSpell(spell: string | Spell): Spell {

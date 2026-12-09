@@ -19,7 +19,16 @@ class EnemyArtifactHealingEffect extends Effect {
   };
 }
 
+class ArtifactPunishEffect extends Effect {
+  id = 'enemy.artifact-punish';
+  trigger = EffectTrigger.ARTIFACT;
+  effect = async (context: BattleContext) => {
+    context.damageTeam(75);
+  };
+}
+
 export const artifactHealingEffects = {
   team: new ArtifactHealingEffect(),
   enemy: new EnemyArtifactHealingEffect(),
+  punish: new ArtifactPunishEffect(),
 }

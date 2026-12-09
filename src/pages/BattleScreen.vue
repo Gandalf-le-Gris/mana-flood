@@ -129,7 +129,7 @@ async function checkBattleEnd() {
   const allEnemiesDead = battleInfo.value.areAllEnemiesDead();
   const boardBusy = manaBoard.value?.isBusy() ?? false;
 
-  if (allEnemiesDead && !boardBusy) {
+  if (allEnemiesDead && !boardBusy && !isActionBusy.value) {
     isBattleEnding.value = true;
     await GameUtils.broadcastEvent(battleContext, EffectTrigger.BATTLE_END, {});
     await sleep(1000);
@@ -169,7 +169,8 @@ const battleContext: BattleContext = {
     await battleInfo.value?.healAllEnemies(amount);
   },
   async convertOrbs(count: number, toColor: ExtendedColor, fromColor?: ExtendedColor) {
-    if (manaBoard.value?.isBusy() || isBattleEnding.value) return false;
+    if (defeat.value) return false;
+    if (GameUtils.countEffectActive(game, 'enemy.conversion-lock')) return false;
     if (count >= 3 && GameUtils.countEffectActive(game, 'shared.enhanced-conversion')) {
       count += 1;
     }
@@ -181,7 +182,8 @@ const battleContext: BattleContext = {
     return res;
   },
   async destroyOrbs(count: number, avoidColor?: ExtendedColor) {
-    if (manaBoard.value?.isBusy() || isBattleEnding.value) return false;
+    if (defeat.value) return false;
+    if (GameUtils.countEffectActive(game, 'enemy.destruction-lock')) return false;
     if (count >= 4 && GameUtils.countEffectActive(game, 'shared.enhanced-destruction')) {
       count += 2;
     }
@@ -193,7 +195,7 @@ const battleContext: BattleContext = {
     return res;
   },
   async shuffleBoard() {
-    if (manaBoard.value?.isBusy() || isBattleEnding.value) return false;
+    if (defeat.value) return false;
     return (await manaBoard.value?.shuffleBoard()) ?? false;
   },
   async rechargeCreature(index: number, turns: number) {
@@ -222,6 +224,9 @@ const battleContext: BattleContext = {
       busyCount.value++;
     } else {
       busyCount.value = Math.max(0, busyCount.value - 1);
+      if (busyCount.value === 0) {
+        checkBattleEnd();
+      }
     }
   }
 };
@@ -235,25 +240,38 @@ export interface MatchGroup {
   size: number;
 }
 
-async function processMatch(matches: MatchGroup[]) {
-  const activeEffects: Effect[] = GameUtils.getActiveEffects(game);
-  for (const match of matches) {
-    const damage = GameUtils.computeMatchDamage(game, match);
-    await battleInfo.value?.dealDamageToEnemy(damage, match.color);
-    for (const effect of activeEffects) {
-      if (effect.matchEffect) {
-        await effect.matchEffect(battleContext, match);
+const pendingMatches = new Set<Promise<void>>();
+
+function processMatch(matches: MatchGroup[]) {
+  const task = (async () => {
+    const activeEffects: Effect[] = GameUtils.getActiveEffects(game);
+    for (const match of matches) {
+      const damage = GameUtils.computeMatchDamage(game, match);
+      await battleInfo.value?.dealDamageToEnemy(damage, match.color);
+      for (const effect of activeEffects) {
+        if (effect.matchEffect) {
+          await effect.matchEffect(battleContext, match);
+        }
       }
     }
+  })();
+  pendingMatches.add(task);
+  task.finally(() => pendingMatches.delete(task));
+  return task;
+}
+
+async function waitForPendingMatches() {
+  while (pendingMatches.size > 0) {
+    await Promise.all([...pendingMatches]);
   }
 }
 
 async function onTurnEnd() {
   battleContext.setBusy(true);
   try {
+    await waitForPendingMatches();
     await battleInfo.value?.teamInfo?.onTurnEnd();
     if (battleInfo.value?.areAllEnemiesDead()) {
-      await checkBattleEnd();
       return;
     }
     await battleInfo.value?.enemyTurn();

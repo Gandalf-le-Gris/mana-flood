@@ -3,6 +3,7 @@ import { AcademyLoremaster } from './AcademyLoremaster';
 import { AnointedChorister } from './AnointedChorister';
 import { Auramancer } from './Auramancer';
 import { Barrin } from './Barrin';
+import { Belzenlok } from './Belzenlok';
 import { BenalishHonorGuard } from './BenalishHonorGuard';
 import { BenalishMarshal } from './BenalishMarshal';
 import { CabalEvangel } from './CabalEvangel';
@@ -11,6 +12,7 @@ import { CityscapeLeveler } from './CityscapeLeveler';
 import { CombatThresher } from './CombatThresher';
 import type { Creature } from "./Creature";
 import { DanithaCapashen } from './DanithaCapashen';
+import { DrudgeSentinel } from './DrudgeSentinel';
 import { Ertai } from './Ertai';
 import { Feldon } from './Feldon';
 import { ForgefireAutomaton } from './ForgefireAutomaton';
@@ -19,12 +21,15 @@ import { GuardianOfNewBenalia } from './GuardianOfNewBenalia';
 import { HeavyweightDemolisher } from './HeavyweightDemolisher';
 import { Jhoira } from './Jhoira';
 import { Juggernaut } from './Juggernaut';
+import { Kaervek } from './Kaervek';
 import { Karnstruct } from './Karnstruct';
 import { KnightOfNewBenalia } from './KnightOfNewBenalia';
 import { LlanowarElves } from "./LlanowarElves";
 import { Loran } from './Loran';
+import { LordWindgrace } from './LordWindgrace';
 import { LyraDawnbringer } from './LyraDawnbringer';
 import { Mishra } from './Mishra';
+import { Muldrotha } from './Muldrotha';
 import { PeregrineDrake } from './PeregrineDrake';
 import { PerennialBehemoth } from './PerennialBehemoth';
 import { ProdigalSorcerer } from './ProdigalSorcerer';
@@ -37,15 +42,21 @@ import { Soldier } from './Soldier';
 import { SpotterThopter } from './SpotterThopter';
 import { Teferi } from './Teferi';
 import { TeferisProtege } from './TeferisProtege';
+import { ThallidSoothsayer } from './ThallidSoothsayer';
 import { Titania } from './Titania';
 import { TolarianScholar } from './TolarianScholar';
 import { Tormod } from './Tormod';
 import { TorstenVonUrsus } from './TorstenVonUrsus';
+import { Traxos } from './Traxos';
+import { UndeadGladiator } from './UndeadGladiator';
 import { UniversalAutomaton } from './UniversalAutomaton';
+import { UrborgDrake } from './UrborgDrake';
 import { Urza } from './Urza';
 import { Venser } from './Venser';
 import { ViashinoPyromancer } from './ViashinoPyromancer';
 import { VoltaicServant } from './VoltaicServant';
+import { WindgraceAcolyte } from './WindgraceAcolyte';
+import { Yargle } from './Yargle';
 
 export const creatures: typeof Creature[] = [
   LlanowarElves,
@@ -95,6 +106,17 @@ export const creatures: typeof Creature[] = [
   Jhoira,
   Teferi,
   Barrin,
+  DrudgeSentinel,
+  ThallidSoothsayer,
+  UrborgDrake,
+  UndeadGladiator,
+  WindgraceAcolyte,
+  Yargle,
+  LordWindgrace,
+  Muldrotha,
+  Belzenlok,
+  Kaervek,
+  Traxos,
 ];
 
 export function buildCreature(creature: string | Creature): Creature {

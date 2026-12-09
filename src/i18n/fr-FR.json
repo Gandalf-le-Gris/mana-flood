@@ -84,7 +84,18 @@
       "ertai": "Ertaï",
       "jhoira": "Jhoira",
       "teferi": "Téfeiri",
-      "barrin": "Barrin"
+      "barrin": "Barrin",
+      "drudge-sentinel": "Sentinelle servile",
+      "thallid-soothsayer": "Aruspice thallidé",
+      "urborg-drake": "Drâkon d'Urborg",
+      "undead-gladiator": "Gladiateur mort-vivant",
+      "windgrace-acolyte": "Acolyte Vent des vertus",
+      "yargle": "Yargle",
+      "lord-windgrace": "Seigneur Vent des vertus",
+      "muldrotha": "Muldrotha",
+      "belzenlok": "Belzenlok",
+      "kaervek": "Kaervek",
+      "traxos": "Traxos"
     }
   },
   "artifacts": {
@@ -113,7 +124,11 @@
       "lotus-blossom": "Fleur de lotus",
       "barrin-s-codex": "Codex de Barrin",
       "urza-s-blueprints": "Schémas d'Urza",
-      "memory-jar": "Jarre-mémoire"
+      "memory-jar": "Jarre-mémoire",
+      "profane-memento": "Souvenir profane",
+      "stuffy-doll": "Poupée de son",
+      "cursed-totem": "Totem maudit",
+      "blackblade": "Lamenoire"
     }
   },
   "enchantments": {
@@ -135,7 +150,11 @@
       "arcane-flight": "Vol ésotérique",
       "telepathy": "Télépathie",
       "confiscate": "Confiscation",
-      "opposition": "Opposition"
+      "opposition": "Opposition",
+      "caustic-tar": "Goudron caustique",
+      "stronghold-arena": "Arène de la forteresse",
+      "demonic-vigor": "Vigueur démoniaque",
+      "demonic-lore": "Sapience démoniaque"
     }
   },
   "spells": {
@@ -162,7 +181,11 @@
       "joint-exploration": "Exploration en commun",
       "frantic-search": "Recherche effrénée",
       "stroke-of-genius": "Éclair de génie",
-      "miscast": "Erreur de lancement"
+      "miscast": "Erreur de lancement",
+      "tribute-to-urborg": "Hommage à Urborg",
+      "urborg-repossession": "Repossession d'Urborg",
+      "dark-bargain": "Obscur marché",
+      "cabal-ritual": "Messe de la Coterie"
     }
   },
   "planes": {
@@ -369,6 +392,13 @@
       "affinity-anthem-full-hp-green": "Augmente l'affinité au vert de toute l'équipe de 7 tant que les PV sont au maximum.",
       "affinity-anthem-full-hp-colorless": "Augmente l'affinité à l'incolore de toute l'équipe de 7 tant que les PV sont au maximum.",
       "affinity-anthem-full-hp-all": "Augmente toutes les affinités de toute l'équipe de 2 tant que les PV sont au maximum.",
+      "affinity-anthem-low-hp-white": "Augmente l'affinité au blanc de toute l'équipe de 7 tant que les PV sont inférieurs à 50%.",
+      "affinity-anthem-low-hp-blue": "Augmente l'affinité au bleu de toute l'équipe de 7 tant que les PV sont inférieurs à 50%.",
+      "affinity-anthem-low-hp-black": "Augmente l'affinité au noir de toute l'équipe de 7 tant que les PV sont inférieurs à 50%.",
+      "affinity-anthem-low-hp-red": "Augmente l'affinité au rouge de toute l'équipe de 7 tant que les PV sont inférieurs à 50%.",
+      "affinity-anthem-low-hp-green": "Augmente l'affinité au vert de toute l'équipe de 7 tant que les PV sont inférieurs à 50%.",
+      "affinity-anthem-low-hp-colorless": "Augmente l'affinité à l'incolore de toute l'équipe de 7 tant que les PV sont inférieurs à 50%.",
+      "affinity-anthem-low-hp-all": "Augmente toutes les affinités de toute l'équipe de 2 tant que les PV sont inférieurs à 50%.",
       "minor-delay": "Ralentit les ennemis communs de 1 tour au début du combat.",
       "delay": "Ralentit la plupart des enenmis de 1 tour au début du combat.",
       "major-delay": "Ralentit les ennemis non-boss de 1 tour au début du combat."
@@ -377,12 +407,15 @@
       "artifact-lock": "Les capacités des artefacts ne peuvent pas être activées.",
       "creature-lock": "Les capacités des créatures ne peuvent pas être activées.",
       "spell-lock": "Les sorts ne peuvent pas être lancés.",
+      "conversion-lock": "Aucun orbe ne peut être converti.",
+      "destruction-lock": "Aucun orbe ne peut être détruit.",
       "battle-start-artifact-delay": "Augmente le temps de recharge de tous les artefacts de 3 tours au début du combat.",
       "battle-start-creature-delay": "Augmente le temps de recharge de toute l'équipe de 2 tours au début du combat.",
       "turn-end-decay": "À la fin de chaque tour, vous perdez 10% de vos PV actuels.",
       "turn-end-regenerate-self": "À la fin de chaque tour, récupère 10% de ses PV.",
       "turn-end-regenerate-enemies": "À la fin de chaque tour, restaure 10% des PV de tous les ennemis.",
       "artifact-healing": "Lorsqu'un artefact est activé, restaure 20% de ses PV.",
+      "artifact-punish": "Lorsqu'un artefact est activé, vous perdez 75 PV.",
       "heal-block": "Vous ne pouvez pas vous soigner.",
       "lord": "Augmente de 30% l'attaque de tous les ennemis.",
       "delay-immunity": "Les ennemis ne peuvent pas être ralentis."
@@ -414,12 +447,34 @@
       "match-heal": "Lorsque des orbes blancs sont associés, restaure 2 fois ce nombre de PV.",
       "offensive-heal": "Lorsque vous récupérez des PV, inflige moitié moins de dégâts.",
       "offensive-overheal": "Lorsque vous récupérez des PV au delà du maximum, inflige autant de dégâts.",
-      "lifelink": "10% des dégâts blancs infligés sont convertis en PV.",
+      "lifelink-white": "10% des dégâts blancs infligés sont convertis en PV.",
+      "lifelink-blue": "10% des dégâts bleus infligés sont convertis en PV.",
+      "lifelink-black": "10% des dégâts noirs infligés sont convertis en PV.",
+      "lifelink-red": "10% des dégâts rouges infligés sont convertis en PV.",
+      "lifelink-green": "10% des dégâts verts infligés sont convertis en PV.",
       "artifact-healing": "Lorsqu'un artefact est activé, restaure 20 PV.",
       "increased-hp": "Augmente les PV de 150.",
       "delay-immunity": "Les temps de rechargement de l'équipe et des artefacts ne peuvent pas augmenter.",
       "spell-delay": "Quand un sort est lancé, ralentit un ennemi de 1 tour.",
-      "spell-delay-all": "Quand un sort est lancé, ralentit tous les ennemis de 1 tour."
+      "spell-delay-all": "Quand un sort est lancé, ralentit tous les ennemis de 1 tour.",
+      "sturdy": "Si des dégâts devaient vous tuer alors qu'il vous reste plus de 30% de vos PV, vous survivez avec 1 PV.",
+      "kill-heal": "Quand un ennemi meurt, restaure 30 PV.",
+      "traxos-affinity": "Augmente l'affinité à l'incolore de 20 s'il y a au moins 3 créatures incolores dans l'équipe.",
+      "kill-conversion-white": "Quand un ennemi meurt, convertit 4 orbes aléatoires en orbes blancs.",
+      "kill-conversion-blue": "Quand un ennemi meurt, convertit 4 orbes aléatoires en orbes bleus.",
+      "kill-conversion-black": "Quand un ennemi meurt, convertit 4 orbes aléatoires en orbes noirs.",
+      "kill-conversion-red": "Quand un ennemi meurt, convertit 4 orbes aléatoires en orbes rouges.",
+      "kill-conversion-green": "Quand un ennemi meurt, convertit 4 orbes aléatoires en orbes verts.",
+      "kill-conversion-colorless": "Quand un ennemi meurt, convertit 4 orbes aléatoires en orbes incolores.",
+      "kill-conversion-any": "Quand un ennemi meurt, convertit 4 orbes aléatoires en orbes d'une autre couleur aléatoire.",
+      "kill-major-conversion-white": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes blancs.",
+      "kill-major-conversion-blue": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes bleus.",
+      "kill-major-conversion-black": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes noirs.",
+      "kill-major-conversion-red": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes rouges.",
+      "kill-major-conversion-green": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes verts.",
+      "kill-major-conversion-colorless": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes verts.",
+      "kill-major-conversion-any": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes d'une autre couleur aléatoire.",
+      "attacked-revenge": "Quand vous subissez une attaque, inflige en retour la moitié des dégâts subis."
     }
   },
   "abilities": {
@@ -485,6 +540,7 @@
       "minor-sacrifice": "Sacrifice mineur",
       "sacrifice": "Sacrifice",
       "major-sacrifice": "Sacrifice majeur",
+      "grand-sacrifice": "Grand sacrifice",
       "lord-high-artificer": "Seigneur grand-artificier",
       "minor-crafting-creature": "Imitation",
       "crafting-creature": "Illusion",
@@ -501,6 +557,7 @@
       "minor-damage": "Attaque mineure",
       "damage": "Attaque",
       "major-damage": "Attaque majeure",
+      "damage-domain": "Frappe chromatique",
       "minor-sacrifice-damage": "Attaque risquée",
       "sacrifice-damage": "Assaut frontal",
       "major-sacrifice-damage": "Frappe désespérée",
@@ -512,6 +569,7 @@
       "detonate": "Détonation",
       "cataclysm": "Cataclysme",
       "prepare": "Préparation",
+      "prepare-hurt": "Obscur marché",
       "idea": "Idée",
       "stitch-in-time": "Suture dans le temps",
       "time-walk": "Marche temporelle",
@@ -540,7 +598,8 @@
       "proportionate-damage-colorless": "Attaque proportionnée : incolore",
       "frantic-search": "Recherche effrénée",
       "miscast": "Erreur de lancement",
-      "memory-jar": "Réminiscence"
+      "memory-jar": "Réminiscence",
+      "tribute-to-urborg": "Hommage à Urborg"
     },
     "description": {
       "minor-convert-white": "Convertit 3 orbes aléatoires en orbes blancs.",
@@ -604,6 +663,7 @@
       "minor-sacrifice": "Convertit 5 orbes aléatoires en orbes noirs au prix de 50 PV.",
       "sacrifice": "Convertit 10 orbes aléatoires en orbes noirs au prix de 75 PV.",
       "major-sacrifice": "Convertit 15 orbes aléatoires en orbes noirs au prix de 100 PV.",
+      "grand-sacrifice": "Consomme la moitié des PV actuels pour infliger autant de dégâts à tous les ennemis et convertir 1 orbe aléatoire en orbe noir par tranche de 40 PV perdus.",
       "lord-high-artificer": "Réinitialise les temps de recharge de tous les artefacts.",
       "minor-crafting-creature": "Remplace la créature de sa colonne par une créature commune aléatoire.",
       "crafting-creature": "Remplace la créature de sa colonne par une créature peu commune ou rare aléatoire.",
@@ -620,6 +680,7 @@
       "minor-damage": "Inflige 50 dégâts.",
       "damage": "Inflige 100 dégâts.",
       "major-damage": "Inflige 150 dégâts.",
+      "damage-domain": "Inflige 30 dégâts pour chaque couleur représentée par au moins 4 orbes.",
       "minor-sacrifice-damage": "Inflige 100 dégâts au prix de 50 PV.",
       "sacrifice-damage": "Inflige 200 dégâts au prix de 75 PV.",
       "major-sacrifice-damage": "Inflige 300 dégâts au prix de 100 PV.",
@@ -631,6 +692,7 @@
       "detonate": "Se détruit pour détruire tous les orbes.",
       "cataclysm": "Se détruit pour détruire tous les orbes et exécuter tous les ennemis.",
       "prepare": "Ajoute 3 relances.",
+      "prepare-hurt": "Ajoute 4 relances au prix de 50 PV.",
       "think-twice": "Ajoute 1 relance, puis produit une copie de ce sort sans cet effet.",
       "idea": "Ajoute 1 relance.",
       "stitch-in-time": "Ralentit tous les ennemis de 1 tour.",
@@ -660,7 +722,8 @@
       "proportionate-damage-colorless": "Inflige 15 dégâts par orbe incolore.",
       "frantic-search": "Produit un sort commun aléatoire, puis convertit 3 orbes en orbes bleus.",
       "miscast": "Ralentit un ennemi de 1 tour par tranche de 6 orbes bleus.",
-      "memory-jar": "Se détruit pour produire 3 sorts aléatoires."
+      "memory-jar": "Se détruit pour produire 3 sorts aléatoires.",
+      "tribute-to-urborg": "Exécute un ennemi commun. S'il y a au moins 15 orbes noirs, exécute un ennemi non-boss à la place."
     }
   },
   "results": {

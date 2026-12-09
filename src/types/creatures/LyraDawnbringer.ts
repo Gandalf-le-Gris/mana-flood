@@ -1,7 +1,7 @@
 import type { Color } from "../Color";
 import { healingEffects } from "../effects/activated/HealingEffects";
 import { regenerateEffects } from '../effects/enemy/RegenerateEffect';
-import { lifelinkEffect } from "../effects/team/LifelinkEffect";
+import { lifelinkEffects } from "../effects/team/LifelinkEffects";
 import { Creature, Rarity } from "./Creature";
 
 export class LyraDawnbringer extends Creature {
@@ -26,6 +26,6 @@ export class LyraDawnbringer extends Creature {
   };
   
   enemyEffects = [regenerateEffects.regenerateEnemies];
-  teamEffects = [lifelinkEffect];
+  teamEffects = [lifelinkEffects.white];
   activatedAbility = healingEffects.majorHealing;
 }

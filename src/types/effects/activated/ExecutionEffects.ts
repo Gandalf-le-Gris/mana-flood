@@ -38,9 +38,19 @@ class PrismaticEndingEffect extends ActivatedEffect {
   }
 }
 
+class TributeToUrborg extends ActivatedEffect {
+  id = 'tribute-to-urborg';
+  cooldown = 15;
+  async execute(context: BattleContext): Promise<boolean> {
+    await context.executeEnemy(OrbUtils.countColor(context.game, 'B') >= 15 ? Rarity.RARE : Rarity.COMMON);
+    return true;
+  }
+}
+
 export const executionEffects = {
   murder: new ExecutionEffect(ExecuteStrength.MINOR),
   assassination: new ExecutionEffect(ExecuteStrength.NORMAL),
   execution: new ExecutionEffect(ExecuteStrength.MAJOR),
   prismaticEnding: new PrismaticEndingEffect(),
+  tributeToUrborg: new TributeToUrborg(),
 }

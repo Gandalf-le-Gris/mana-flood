@@ -94,6 +94,9 @@ async function dealDamageToEnemy(damage: number, color: ExtendedColor, targetInd
         }
         const [name] = game.currentEnemies.splice(game.currentEnemies.indexOf(enemies.value[target].name), 1);
         game.killedEnemies.push(name);
+        if (battleContext) {
+          await GameUtils.broadcastEvent(battleContext, EffectTrigger.KILL, {});
+        }
         checkEnemiesStatus();
       }
       if (battleContext) {
@@ -176,6 +179,9 @@ async function executeEnemy(maxRarity?: Rarity, targetIndex?: number) {
       if (currentIndex !== -1) {
         const [name] = game.currentEnemies.splice(currentIndex, 1);
         game.killedEnemies.push(name);
+        if (battleContext) {
+          await GameUtils.broadcastEvent(battleContext, EffectTrigger.KILL, {});
+        }
       }
       checkEnemiesStatus();
     }
@@ -217,9 +223,10 @@ async function enemyTurn() {
       enemy.timer--;
       if (!enemy.timer) {
         enemy.timer = enemy.speed;
-        await teamInfo.value?.takeDamage(GameUtils.computeEnemyDamage(game, enemy, enemies.value.filter(e => e.hp > 0)));
+        const damage = GameUtils.computeEnemyDamage(game, enemy, enemies.value.filter(e => e.hp > 0));
+        await teamInfo.value?.takeDamage(damage);
         if (battleContext) {
-          await GameUtils.broadcastEvent(battleContext, EffectTrigger.ATTACKED, { sourceIndex: i });
+          await GameUtils.broadcastEvent(battleContext, EffectTrigger.ATTACKED, { sourceIndex: i, amount: damage });
         }
       }
     }
