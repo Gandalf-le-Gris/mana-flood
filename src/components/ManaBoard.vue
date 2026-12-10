@@ -418,10 +418,15 @@ async function convertOrbs(count: number, toColor: ExtendedColor, fromColor?: Ex
   });
 }
 
-async function destroyOrbs(count: number, avoidColor?: ExtendedColor): Promise<boolean> {
+async function destroyOrbs(count: number, avoidColor?: ExtendedColor, targetColor?: ExtendedColor): Promise<boolean> {
   if (isDragging.value) return false;
   return enqueueBoardOp(async () => {
-    const eligibleOrbs = game.orbs.filter(o => o.color !== avoidColor);
+    const eligibleOrbs = game.orbs.filter(o => {
+      if (targetColor) {
+        return o.color === targetColor && o.color !== avoidColor;
+      }
+      return o.color !== avoidColor;
+    });
 
     if (eligibleOrbs.length === 0) return false;
 

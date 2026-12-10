@@ -7,7 +7,11 @@ import { DivineSacrament } from "./DivineSacrament";
 import { Dub } from "./Dub";
 import type { Enchantment } from "./Enchantment";
 import { FertileGround } from './FertileGround';
+import { GhituFirebreathing } from './GhituFirebreathing';
 import { GlasswingGrace } from "./GlasswingGrace";
+import { GoblinOriflamme } from './GoblinOriflamme';
+import { Hammerhand } from './Hammerhand';
+import { ManaCannons } from './ManaCannons';
 import { MirarisWake } from "./MirarisWake";
 import { OneWithTheMultiverse } from './OneWithTheMultiverse';
 import { OnSerrasWings } from "./OnSerrasWings";
@@ -43,6 +47,10 @@ export const enchantments: typeof Enchantment[] = [
   StrongholdArena,
   DemonicVigor,
   DemonicLore,
+  Hammerhand,
+  GhituFirebreathing,
+  ManaCannons,
+  GoblinOriflamme,
 ];
 
 export function buildEnchantment(enchantment: string | Enchantment): Enchantment {

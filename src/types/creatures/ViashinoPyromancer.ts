@@ -22,6 +22,7 @@ export class ViashinoPyromancer extends Creature {
 
   pool = {
     'dominaria': Rarity.COMMON,
+    'shiv': Rarity.COMMON,
   };
 
   enemyEffects = [affinityEffects.redAffinity];

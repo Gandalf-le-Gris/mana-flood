@@ -1,6 +1,9 @@
 import { getColorName, type ExtendedColor } from '@/types/Color';
 import { ActivatedEffect } from './ActivatedEffect';
 import type { BattleContext } from '@/types/BattleContext';
+import { CreatureUtils } from '@/utils/CreatureUtils';
+import type { EventParams } from '@/utils/GameUtils';
+import { OrbUtils } from '@/utils/OrbUtils';
 
 class DestructionStrength {
   readonly value: number = 0;
@@ -29,6 +32,60 @@ class DestructionEffect extends ActivatedEffect {
   }
 }
 
+class AdaptiveDestructionEffect extends ActivatedEffect {
+  readonly strength: DestructionStrength;
+
+  constructor(strength: DestructionStrength) {
+    super();
+    this.id = `${strength.name}-adaptive`;
+    this.cooldown = strength.cooldown + 1;
+    this.strength = strength;
+  }
+
+  async execute(context: BattleContext, { sourceIndex }: EventParams): Promise<boolean> {
+    switch (sourceIndex) {
+      case 0:
+        return await context.destroyOrbs(this.strength.value, 'W');
+      case 1:
+        return await context.destroyOrbs(this.strength.value, 'U');
+      case 2:
+        return await context.destroyOrbs(this.strength.value, 'B');
+      case 3:
+        return await context.destroyOrbs(this.strength.value, 'R');
+      case 4:
+        return await context.destroyOrbs(this.strength.value, 'G');
+      default:
+        return false;
+    }
+  }
+}
+
+class SmartDestructionEffect extends ActivatedEffect {
+  readonly strength: DestructionStrength;
+
+  constructor(strength: DestructionStrength) {
+    super();
+    this.id = `${strength.name}-smart`;
+    this.cooldown = strength.cooldown + 1;
+    this.strength = strength;
+  }
+
+  async execute(context: BattleContext): Promise<boolean> {
+    return await context.destroyOrbs(this.strength.value, CreatureUtils.getBestEffectiveTeamAffinity(context.game));
+  }
+}
+
+class SeismicShiftEffect extends ActivatedEffect {
+  id = 'seismic-shift';
+  cooldown = 15;
+  async execute(context: BattleContext): Promise<boolean> {
+    while (OrbUtils.countColor(context.game, 'R') < 10) {
+      await context.destroyOrbs(10, 'R');
+    }
+    return true;
+  }
+}
+
 export const destructionEffects = {
   minorWhiteDestruction: new DestructionEffect('W', DestructionStrength.MINOR),
   minorBlueDestruction: new DestructionEffect('U', DestructionStrength.MINOR),
@@ -37,6 +94,8 @@ export const destructionEffects = {
   minorGreenDestruction: new DestructionEffect('G', DestructionStrength.MINOR),
   minorColorlessDestruction: new DestructionEffect('C', DestructionStrength.MINOR),
   minorDestruction: new DestructionEffect(undefined, DestructionStrength.MINOR),
+  minorAdaptiveDestruction: new AdaptiveDestructionEffect(DestructionStrength.MINOR),
+  minorSmartDestruction: new SmartDestructionEffect(DestructionStrength.MINOR),
   whiteDestruction: new DestructionEffect('W', DestructionStrength.NORMAL),
   blueDestruction: new DestructionEffect('U', DestructionStrength.NORMAL),
   blackDestruction: new DestructionEffect('B', DestructionStrength.NORMAL),
@@ -44,6 +103,8 @@ export const destructionEffects = {
   greenDestruction: new DestructionEffect('G', DestructionStrength.NORMAL),
   colorlessDestruction: new DestructionEffect('C', DestructionStrength.NORMAL),
   destruction: new DestructionEffect(undefined, DestructionStrength.NORMAL),
+  adaptiveDestruction: new AdaptiveDestructionEffect(DestructionStrength.NORMAL),
+  smartDestruction: new SmartDestructionEffect(DestructionStrength.NORMAL),
   majorWhiteDestruction: new DestructionEffect('W', DestructionStrength.MAJOR),
   majorBlueDestruction: new DestructionEffect('U', DestructionStrength.MAJOR),
   majorBlackDestruction: new DestructionEffect('B', DestructionStrength.MAJOR),
@@ -51,4 +112,7 @@ export const destructionEffects = {
   majorGreenDestruction: new DestructionEffect('G', DestructionStrength.MAJOR),
   majorColorlessDestruction: new DestructionEffect('C', DestructionStrength.MAJOR),
   majorDestruction: new DestructionEffect(undefined, DestructionStrength.MAJOR),
+  majorAdaptiveDestruction: new AdaptiveDestructionEffect(DestructionStrength.MAJOR),
+  majorSmartDestruction: new SmartDestructionEffect(DestructionStrength.MAJOR),
+  seismicShift: new SeismicShiftEffect(),
 }

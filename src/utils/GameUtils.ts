@@ -19,6 +19,7 @@ export interface EventParams {
   sourceIndex?: number,
   color?: ExtendedColor,
   amount?: number,
+  match?: MatchGroup,
 }
 
 export class GameUtils {

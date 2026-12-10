@@ -95,7 +95,15 @@
       "muldrotha": "Muldrotha",
       "belzenlok": "Belzenlok",
       "kaervek": "Kaervek",
-      "traxos": "Traxos"
+      "traxos": "Traxos",
+      "pyromantic-pilgrim": "Pèlerin pyromantique",
+      "ghitu-journeymage": "Mage compagnon guitûke",
+      "goblin-picker": "Glaneur gobelin",
+      "dragon-whelp": "Dragonnet",
+      "firefist-adept": "Expert poingdefeu",
+      "shivan-dragon": "Dragon shivân",
+      "squee": "Skwi",
+      "darigaaz": "Darigaaz"
     }
   },
   "artifacts": {
@@ -128,7 +136,11 @@
       "profane-memento": "Souvenir profane",
       "stuffy-doll": "Poupée de son",
       "cursed-totem": "Totem maudit",
-      "blackblade": "Lamenoire"
+      "blackblade": "Lamenoire",
+      "bloodstone-cameo": "Camée d'hématite",
+      "the-reaver-cleaver": "Le hachoir du pillard",
+      "squee-s-toy": "Jouet de Skwi",
+      "the-mana-rig": "La plate-forme de mana"
     }
   },
   "enchantments": {
@@ -154,7 +166,11 @@
       "caustic-tar": "Goudron caustique",
       "stronghold-arena": "Arène de la forteresse",
       "demonic-vigor": "Vigueur démoniaque",
-      "demonic-lore": "Sapience démoniaque"
+      "demonic-lore": "Sapience démoniaque",
+      "hammerhand": "Main à percussion",
+      "ghitu-firebreathing": "Souffle ardent guitûk",
+      "mana-cannons": "Canons à mana",
+      "goblin-oriflamme": "Oriflamme gobeline"
     }
   },
   "spells": {
@@ -185,7 +201,11 @@
       "tribute-to-urborg": "Hommage à Urborg",
       "urborg-repossession": "Repossession d'Urborg",
       "dark-bargain": "Obscur marché",
-      "cabal-ritual": "Messe de la Coterie"
+      "cabal-ritual": "Messe de la Coterie",
+      "fervent-strike": "Frappe fervente",
+      "shivan-fire": "Feu shivân",
+      "seismic-shift": "Bouleversement sismique",
+      "immolating-gyre": "Spirale immolatrice"
     }
   },
   "planes": {
@@ -197,6 +217,7 @@
       "new-benalia": "Nouvelle Bénalia",
       "tolaria": "Tolaria",
       "urborg": "Urborg",
+      "shiv": "Shiv",
       "llanowar": "Llanowar",
       "ravnica": "Ravnica",
       "zendikar": "Zendikar"
@@ -401,7 +422,8 @@
       "affinity-anthem-low-hp-all": "Augmente toutes les affinités de toute l'équipe de 2 tant que les PV sont inférieurs à 50%.",
       "minor-delay": "Ralentit les ennemis communs de 1 tour au début du combat.",
       "delay": "Ralentit la plupart des enenmis de 1 tour au début du combat.",
-      "major-delay": "Ralentit les ennemis non-boss de 1 tour au début du combat."
+      "major-delay": "Ralentit les ennemis non-boss de 1 tour au début du combat.",
+      "artifact-destruction": "Lorsqu'un artefact est activé, détruit 5 orbes aléatoires non-rouges."
     },
     "enemy": {
       "artifact-lock": "Les capacités des artefacts ne peuvent pas être activées.",
@@ -418,7 +440,15 @@
       "artifact-punish": "Lorsqu'un artefact est activé, vous perdez 75 PV.",
       "heal-block": "Vous ne pouvez pas vous soigner.",
       "lord": "Augmente de 30% l'attaque de tous les ennemis.",
-      "delay-immunity": "Les ennemis ne peuvent pas être ralentis."
+      "delay-immunity": "Les ennemis ne peuvent pas être ralentis.",
+      "battle-start-minor-damage": "Au début du combat, inflige des dégâts équivalents à 10% des PV actuels de l'équipe.",
+      "battle-start-damage": "Au début du combat, inflige des dégâts équivalents à 20% des PV actuels de l'équipe.",
+      "battle-start-major-damage": "Au début du combat, inflige des dégâts équivalents à 30% des PV actuels de l'équipe.",
+      "firebreathing": "Lorsque des orbes rouges sont associés, inflige 25 dégâts.",
+      "major-firebreathing": "Lorsque des orbes rouges sont associés, inflige 50 dégâts.",
+      "minor-damage-shield": "Les dégâts reçus ne peuvent pas excéder 50% des PV maximaux.",
+      "damage-shield": "Les dégâts reçus ne peuvent pas excéder 30% des PV maximaux.",
+      "major-damage-shield": "Les dégâts reçus ne peuvent pas excéder 10% des PV maximaux."
     },
     "team": {
       "artifact-recharge": "Lorsqu'au moins 5 orbes incolores sont associés, réduit le temps de recharge d'un artefact aléatoire de 1 tour.",
@@ -474,7 +504,12 @@
       "kill-major-conversion-green": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes verts.",
       "kill-major-conversion-colorless": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes verts.",
       "kill-major-conversion-any": "Quand un ennemi meurt, convertit 6 orbes aléatoires en orbes d'une autre couleur aléatoire.",
-      "attacked-revenge": "Quand vous subissez une attaque, inflige en retour la moitié des dégâts subis."
+      "attacked-revenge": "Quand vous subissez une attaque, inflige en retour la moitié des dégâts subis.",
+      "battle-start-damage": "Au début du combat, inflige 30 dégâts.",
+      "battle-start-major-damage": "Au début du combat, inflige 50 dégâts.",
+      "firebreathing": "Lorsque des orbes rouges sont associés, inflige 200% de dégâts rouges.",
+      "major-firebreathing": "Lorsque des orbes rouges sont associés, inflige 400% de dégâts rouges.",
+      "enchantment-firebreathing": "Lorsque des orbes rouges sont associés, la créature la plus forte de l'équipe inflige 200% de dégâts rouges."
     }
   },
   "abilities": {
@@ -518,6 +553,8 @@
       "minor-destruction-green": "Destruction mineure : vert",
       "minor-destruction-colorless": "Destruction mineure : incolore",
       "minor-destruction-any": "Destruction mineure",
+      "minor-destruction-adaptive": "Destruction mineure : adaptation",
+      "minor-destruction-smart": "Destruction mineure : manamorphose",
       "destruction-white": "Destruction : blanc",
       "destruction-blue": "Destruction : bleu",
       "destruction-black": "Destruction : noir",
@@ -525,6 +562,8 @@
       "destruction-green": "Destruction : vert",
       "destruction-colorless": "Destruction : incolore",
       "destruction-any": "Destruction",
+      "destruction-adaptive": "Destruction : adaptation",
+      "destruction-smart": "Destruction : manamorphose",
       "major-destruction-white": "Destruction majeure : blanc",
       "major-destruction-blue": "Destruction majeure : bleu",
       "major-destruction-black": "Destruction majeure : noir",
@@ -532,6 +571,8 @@
       "major-destruction-green": "Destruction majeure : vert",
       "major-destruction-colorless": "Destruction majeure : incolore",
       "major-destruction-any": "Destruction majeure",
+      "major-destruction-adaptive": "Destruction majeure : adaptation",
+      "major-destruction-smart": "Destruction majeure : manamorphose",
       "minor-healing": "Soin mineur",
       "healing": "Soin",
       "major-healing": "Soin majeur",
@@ -558,6 +599,8 @@
       "damage": "Attaque",
       "major-damage": "Attaque majeure",
       "damage-domain": "Frappe chromatique",
+      "damage-firebreathing": "Souffle enflammé",
+      "immolating-gyre": "Spirale immolatrice",
       "minor-sacrifice-damage": "Attaque risquée",
       "sacrifice-damage": "Assaut frontal",
       "major-sacrifice-damage": "Frappe désespérée",
@@ -599,7 +642,8 @@
       "frantic-search": "Recherche effrénée",
       "miscast": "Erreur de lancement",
       "memory-jar": "Réminiscence",
-      "tribute-to-urborg": "Hommage à Urborg"
+      "tribute-to-urborg": "Hommage à Urborg",
+      "seismic-shift": "Bouleversement sismique"
     },
     "description": {
       "minor-convert-white": "Convertit 3 orbes aléatoires en orbes blancs.",
@@ -641,6 +685,8 @@
       "minor-destruction-green": "Détruit 5 orbes aléatoires non-verts.",
       "minor-destruction-colorless": "Détruit 5 orbes aléatoires non-incolores.",
       "minor-destruction-any": "Détruit 5 orbes aléatoires.",
+      "minor-destruction-adaptive": "Détruit 5 orbes aléatoires d'une couleur différente de celle définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
+      "minor-destruction-smart": "Détruit 5 orbes aléatoires d'une couleur différente de celle la plus adaptée à l'équipe.",
       "destruction-white": "Détruit 10 orbes aléatoires non-blancs.",
       "destruction-blue": "Détruit 10 orbes aléatoires non-bleus.",
       "destruction-black": "Détruit 10 orbes aléatoires non-noirs.",
@@ -648,6 +694,8 @@
       "destruction-green": "Détruit 10 orbes aléatoires non-verts.",
       "destruction-colorless": "Détruit 10 orbes aléatoires non-incolores.",
       "destruction-any": "Détruit 10 orbes aléatoires.",
+      "destruction-adaptive": "Détruit 10 orbes aléatoires d'une couleur différente de celle définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
+      "destruction-smart": "Détruit 10 orbes aléatoires d'une couleur différente de celle la plus adaptée à l'équipe.",
       "major-destruction-white": "Détruit 15 orbes aléatoires non-blancs.",
       "major-destruction-blue": "Détruit 15 orbes aléatoires non-bleus.",
       "major-destruction-black": "Détruit 15 orbes aléatoires non-noirs.",
@@ -655,6 +703,8 @@
       "major-destruction-green": "Détruit 15 orbes aléatoires non-verts.",
       "major-destruction-colorless": "Détruit 15 orbes aléatoires non-incolores.",
       "major-destruction-any": "Détruit 15 orbes aléatoires.",
+      "major-destruction-adaptive": "Détruit 15 orbes aléatoires d'une couleur différente de celle définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
+      "major-destruction-smart": "Détruit 15 orbes aléatoires d'une couleur différente de celle la plus adaptée à l'équipe.",
       "minor-healing": "Restaure 100 PV.",
       "healing": "Restaure 200 PV.",
       "major-healing": "Restaure 300 PV.",
@@ -681,6 +731,8 @@
       "damage": "Inflige 100 dégâts.",
       "major-damage": "Inflige 150 dégâts.",
       "damage-domain": "Inflige 30 dégâts pour chaque couleur représentée par au moins 4 orbes.",
+      "damage-firebreathing": "La créature la plus forte de l'équipe inflige 1000% de dégâts rouges.",
+      "immolating-gyre": "Inflige 100 dégâts à tous les ennemis et détruit 3 orbes rouges. Recommence tant qu'il y a des orbes rouges.",
       "minor-sacrifice-damage": "Inflige 100 dégâts au prix de 50 PV.",
       "sacrifice-damage": "Inflige 200 dégâts au prix de 75 PV.",
       "major-sacrifice-damage": "Inflige 300 dégâts au prix de 100 PV.",
@@ -723,7 +775,8 @@
       "frantic-search": "Produit un sort commun aléatoire, puis convertit 3 orbes en orbes bleus.",
       "miscast": "Ralentit un ennemi de 1 tour par tranche de 6 orbes bleus.",
       "memory-jar": "Se détruit pour produire 3 sorts aléatoires.",
-      "tribute-to-urborg": "Exécute un ennemi commun. S'il y a au moins 15 orbes noirs, exécute un ennemi non-boss à la place."
+      "tribute-to-urborg": "Exécute un ennemi commun. S'il y a au moins 15 orbes noirs, exécute un ennemi non-boss à la place.",
+      "seismic-shift": "Détruit 10 orbes aléatoires non-rouges. Recommence jusqu'à ce qu'il y ait au moins 10 orbes rouges."
     }
   },
   "results": {

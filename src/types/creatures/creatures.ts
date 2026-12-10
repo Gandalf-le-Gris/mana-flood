@@ -12,10 +12,15 @@ import { CityscapeLeveler } from './CityscapeLeveler';
 import { CombatThresher } from './CombatThresher';
 import type { Creature } from "./Creature";
 import { DanithaCapashen } from './DanithaCapashen';
+import { Darigaaz } from './Darigaaz';
+import { DragonWhelp } from './DragonWhelp';
 import { DrudgeSentinel } from './DrudgeSentinel';
 import { Ertai } from './Ertai';
 import { Feldon } from './Feldon';
+import { FirefistAdept } from './FirefistAdept';
 import { ForgefireAutomaton } from './ForgefireAutomaton';
+import { GhituJourneymage } from './GhituJourneymage';
+import { GoblinPicker } from './GoblinPicker';
 import { GrizzlyBears } from './GrizzlyBears';
 import { GuardianOfNewBenalia } from './GuardianOfNewBenalia';
 import { HeavyweightDemolisher } from './HeavyweightDemolisher';
@@ -33,13 +38,16 @@ import { Muldrotha } from './Muldrotha';
 import { PeregrineDrake } from './PeregrineDrake';
 import { PerennialBehemoth } from './PerennialBehemoth';
 import { ProdigalSorcerer } from './ProdigalSorcerer';
+import { PyromanticPilgrim } from './PyromanticPilgrim';
 import { SageOfLatNam } from './SageOfLatNam';
 import { SanctumPrelate } from './SanctumPrelate';
 import { Serra } from './Serra';
 import { SerraAngel } from './SerraAngel';
+import { ShivanDragon } from './ShivanDragon';
 import { SkirkProspector } from "./SkirkProspector";
 import { Soldier } from './Soldier';
 import { SpotterThopter } from './SpotterThopter';
+import { Squee } from './Squee';
 import { Teferi } from './Teferi';
 import { TeferisProtege } from './TeferisProtege';
 import { ThallidSoothsayer } from './ThallidSoothsayer';
@@ -117,6 +125,14 @@ export const creatures: typeof Creature[] = [
   Belzenlok,
   Kaervek,
   Traxos,
+  PyromanticPilgrim,
+  GhituJourneymage,
+  GoblinPicker,
+  DragonWhelp,
+  FirefistAdept,
+  ShivanDragon,
+  Squee,
+  Darigaaz,
 ];
 
 export function buildCreature(creature: string | Creature): Creature {

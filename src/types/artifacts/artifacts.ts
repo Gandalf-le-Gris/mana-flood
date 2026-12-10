@@ -2,6 +2,7 @@ import { AdaptiveOmnitool } from "./AdaptiveOmnitool";
 import type { Artifact } from "./Artifact";
 import { BarrinsCodex } from './BarrinsCodex';
 import { Blackblade } from './Blackblade';
+import { BloodstoneCameo } from './BloodstoneCameo';
 import { CharcoalDiamond } from './CharcoalDiamond';
 import { ChromaticStar } from './ChromaticStar';
 import { CursedTotem } from './CursedTotem';
@@ -21,8 +22,11 @@ import { SkyDiamond } from './SkyDiamond';
 import { SolRing } from './SolRing';
 import { SparringConstruct } from "./SparringConstruct";
 import { Spellbook } from './Spellbook';
+import { SqueesToy } from './SqueesToy';
 import { StuffyDoll } from './StuffyDoll';
+import { TheManaRig } from './TheManaRig';
 import { TheMightstoneAndWeakstone } from './TheMightstoneAndWeakstone';
+import { TheReaverCleaver } from './TheReaverCleaver';
 import { ThranDynamo } from './ThranDynamo';
 import { UrzasBlueprints } from './UrzasBlueprints';
 import { UrzasSylex } from './UrzasSylex';
@@ -57,6 +61,10 @@ export const artifacts: typeof Artifact[] = [
   StuffyDoll,
   CursedTotem,
   Blackblade,
+  BloodstoneCameo,
+  TheReaverCleaver,
+  SqueesToy,
+  TheManaRig,
 ];
 
 export function buildArtifact(artifact: string | Artifact): Artifact {

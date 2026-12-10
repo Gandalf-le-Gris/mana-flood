@@ -2,6 +2,8 @@ import type { BattleContext } from '@/types/BattleContext';
 import { ActivatedEffect } from './ActivatedEffect';
 import { extendedColors } from '@/types/Color';
 import { OrbUtils } from '@/utils/OrbUtils';
+import { CreatureUtils } from '@/utils/CreatureUtils';
+import { buildCreature } from '@/types/creatures/creatures';
 
 class DamageStrength {
   readonly value: number = 0;
@@ -42,9 +44,34 @@ class DomainDamageEffect extends ActivatedEffect {
   }
 }
 
+class FirebreathingDamageEffect extends ActivatedEffect {
+  id = 'damage-firebreathing';
+  cooldown = 6;
+  async execute(context: BattleContext): Promise<boolean> {
+    const damages = context.game.team.map((c, i) => c ? CreatureUtils.getDamage(buildCreature(c), 'R', 1, i, context.game) : 0);
+    const damage = Math.round(10 * Math.max(...damages));
+    await context.damageEnemy(damage, 'R');
+    return true;
+  }
+}
+
+class ImmolatingGyreEffect extends ActivatedEffect {
+  id = 'immolating-gyre';
+  cooldown = 15;
+  async execute(context: BattleContext): Promise<boolean> {
+    while (OrbUtils.countColor(context.game, 'R')) {
+      await context.damageAllEnemies(100);
+      await context.destroyOrbs(3, undefined, 'R');
+    }
+    return true;
+  }
+}
+
 export const damageEffects = {
   minorDamage: new DamageEffect(DamageStrength.MINOR),
   damage: new DamageEffect(DamageStrength.NORMAL),
   majorDamage: new DamageEffect(DamageStrength.MAJOR),
   domainDamage: new DomainDamageEffect(),
+  firebreathingDamage: new FirebreathingDamageEffect(),
+  immolatingGyre: new ImmolatingGyreEffect(),
 }

@@ -5,16 +5,20 @@ import { CabalRitual } from './CabalRitual';
 import { DarkBargain } from './DarkBargain';
 import { DarkRitual } from './DarkRitual';
 import { Decimate } from './Decimate';
+import { FerventStrike } from './FerventStrike';
 import { FranticSearch } from './FranticSearch';
 import { GiantGrowth } from './GiantGrowth';
 import { GoForTheThroat } from './GoForTheThroat';
 import { HealingSalve } from './HealingSalve';
+import { ImmolatingGyre } from './ImmolatingGyre';
 import { JointExploration } from './JointExploration';
 import { LightningBolt } from './LightningBolt';
 import { Miscast } from './Miscast';
 import { NaturesLore } from './NaturesLore';
 import { PrismaticEnding } from './PrismaticEnding';
 import { RazeToTheGround } from './RazeToTheGround';
+import { SeismicShift } from './SeismicShift';
+import { ShivanFire } from './ShivanFire';
 import type { Spell } from './Spell';
 import { SplittingThePowerstone } from './SplittingThePowerstone';
 import { StrokeOfGenius } from './StrokeOfGenius';
@@ -52,6 +56,10 @@ export const spells: typeof Spell[] = [
   UrborgRepossession,
   DarkBargain,
   CabalRitual,
+  FerventStrike,
+  ShivanFire,
+  SeismicShift,
+  ImmolatingGyre,
 ];
 
 export function buildSpell(spell: string | Spell): Spell {

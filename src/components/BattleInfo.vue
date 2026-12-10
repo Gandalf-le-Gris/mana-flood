@@ -85,6 +85,7 @@ async function dealDamageToEnemy(damage: number, color: ExtendedColor, targetInd
       damage = Math.round(damage * (1
         + .5 * Number(enemies.value[target].hp >= .9 * CreatureUtils.getEnemyHp(enemies.value[target])) * GameUtils.countEffectActive(game, 'team.sneak-attack')
       ));
+      damage = applyDamageShield(damage, enemies.value[target]);
       CreatureUtils.visualDamage(damage, color, enemiesRefs.value[target]?.$el);
       enemies.value[target].hp = Math.max(0, enemies.value[target].hp - damage);
       if (enemies.value[target].hp <= 0) {
@@ -98,14 +99,25 @@ async function dealDamageToEnemy(damage: number, color: ExtendedColor, targetInd
           await GameUtils.broadcastEvent(battleContext, EffectTrigger.KILL, {});
         }
         checkEnemiesStatus();
-      }
-      if (battleContext) {
-        await GameUtils.broadcastEvent(battleContext, EffectTrigger.DAMAGE_DEALT, {
-          amount: damage,
-          color
-        });
+        if (battleContext) {
+          await GameUtils.broadcastEvent(battleContext, EffectTrigger.DAMAGE_DEALT, {
+            amount: damage,
+            color
+          });
+        }
       }
     }
+  }
+
+  function applyDamageShield(damage: number, enemy: Creature): number {
+    const enemyHp: number = CreatureUtils.getEnemyHp(enemy, game);
+    if (damage > enemyHp * .1 && GameUtils.countEffectRaw(game, 'enemy.major-damage-shield'))
+      return Math.floor(enemyHp * .1);
+    else if (damage > enemyHp * .3 && GameUtils.countEffectRaw(game, 'enemy.damage-shield'))
+      return Math.floor(enemyHp * .3);
+    else if (damage > enemyHp * .5 && GameUtils.countEffectRaw(game, 'enemy.minor-damage-shield'))
+      return Math.floor(enemyHp * .5);
+    return damage;
   }
 }
 

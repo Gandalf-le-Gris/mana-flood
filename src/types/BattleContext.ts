@@ -16,7 +16,7 @@ export interface BattleContext {
   healAllEnemies(amount: HealAmount): Promise<void>;
 
   convertOrbs(count: number, toColor: ExtendedColor, fromColor?: ExtendedColor): Promise<boolean>;
-  destroyOrbs(count: number, avoidColor?: ExtendedColor): Promise<boolean>;
+  destroyOrbs(count: number, avoidColor?: ExtendedColor, targetColor?: ExtendedColor): Promise<boolean>;
   shuffleBoard(): Promise<boolean>;
 
   rechargeCreature(index: number, turns: number): Promise<void>;

@@ -181,13 +181,13 @@ const battleContext: BattleContext = {
     });
     return res;
   },
-  async destroyOrbs(count: number, avoidColor?: ExtendedColor) {
+  async destroyOrbs(count: number, avoidColor?: ExtendedColor, targetColor?: ExtendedColor) {
     if (defeat.value) return false;
     if (GameUtils.countEffectActive(game, 'enemy.destruction-lock')) return false;
     if (count >= 4 && GameUtils.countEffectActive(game, 'shared.enhanced-destruction')) {
       count += 2;
     }
-    const res = (await manaBoard.value?.destroyOrbs(count, avoidColor)) ?? false;
+    const res = (await manaBoard.value?.destroyOrbs(count, avoidColor, targetColor)) ?? false;
     await GameUtils.broadcastEvent(battleContext, EffectTrigger.DESTRUCTION, {
       color: avoidColor,
       amount: count,
@@ -244,15 +244,10 @@ const pendingMatches = new Set<Promise<void>>();
 
 function processMatch(matches: MatchGroup[]) {
   const task = (async () => {
-    const activeEffects: Effect[] = GameUtils.getActiveEffects(game);
     for (const match of matches) {
       const damage = GameUtils.computeMatchDamage(game, match);
       await battleInfo.value?.dealDamageToEnemy(damage, match.color);
-      for (const effect of activeEffects) {
-        if (effect.matchEffect) {
-          await effect.matchEffect(battleContext, match);
-        }
-      }
+      GameUtils.broadcastEvent(battleContext, EffectTrigger.MATCH, { match });
     }
   })();
   pendingMatches.add(task);

@@ -1,12 +1,11 @@
 import type { ExtendedColor } from "@/types/Color";
-import { Creature, Rarity } from "@/types/creatures/Creature";
-import { buildCreature, creatures } from "@/types/creatures/creatures";
-import { shuffle, shuffleCopy } from "./ArrayUtils";
-import { PoolUtils } from "./PoolUtils";
 import type { Game } from '@/types/Game';
 import { buildArtifact } from '@/types/artifacts/artifacts';
+import { Creature, Rarity } from "@/types/creatures/Creature";
+import { buildCreature, creatures } from "@/types/creatures/creatures";
 import { buildEnchantment } from '@/types/enchantments/enchantments';
 import { GameUtils } from "./GameUtils";
+import { PoolUtils } from "./PoolUtils";
 
 export class CreatureUtils {
   static getRandomCreature(plane: string, rarity?: Rarity | number): string {
