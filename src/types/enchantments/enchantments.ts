@@ -1,4 +1,5 @@
 import { ArcaneFlight } from './ArcaneFlight';
+import { BlanchwoodArmor } from './BlanchwoodArmor';
 import { CausticTar } from './CausticTar';
 import { Confiscate } from './Confiscate';
 import { DemonicLore } from './DemonicLore';
@@ -6,6 +7,7 @@ import { DemonicVigor } from './DemonicVigor';
 import { DivineSacrament } from "./DivineSacrament";
 import { Dub } from "./Dub";
 import type { Enchantment } from "./Enchantment";
+import { EnchantresssPresence } from './EnchantresssPresence';
 import { FertileGround } from './FertileGround';
 import { GhituFirebreathing } from './GhituFirebreathing';
 import { GlasswingGrace } from "./GlasswingGrace";
@@ -16,8 +18,10 @@ import { MirarisWake } from "./MirarisWake";
 import { OneWithTheMultiverse } from './OneWithTheMultiverse';
 import { OnSerrasWings } from "./OnSerrasWings";
 import { Opposition } from './Opposition';
+import { Overgrowth } from './Overgrowth';
 import { Pacifism } from './Pacifism';
 import { ParallelLives } from './ParallelLives';
+import { Regeneration } from './Regeneration';
 import { SeismicAssault } from './SeismicAssault';
 import { SneakAttack } from './SneakAttack';
 import { StrongholdArena } from './StrongholdArena';
@@ -51,6 +55,10 @@ export const enchantments: typeof Enchantment[] = [
   GhituFirebreathing,
   ManaCannons,
   GoblinOriflamme,
+  Regeneration,
+  BlanchwoodArmor,
+  EnchantresssPresence,
+  Overgrowth,
 ];
 
 export function buildEnchantment(enchantment: string | Enchantment): Enchantment {

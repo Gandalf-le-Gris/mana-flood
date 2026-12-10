@@ -9,4 +9,6 @@ export class Enchantment {
   pool: Record<string, Rarity> = {};
 
   teamEffects: Effect[] = [];
+
+  token: boolean = false;
 }

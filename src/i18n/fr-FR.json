@@ -103,7 +103,17 @@
       "firefist-adept": "Expert poingdefeu",
       "shivan-dragon": "Dragon shivân",
       "squee": "Skwi",
-      "darigaaz": "Darigaaz"
+      "darigaaz": "Darigaaz",
+      "llanowar-visionary": "Visionnaire de Llanowar",
+      "kavu-climber": "Kavru grimpeur",
+      "llanowar-tribe": "Tribu de Llanowar",
+      "llanowar-loamspeaker": "Orateur du terreau de Llanowar",
+      "steel-leaf-champion": "Champion Feuille-Acier",
+      "abomination-of-llanowar": "Abomination de Llanowar",
+      "hallar": "Hallar",
+      "marwyn": "Marwyn",
+      "freyalise": "Freyalise",
+      "shalai": "Shalaï"
     }
   },
   "artifacts": {
@@ -140,7 +150,11 @@
       "bloodstone-cameo": "Camée d'hématite",
       "the-reaver-cleaver": "Le hachoir du pillard",
       "squee-s-toy": "Jouet de Skwi",
-      "the-mana-rig": "La plate-forme de mana"
+      "the-mana-rig": "La plate-forme de mana",
+      "braidwood-cup": "Coupe de Bois Natté",
+      "wooden-sphere": "Sphère de bois",
+      "zuran-orb": "Orbe zuranienne",
+      "staff-of-titania": "Bâton de Titania"
     }
   },
   "enchantments": {
@@ -170,7 +184,11 @@
       "hammerhand": "Main à percussion",
       "ghitu-firebreathing": "Souffle ardent guitûk",
       "mana-cannons": "Canons à mana",
-      "goblin-oriflamme": "Oriflamme gobeline"
+      "goblin-oriflamme": "Oriflamme gobeline",
+      "regeneration": "Régénération",
+      "blanchwood-armor": "Armure de boisblanc",
+      "enchantress-s-presence": "Présence de l'enchanteresse",
+      "overgrowth": "Luxuriance"
     }
   },
   "spells": {
@@ -205,7 +223,11 @@
       "fervent-strike": "Frappe fervente",
       "shivan-fire": "Feu shivân",
       "seismic-shift": "Bouleversement sismique",
-      "immolating-gyre": "Spirale immolatrice"
+      "immolating-gyre": "Spirale immolatrice",
+      "tromp-the-domains": "Fouler les domaines",
+      "crop-rotation": "Assolement",
+      "elvish-fury": "Fureur elfique",
+      "awaken-the-woods": "Éveil des bois"
     }
   },
   "planes": {
@@ -448,7 +470,13 @@
       "major-firebreathing": "Lorsque des orbes rouges sont associés, inflige 50 dégâts.",
       "minor-damage-shield": "Les dégâts reçus ne peuvent pas excéder 50% des PV maximaux.",
       "damage-shield": "Les dégâts reçus ne peuvent pas excéder 30% des PV maximaux.",
-      "major-damage-shield": "Les dégâts reçus ne peuvent pas excéder 10% des PV maximaux."
+      "major-damage-shield": "Les dégâts reçus ne peuvent pas excéder 10% des PV maximaux.",
+      "white-damage-shield": "Réduit de 50% les dégâts blancs reçus.",
+      "blue-damage-shield": "Réduit de 50% les dégâts bleus reçus.",
+      "black-damage-shield": "Réduit de 50% les dégâts noirs reçus.",
+      "red-damage-shield": "Réduit de 50% les dégâts rouges reçus.",
+      "green-damage-shield": "Réduit de 50% les dégâts verts reçus.",
+      "colorless-damage-shield": "Réduit de 50% les dégâts incolores reçus."
     },
     "team": {
       "artifact-recharge": "Lorsqu'au moins 5 orbes incolores sont associés, réduit le temps de recharge d'un artefact aléatoire de 1 tour.",
@@ -460,17 +488,21 @@
       "attacked-random-artifact-recharge": "Quand vous subissez une attaque, réduit le temps de recharge d'un artefact aléatoire de 1 tour.",
       "attacked-creature-recharge": "Quand vous subissez une attaque, réduit le temps de recharge de la créature de sa colonne de 1 tour.",
       "attacked-artifact-recharge": "Quand vous subissez une attaque, réduit le temps de recharge de l'artefact de sa colonne de 1 tour.",
-      "destruction-heal": "Quand un ou plusieurs orbes sont détruits, restaure autant de PV.",
+      "destruction-heal": "Quand un ou plusieurs orbes sont détruits, restaure le double de PV.",
       "destruction-creature-recharge": "Quand au moins 10 orbes sont détruits, réduit le temps de recharge d'une créature aléatoire de 1 tour.",
       "destruction-artifact-recharge": "Quand au moins 10 orbes sont détruits, réduit le temps de recharge d'un artefact aléatoire de 1 tour.",
-      "destruction-damage": "Quand un ou plusieurs orbes sont détruits, inflige autant de dégâts à chaque ennemi.",
+      "destruction-damage": "Quand un ou plusieurs orbes sont détruits, inflige le double de dégâts à chaque ennemi.",
+      "conversion-damage": "Quand un ou plusieurs orbes sont convertis, inflige le triple de dégâts à chaque ennemi.",
+      "conversion-heal": "Quand un ou plusieurs orbes sont convertis, restaure le double de PV.",
       "destruction-destruction": "Quand au moins 10 orbes sont détruits, en détruit 4 de plus.",
       "destruction-conversion": "Quand au moins 10 orbes sont détruits en évitant une couleur, convertit 3 orbes en cette couleur.",
+      "conversion-conversion": "Quand au moins 6 orbes sont convertis en une couleur, convertit 2 orbes supplémentaires en cette couleur.",
       "spell-creature-recharge": "Quand un sort est lancé, réduit le temps de recharge d'une créature aléatoire de 3 tours.",
       "spell-artifact-recharge": "Quand un sort est lancé, réduit le temps de recharge d'un artefact aléatoire de 3 tours.",
       "artifact-cycling": "À la fin du combat, 20% de chances de perdre l'artefact équipé et de recharger entièrement sa propre compétence.",
       "better-creature-rewards": "Garantit une récompense de créature aléatoire améliorée après chaque combat.",
       "better-artifact-rewards": "Garantit une récompense d'artefact aléatoire améliorée après chaque combat.",
+      "better-enchantment-rewards": "Garantit une récompense d'enchantement aléatoire améliorée après chaque combat.",
       "sneak-attack": "Les ennemis avec au moins 90% de PV subissent 50% de dégâts supplémentaires.",
       "extra-rerolls": "Confère une relance supplémentaire aux étages impairs et augmente la limite de relances de 5.",
       "turn-end-regenerate-team": "À la fin de chaque tour, restaure 3% des PV de l'équipe.",
@@ -627,6 +659,7 @@
       "destruction-conversion-red": "Façonnage : rouge",
       "destruction-conversion-green": "Façonnage : vert",
       "destruction-conversion-colorless": "Façonnage : incolore",
+      "destruction-conversion-balance": "Façonnage : équilibre",
       "proportionate-heal-white": "Soin proportionné : blanc",
       "proportionate-heal-blue": "Soin proportionné : bleu",
       "proportionate-heal-black": "Soin proportionné : noir",
@@ -643,7 +676,9 @@
       "miscast": "Erreur de lancement",
       "memory-jar": "Réminiscence",
       "tribute-to-urborg": "Hommage à Urborg",
-      "seismic-shift": "Bouleversement sismique"
+      "elvish-fury": "Fureur elfique",
+      "seismic-shift": "Bouleversement sismique",
+      "awaken-the-woods": "Éveil des bois"
     },
     "description": {
       "minor-convert-white": "Convertit 3 orbes aléatoires en orbes blancs.",
@@ -760,6 +795,7 @@
       "destruction-conversion-red": "Détruit 8 orbes non-rouges, puis convertit 3 orbes aléatoires en orbes rouges.",
       "destruction-conversion-green": "Détruit 8 orbes non-verts, puis convertit 3 orbes aléatoires en orbes verts.",
       "destruction-conversion-colorless": "Détruit 8 orbes non-incolores, puis convertit 3 orbes aléatoires en orbes incolores.",
+      "destruction-conversion-balance": "Détruit 3 orbes aléatoires de la couleur la plus représentée, puis convertit 2 orbes aléatoires en la couleur la moins représentée. Recommence jusqu'à ce qu'il y ait au moins 4 orbes de chaque couleur.",
       "proportionate-heal-white": "Restaure 20 PV par orbe blanc.",
       "proportionate-heal-blue": "Restaure 20 PV par orbe bleu.",
       "proportionate-heal-black": "Restaure 20 PV par orbe noir.",
@@ -776,7 +812,9 @@
       "miscast": "Ralentit un ennemi de 1 tour par tranche de 6 orbes bleus.",
       "memory-jar": "Se détruit pour produire 3 sorts aléatoires.",
       "tribute-to-urborg": "Exécute un ennemi commun. S'il y a au moins 15 orbes noirs, exécute un ennemi non-boss à la place.",
-      "seismic-shift": "Détruit 10 orbes aléatoires non-rouges. Recommence jusqu'à ce qu'il y ait au moins 10 orbes rouges."
+      "elvish-fury": "Exécute un ennemi commun. Si l'affinité totale au vert de l'équipe est supérieure ou égale à 50, exécute un ennemi non-boss à la place.",
+      "seismic-shift": "Détruit 10 orbes aléatoires non-rouges. Recommence jusqu'à ce qu'il y ait au moins 10 orbes rouges.",
+      "awaken-the-woods": "Convertit 15 orbes aléatoires en orbes verts, puis inflige 15 dégâts verts à tous les ennemis par orbe vert."
     }
   },
   "results": {

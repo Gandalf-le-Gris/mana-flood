@@ -3,6 +3,7 @@ import { ActivatedEffect } from './ActivatedEffect';
 import type { BattleContext } from '@/types/BattleContext';
 import type { EventParams } from '@/utils/GameUtils';
 import { CreatureUtils } from '@/utils/CreatureUtils';
+import { OrbUtils } from '@/utils/OrbUtils';
 
 class ConversionStrength {
   readonly value: number = 0;
@@ -75,6 +76,17 @@ class SmartConversionEffect extends ActivatedEffect {
   }
 }
 
+class AwakenTheWoodsEffect extends ActivatedEffect {
+  id = 'awaken-the-woods';
+  cooldown = 15;
+  async execute(context: BattleContext): Promise<boolean> {
+    await context.convertOrbs(15, 'G');
+    for (let i = 0; i < OrbUtils.countColor(context.game, 'G'); i++)
+      await context.damageAllEnemies(15, 'G');
+    return true;
+  }
+}
+
 export const conversionEffects = {
   minorWhiteConversion: new ConversionEffect('W', ConversionStrength.MINOR),
   minorBlueConversion: new ConversionEffect('U', ConversionStrength.MINOR),
@@ -108,4 +120,5 @@ export const conversionEffects = {
   fullColorlessConversion: new ConversionEffect('C', ConversionStrength.FULL),
   fullAdaptiveConversion: new AdaptiveConversionEffect(ConversionStrength.FULL),
   fullSmartConversion: new SmartConversionEffect(ConversionStrength.FULL),
+  awakenTheWoods: new AwakenTheWoodsEffect(),
 }

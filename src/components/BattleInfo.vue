@@ -27,7 +27,7 @@ import EnemyFrame from './EnemyFrame.vue';
 import TeamInfo from './TeamInfo.vue';
 import { useGameStore } from '@/stores/gameStore';
 import type { BattleContext, HealAmount } from '@/types/BattleContext.ts';
-import type { ExtendedColor } from '@/types/Color';
+import { getColorName, type ExtendedColor } from '@/types/Color';
 import { Creature, Rarity } from '@/types/creatures/Creature';
 import { buildCreature } from '@/types/creatures/creatures';
 import { EffectTrigger } from '@/types/effects/EffectTrigger.ts';
@@ -85,7 +85,7 @@ async function dealDamageToEnemy(damage: number, color: ExtendedColor, targetInd
       damage = Math.round(damage * (1
         + .5 * Number(enemies.value[target].hp >= .9 * CreatureUtils.getEnemyHp(enemies.value[target])) * GameUtils.countEffectActive(game, 'team.sneak-attack')
       ));
-      damage = applyDamageShield(damage, enemies.value[target]);
+      damage = applyDamageShield(damage, color, enemies.value[target]);
       CreatureUtils.visualDamage(damage, color, enemiesRefs.value[target]?.$el);
       enemies.value[target].hp = Math.max(0, enemies.value[target].hp - damage);
       if (enemies.value[target].hp <= 0) {
@@ -109,13 +109,17 @@ async function dealDamageToEnemy(damage: number, color: ExtendedColor, targetInd
     }
   }
 
-  function applyDamageShield(damage: number, enemy: Creature): number {
+  function applyDamageShield(damage: number, color: ExtendedColor, enemy: Creature): number {
+    if (enemy.enemyEffects.find(e => e.id === `enemy.${getColorName(color)}-damage-shield}`)) {
+      damage = Math.floor(damage * .5);
+    }
+
     const enemyHp: number = CreatureUtils.getEnemyHp(enemy, game);
-    if (damage > enemyHp * .1 && GameUtils.countEffectRaw(game, 'enemy.major-damage-shield'))
+    if (damage > enemyHp * .1 && enemy.enemyEffects.find(e => e.id === 'enemy.major-damage-shield}'))
       return Math.floor(enemyHp * .1);
-    else if (damage > enemyHp * .3 && GameUtils.countEffectRaw(game, 'enemy.damage-shield'))
+    else if (damage > enemyHp * .3 && enemy.enemyEffects.find(e => e.id === 'enemy.damage-shield}'))
       return Math.floor(enemyHp * .3);
-    else if (damage > enemyHp * .5 && GameUtils.countEffectRaw(game, 'enemy.minor-damage-shield'))
+    else if (damage > enemyHp * .5 && enemy.enemyEffects.find(e => e.id === 'enemy.minor-damage-shield}'))
       return Math.floor(enemyHp * .5);
     return damage;
   }

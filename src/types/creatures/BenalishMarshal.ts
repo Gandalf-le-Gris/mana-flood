@@ -8,8 +8,8 @@ export class BenalishMarshal extends Creature {
   name = 'benalish-marshal';
   colors = ['W'] as Color[];
 
-  hpModifier = .7;
-  damageModifier = .6;
+  hpModifier = .8;
+  damageModifier = .5;
   speed = 2;
 
   colorAffinity = {

@@ -1,7 +1,8 @@
 import type { BattleContext } from "@/types/BattleContext";
-import { ActivatedEffect } from "./ActivatedEffect";
 import { Rarity } from '@/types/creatures/Creature';
+import { CreatureUtils } from '@/utils/CreatureUtils';
 import { OrbUtils } from "@/utils/OrbUtils";
+import { ActivatedEffect } from "./ActivatedEffect";
 
 class ExecuteStrength {
   readonly value: Rarity = Rarity.COMMON;
@@ -38,11 +39,20 @@ class PrismaticEndingEffect extends ActivatedEffect {
   }
 }
 
-class TributeToUrborg extends ActivatedEffect {
+class TributeToUrborgEffect extends ActivatedEffect {
   id = 'tribute-to-urborg';
   cooldown = 15;
   async execute(context: BattleContext): Promise<boolean> {
     await context.executeEnemy(OrbUtils.countColor(context.game, 'B') >= 15 ? Rarity.RARE : Rarity.COMMON);
+    return true;
+  }
+}
+
+class ElvishFuryEffect extends ActivatedEffect {
+  id = 'elvish-fury';
+  cooldown = 15;
+  async execute(context: BattleContext): Promise<boolean> {
+    await context.executeEnemy(CreatureUtils.getEffectiveTeamAffinity(context.game).G >= 50 ? Rarity.RARE : Rarity.COMMON);
     return true;
   }
 }
@@ -52,5 +62,6 @@ export const executionEffects = {
   assassination: new ExecutionEffect(ExecuteStrength.NORMAL),
   execution: new ExecutionEffect(ExecuteStrength.MAJOR),
   prismaticEnding: new PrismaticEndingEffect(),
-  tributeToUrborg: new TributeToUrborg(),
+  tributeToUrborg: new TributeToUrborgEffect(),
+  elvishFury: new ElvishFuryEffect(),
 }

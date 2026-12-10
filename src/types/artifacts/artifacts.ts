@@ -3,6 +3,7 @@ import type { Artifact } from "./Artifact";
 import { BarrinsCodex } from './BarrinsCodex';
 import { Blackblade } from './Blackblade';
 import { BloodstoneCameo } from './BloodstoneCameo';
+import { BraidwoodCup } from './BraidwoodCup';
 import { CharcoalDiamond } from './CharcoalDiamond';
 import { ChromaticStar } from './ChromaticStar';
 import { CursedTotem } from './CursedTotem';
@@ -23,6 +24,7 @@ import { SolRing } from './SolRing';
 import { SparringConstruct } from "./SparringConstruct";
 import { Spellbook } from './Spellbook';
 import { SqueesToy } from './SqueesToy';
+import { StaffOfTitania } from './StaffOfTitania';
 import { StuffyDoll } from './StuffyDoll';
 import { TheManaRig } from './TheManaRig';
 import { TheMightstoneAndWeakstone } from './TheMightstoneAndWeakstone';
@@ -30,7 +32,9 @@ import { TheReaverCleaver } from './TheReaverCleaver';
 import { ThranDynamo } from './ThranDynamo';
 import { UrzasBlueprints } from './UrzasBlueprints';
 import { UrzasSylex } from './UrzasSylex';
+import { WoodenSphere } from './WoodenSphere';
 import { WornPowerstone } from './WornPowerstone';
+import { ZuranOrb } from './ZuranOrb';
 
 export const artifacts: typeof Artifact[] = [
   Spellbook,
@@ -65,6 +69,10 @@ export const artifacts: typeof Artifact[] = [
   TheReaverCleaver,
   SqueesToy,
   TheManaRig,
+  BraidwoodCup,
+  WoodenSphere,
+  ZuranOrb,
+  StaffOfTitania,
 ];
 
 export function buildArtifact(artifact: string | Artifact): Artifact {

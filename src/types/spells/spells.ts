@@ -1,10 +1,13 @@
 import { AdamantWill } from './AdamantWill';
 import { AncestralRecall } from './AncestralRecall';
+import { AwakenTheWoods } from './AwakenTheWoods';
 import { BlessedLight } from './BlessedLight';
 import { CabalRitual } from './CabalRitual';
+import { CropRotation } from './CropRotation';
 import { DarkBargain } from './DarkBargain';
 import { DarkRitual } from './DarkRitual';
 import { Decimate } from './Decimate';
+import { ElvishFury } from './ElvishFury';
 import { FerventStrike } from './FerventStrike';
 import { FranticSearch } from './FranticSearch';
 import { GiantGrowth } from './GiantGrowth';
@@ -27,6 +30,7 @@ import { ThinkTwice, ThinkTwiceToken } from './ThinkTwice';
 import { TimeStretch } from './TimeStretch';
 import { TouchTheSpiritRealm } from './TouchTheSpiritRealm';
 import { TributeToUrborg } from './TributeToUrborg';
+import { TrompTheDomains } from './TrompTheDomains';
 import { UrborgRepossession } from './UrborgRepossession';
 
 export const spells: typeof Spell[] = [
@@ -60,6 +64,10 @@ export const spells: typeof Spell[] = [
   ShivanFire,
   SeismicShift,
   ImmolatingGyre,
+  TrompTheDomains,
+  CropRotation,
+  ElvishFury,
+  AwakenTheWoods,
 ];
 
 export function buildSpell(spell: string | Spell): Spell {

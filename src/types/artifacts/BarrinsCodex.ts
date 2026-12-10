@@ -8,7 +8,7 @@ export class BarrinsCodex extends Artifact {
   name = 'barrin-s-codex';
 
   pool = {
-    'dominaria': Rarity.BOSS,
+    'tolaria': Rarity.BOSS,
   }
 
   teamEffects = [spellConversionEffects.blueConversion, spellRechargeEffects.spellCreatureRecharge];

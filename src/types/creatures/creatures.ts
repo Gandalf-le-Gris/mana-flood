@@ -1,3 +1,4 @@
+import { AbominationOfLlanowar } from './AbominationOfLlanowar';
 import { AcademyJourneymage } from './AcademyJourneymage';
 import { AcademyLoremaster } from './AcademyLoremaster';
 import { AnointedChorister } from './AnointedChorister';
@@ -19,20 +20,27 @@ import { Ertai } from './Ertai';
 import { Feldon } from './Feldon';
 import { FirefistAdept } from './FirefistAdept';
 import { ForgefireAutomaton } from './ForgefireAutomaton';
+import { Freyalise } from './Freyalise';
 import { GhituJourneymage } from './GhituJourneymage';
 import { GoblinPicker } from './GoblinPicker';
 import { GrizzlyBears } from './GrizzlyBears';
 import { GuardianOfNewBenalia } from './GuardianOfNewBenalia';
+import { Hallar } from './Hallar';
 import { HeavyweightDemolisher } from './HeavyweightDemolisher';
 import { Jhoira } from './Jhoira';
 import { Juggernaut } from './Juggernaut';
 import { Kaervek } from './Kaervek';
 import { Karnstruct } from './Karnstruct';
+import { KavuClimber } from './KavuClimber';
 import { KnightOfNewBenalia } from './KnightOfNewBenalia';
 import { LlanowarElves } from "./LlanowarElves";
+import { LlanowarLoamspeaker } from './LlanowarLoamspeaker';
+import { LlanowarTribe } from './LlanowarTribe';
+import { LlanowarVisionary } from './LlanowarVisionary';
 import { Loran } from './Loran';
 import { LordWindgrace } from './LordWindgrace';
 import { LyraDawnbringer } from './LyraDawnbringer';
+import { Marwyn } from './Marwyn';
 import { Mishra } from './Mishra';
 import { Muldrotha } from './Muldrotha';
 import { PeregrineDrake } from './PeregrineDrake';
@@ -43,11 +51,13 @@ import { SageOfLatNam } from './SageOfLatNam';
 import { SanctumPrelate } from './SanctumPrelate';
 import { Serra } from './Serra';
 import { SerraAngel } from './SerraAngel';
+import { Shalai } from './Shalai';
 import { ShivanDragon } from './ShivanDragon';
 import { SkirkProspector } from "./SkirkProspector";
 import { Soldier } from './Soldier';
 import { SpotterThopter } from './SpotterThopter';
 import { Squee } from './Squee';
+import { SteelLeafChampion } from './SteelLeafChampion';
 import { Teferi } from './Teferi';
 import { TeferisProtege } from './TeferisProtege';
 import { ThallidSoothsayer } from './ThallidSoothsayer';
@@ -133,6 +143,16 @@ export const creatures: typeof Creature[] = [
   ShivanDragon,
   Squee,
   Darigaaz,
+  LlanowarVisionary,
+  KavuClimber,
+  LlanowarTribe,
+  LlanowarLoamspeaker,
+  SteelLeafChampion,
+  AbominationOfLlanowar,
+  Hallar,
+  Marwyn,
+  Freyalise,
+  Shalai,
 ];
 
 export function buildCreature(creature: string | Creature): Creature {

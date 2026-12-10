@@ -8,7 +8,7 @@ class DestructionHealEffect extends Effect {
   id = 'team.destruction-heal'
 
   effect = async (context: BattleContext, params: EventParams) => {
-    await context.healTeam(params.amount ?? 0);
+    await context.healTeam(Math.round((params.amount ?? 0) * 2));
   }
 }
 

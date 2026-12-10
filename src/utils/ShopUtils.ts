@@ -8,6 +8,7 @@ import { GameUtils } from './GameUtils';
 import { CreatureUtils } from './CreatureUtils';
 import { Rarity } from '@/types/creatures/Creature';
 import { buildArtifact } from '@/types/artifacts/artifacts';
+import { buildEnchantment } from '@/types/enchantments/enchantments';
 
 export class ShopUtils {
   static getShop(game: Game): ShopContent {
@@ -48,6 +49,17 @@ export class ShopUtils {
         }
       }
       shopContent.artifact = ArtifactUtils.getRandomArtifact(game.plane, targetRarity);
+    }
+
+    if (GameUtils.countEffectActive(game, 'team.better-enchantment-rewards')) {
+      let targetRarity;
+      if (shopContent.enchantment) {
+        targetRarity = EnchantmentUtils.getRarity(buildEnchantment(shopContent.enchantment));
+        if (Math.random() < .3) {
+          targetRarity = Rarity.getHigerRarity(targetRarity);
+        }
+      }
+      shopContent.enchantment = EnchantmentUtils.getRandomEnchantment(game.plane, targetRarity);
     }
 
     if (Object.values(shopContent).filter(v => v).length < 2)

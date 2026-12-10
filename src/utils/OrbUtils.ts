@@ -11,4 +11,18 @@ export class OrbUtils {
       .map(c => this.countColor(game, c))
       .find(c => c < 4);
   }
+
+  static mostPrevalentColor(game: Game): ExtendedColor {
+    return [...extendedColors]
+      .sort(() => Math.random() - .5)
+      .map(c => ({ c: c, count: this.countColor(game, c) }))
+      .reduce((acc, c) => acc.count > c.count ? acc : c, { c: 'C', count: -1 }).c;
+  }
+
+  static leastPrevalentColor(game: Game): ExtendedColor {
+    return [...extendedColors]
+      .sort(() => Math.random() - .5)
+      .map(c => ({ c: c, count: this.countColor(game, c) }))
+      .reduce((acc, c) => acc.count < c.count ? acc : c, { c: 'C', count: 9999 }).c;
+  }
 }
