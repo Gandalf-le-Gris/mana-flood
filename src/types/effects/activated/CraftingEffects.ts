@@ -36,7 +36,8 @@ class CreatureCraftingEffect extends ActivatedEffect {
         ? Rarity.BOSS
           : Math.random() < .7
           ? Rarity.UNCOMMON
-          : Rarity.RARE
+          : Rarity.RARE,
+      context.game
     );
     context.game.cooldowns[sourceIndex] = 0;
     context.game.hp = Math.min(GameUtils.getTotalHp(context.game), context.game.hp);
@@ -63,7 +64,8 @@ class ArtifactCraftingEffect extends ActivatedEffect {
         ? Rarity.BOSS
           : Math.random() < .7
           ? Rarity.UNCOMMON
-          : Rarity.RARE
+          : Rarity.RARE,
+      context.game
     );
     context.game.artifactCooldowns[sourceIndex] = 0;
     return true;
@@ -89,7 +91,8 @@ class EnchantmentCraftingEffect extends ActivatedEffect {
         ? Rarity.BOSS
           : Math.random() < .7
           ? Rarity.UNCOMMON
-          : Rarity.RARE
+          : Rarity.RARE,
+      context.game
     );
     return true;
   }
@@ -117,7 +120,8 @@ class SpellCraftingEffect extends ActivatedEffect {
         ? Rarity.BOSS
           : Math.random() < .7
           ? Rarity.UNCOMMON
-          : Rarity.RARE
+          : Rarity.RARE,
+      context.game
     );
     return true;
   }
@@ -137,7 +141,7 @@ class MemoryJarEffect extends ActivatedEffect {
     for (let i = 0; i < context.game.spells.length; i++) {
       const index = context.game.spells.findIndex(s => !s);
       if (index < 0) return false;
-      context.game.spells[index] = SpellUtils.getRandomSpell(context.game.plane);
+      context.game.spells[index] = SpellUtils.getRandomSpell(context.game.plane, undefined, context.game);
     }
     return true;
   }
@@ -151,7 +155,8 @@ class FranticSearchEffect extends ActivatedEffect {
     if (index < 0) return false;
     context.game.spells[index] = SpellUtils.getRandomSpell(
       context.game.plane,
-      Rarity.COMMON
+      Rarity.COMMON,
+      context.game
     );
     return true;
   }

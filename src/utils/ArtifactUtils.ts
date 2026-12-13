@@ -2,10 +2,11 @@ import { artifacts } from "@/types/artifacts/artifacts";
 import { Rarity } from "@/types/creatures/Creature";
 import { PoolUtils } from "./PoolUtils";
 import type { Artifact } from '@/types/artifacts/Artifact';
+import type { Game } from "@/types/Game";
 
 export class ArtifactUtils {
-  static getRandomArtifact(plane: string, rarity?: Rarity | number): string {
-    return PoolUtils.getRandomItem(artifacts, plane, rarity, 'spellbook');
+  static getRandomArtifact(plane: string, rarity?: Rarity | number, game?: Game): string {
+    return PoolUtils.getRandomItem(artifacts, plane, rarity, game, 'spellbook');
   }
 
   static getRarity(artifact: Artifact): Rarity {

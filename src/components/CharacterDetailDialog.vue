@@ -20,7 +20,7 @@
             :size="280"
             style="pointer-events: none"
           />
-          <div class="d-flex px-16 mt-4 mb-n4 justify-space-around">
+          <div class="stats">
             <h1 class="d-flex my-0">
               {{ enemy ? damage : Math.round(character.damageModifier * 100) }}
               <v-icon
@@ -31,11 +31,34 @@
               />
             </h1>
             <h1 class="d-flex my-0">
+              <v-icon
+                v-if="!character.colors.length"
+                icon="mtg:C"
+                size="xs"
+                class="mt-1 ml-1"
+              />
+              <template v-else-if="character.colors.length < 5">
+                <v-icon
+                  v-for="color in character.colors"
+                  :key="color"
+                  :icon="`mtg:${color}`"
+                  size="xs"
+                  class="mt-1 mx-1"
+                />
+              </template>
+              <v-icon
+                v-else
+                icon="mtg:WUBRG"
+                size="xs"
+                class="mt-1"
+              />
+            </h1>
+            <h1 class="d-flex my-0">
               {{ enemy ? character.hp : Math.round(character.hpModifier * 100) }}
               <v-icon
                 icon="mdi-heart"
                 size="xs"
-                class="mt-1 ml-1"
+                class="mt-1"
                 color="pink-lighten-1"
               />
             </h1>
@@ -196,5 +219,16 @@ const affinities = computed(() => CreatureUtils.getEffectiveAffinities(props.cha
   text-align: center;
   max-width: 78%;
   margin: 8px auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr min-content 1fr;
+  gap: 48px;
+
+  & > *:first-child {
+    text-align: right;
+    justify-self: end;
+  }
 }
 </style>

@@ -8,8 +8,8 @@ import { GameUtils } from "./GameUtils";
 import { PoolUtils } from "./PoolUtils";
 
 export class CreatureUtils {
-  static getRandomCreature(plane: string, rarity?: Rarity | number): string {
-    return PoolUtils.getRandomItem(creatures, plane, rarity, 'llanowar-elves');
+  static getRandomCreature(plane: string, rarity?: Rarity | number, game?: Game): string {
+    return PoolUtils.getRandomItem(creatures, plane, rarity, game, 'llanowar-elves');
   }
 
   static getRandomBoss(plane: string): string {
@@ -21,7 +21,10 @@ export class CreatureUtils {
   }
 
   static getDamage(creature: Creature, color: ExtendedColor, size: number, index: number, game: Game) {
-    return Math.round(creature.damageModifier * (this.getEffectiveAffinities(creature, index, game)[color] ?? 0) * size);
+    const flatness = 5;
+    let affinityModifier = this.getEffectiveAffinities(creature, index, game)[color] ?? 0;
+    affinityModifier = affinityModifier / flatness + flatness * Math.log(affinityModifier / flatness + 1);
+    return Math.round(creature.damageModifier * affinityModifier * size);
   }
 
   static getEnemyHp(creature: Creature, game?: Game) {
@@ -202,7 +205,7 @@ export class CreatureUtils {
         opacity: 0
       }
     ], {
-      duration: 3000,
+      duration: 4000,
       easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
     });
 

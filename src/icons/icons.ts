@@ -64,6 +64,7 @@ import Stopwatch from './Stopwatch.vue';
 import Reroll from './Reroll.vue';
 import GemDiamond from './GemDiamond.vue';
 import Death from './Death.vue';
+import WUBRG from './WUBRG.vue';
 
 const customSvgNameToComponent: any = {
   B,
@@ -72,6 +73,7 @@ const customSvgNameToComponent: any = {
   U,
   W,
   C,
+  WUBRG,
   Azorius,
   Boros,
   Dimir,

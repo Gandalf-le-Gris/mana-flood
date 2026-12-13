@@ -1,5 +1,6 @@
 import { Rarity } from '@/types/creatures/Creature';
 import { shuffle } from './ArrayUtils';
+import type { Game } from '@/types/Game';
 
 export interface PoolableItem {
   name: string;
@@ -13,6 +14,7 @@ export class PoolUtils {
     items: ((new () => T) | T)[],
     plane: string,
     rarity?: Rarity | number,
+    game?: Game,
     fallback: string = ''
   ): string {
     const instances: T[] = items.map(item =>
@@ -35,8 +37,8 @@ export class PoolUtils {
     }
 
     return (
-      PoolUtils.getWeightedRandomItem(instances, primaryPool) ??
-      PoolUtils.getWeightedRandomItem(instances, secondaryPool) ??
+      PoolUtils.getWeightedRandomItem(instances, primaryPool, game) ??
+      PoolUtils.getWeightedRandomItem(instances, secondaryPool, game) ??
       fallback
     );
   }
@@ -60,11 +62,12 @@ export class PoolUtils {
 
   private static getWeightedRandomItem<T extends PoolableItem>(
     instances: T[],
-    poolKey: string
+    poolKey: string,
+    game?: Game
   ): string | undefined {
     const rarityMap = new Map<number, T[]>();
     for (const item of instances) {
-      const itemRarity = item.pool[poolKey];
+      const itemRarity = this.getModifiedRarity(item.pool[poolKey], game);
       if (itemRarity !== undefined && Number(itemRarity) > 0) {
         const r = Number(itemRarity);
         if (!rarityMap.has(r)) {
@@ -96,5 +99,17 @@ export class PoolUtils {
 
     const itemsOfRarity = rarityMap.get(selectedRarity) ?? [];
     return shuffle(itemsOfRarity)[0]?.name;
+  }
+
+  private static getModifiedRarity(rarity: Rarity, game?: Game): number {
+    if (!game) return rarity as number;
+    switch (rarity) {
+      case Rarity.COMMON:
+        return Math.max(40 - 3.5 * Math.sqrt(game.floor), 1);
+      case Rarity.RARE:
+        return game.floor < 20 ? 0 : Math.sqrt(.75 * (game.floor - 20));
+      default:
+        return rarity as number;
+    }
   }
 }

@@ -19,15 +19,15 @@ export class ShopUtils {
       if (game.currentEnemies.length) {
         shopContent.creature = choice(game.currentEnemies.filter(e => !buildCreature(e).token));
       } else {
-        shopContent.creature = CreatureUtils.getRandomCreature(game.plane);
+        shopContent.creature = CreatureUtils.getRandomCreature(game.plane, undefined, game);
       }
     }
     if (options.includes('artifact'))
-      shopContent.artifact = ArtifactUtils.getRandomArtifact(game.plane);
+      shopContent.artifact = ArtifactUtils.getRandomArtifact(game.plane, undefined, game);
     if (options.includes('enchantment'))
-      shopContent.enchantment = EnchantmentUtils.getRandomEnchantment(game.plane);
+      shopContent.enchantment = EnchantmentUtils.getRandomEnchantment(game.plane, undefined, game);
     if (options.includes('spell'))
-      shopContent.spell = SpellUtils.getRandomSpell(game.plane);
+      shopContent.spell = SpellUtils.getRandomSpell(game.plane, undefined, game);
 
     if (GameUtils.countEffectActive(game, 'team.better-creature-rewards')) {
       let targetRarity;
@@ -37,7 +37,7 @@ export class ShopUtils {
           targetRarity = Rarity.getHigerRarity(targetRarity);
         }
       }
-      shopContent.creature = CreatureUtils.getRandomCreature(game.plane, targetRarity);
+      shopContent.creature = CreatureUtils.getRandomCreature(game.plane, targetRarity, game);
     }
 
     if (GameUtils.countEffectActive(game, 'team.better-artifact-rewards')) {
@@ -48,7 +48,7 @@ export class ShopUtils {
           targetRarity = Rarity.getHigerRarity(targetRarity);
         }
       }
-      shopContent.artifact = ArtifactUtils.getRandomArtifact(game.plane, targetRarity);
+      shopContent.artifact = ArtifactUtils.getRandomArtifact(game.plane, targetRarity, game);
     }
 
     if (GameUtils.countEffectActive(game, 'team.better-enchantment-rewards')) {
@@ -59,7 +59,7 @@ export class ShopUtils {
           targetRarity = Rarity.getHigerRarity(targetRarity);
         }
       }
-      shopContent.enchantment = EnchantmentUtils.getRandomEnchantment(game.plane, targetRarity);
+      shopContent.enchantment = EnchantmentUtils.getRandomEnchantment(game.plane, targetRarity, game);
     }
 
     if (Object.values(shopContent).filter(v => v).length < 2)

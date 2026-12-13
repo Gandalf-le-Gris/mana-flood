@@ -43,7 +43,7 @@ export class GameUtils {
     if (game.floor % 10 !== 9) {
       game.currentEnemies = Array.from(
         { length: 1 + Number(game.floor % 10 > 2) + Number(game.floor % 10 > 5) },
-        () => CreatureUtils.getRandomCreature(game.plane),
+        () => CreatureUtils.getRandomCreature(game.plane, undefined, game),
       );
     } else {
       const boss = CreatureUtils.getRandomBoss(game.plane);
