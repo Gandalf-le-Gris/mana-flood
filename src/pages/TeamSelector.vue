@@ -73,7 +73,7 @@
         :size="160"
         :cost="creature.cost"
         class="hover-scale"
-        :class="{ grayscale: !creature.unlocked, selected: team.find(c => c?.name === creature.name) }"
+        :class="{ darkened: totalCost + creature.cost > 10, grayscale: !creature.unlocked, selected: team.find(c => c?.name === creature.name) }"
         @click="toggleInTeam(creature)"
       />
     </div>
@@ -312,8 +312,12 @@ function startGame() {
   }
 
   > .grayscale {
-    filter: grayscale(1) brightness(.5);
+    filter: grayscale(1) brightness(.5) !important;
     pointer-events: none;
+  }
+
+  > .darkened:not(.selected) {
+    filter: brightness(.5);
   }
 
   > .selected {

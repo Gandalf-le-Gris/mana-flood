@@ -110,6 +110,36 @@ class AffinityAnthemLowHpEffect extends Effect {
   activeCondition = (game: Game) => game.hp <= GameUtils.getTotalHp(game) * .5;
 }
 
+class AffinityAnthemCreatureColorEffect extends Effect {
+  readonly color: ExtendedColor;
+
+  constructor(color: ExtendedColor) {
+    super();
+    this.id = `shared.affinity-anthem-creature-color-${getColorName(color)}`;
+    this.color = color;
+    this.affinityModifier = Object.fromEntries([
+      [
+        color,
+        [
+          AnthemStrength.NORMAL.value,
+          AnthemStrength.NORMAL.value,
+          AnthemStrength.NORMAL.value,
+        ]
+      ]
+    ]);
+  }
+
+  activeCondition = (game: Game) => game.team
+    .filter(c => c)
+    .map(c => buildCreature(c!))
+    .filter(c => {
+      this.color === 'C'
+        ? !c.colors.length
+        : c.colors.includes(this.color)
+    })
+    .length >= 3;
+}
+
 class TraxosEffect extends Effect {
   id = 'team.traxos-affinity';
   affinityModifier = { C: [20, 0, 0] as [number, number, number] };
@@ -262,6 +292,13 @@ export const affinityAnthemEffects = {
   affinityAnthemConditionalLowHpGreen: new AffinityAnthemLowHpEffect('G'),
   affinityAnthemConditionalLowHpColorless: new AffinityAnthemLowHpEffect('C'),
   affinityAnthemConditionalLowHpAll: new AffinityAnthemLowHpEffect(),
+
+  affinityAnthemConditionalCreatureColorWhite: new AffinityAnthemCreatureColorEffect('W'),
+  affinityAnthemConditionalCreatureColorBlue: new AffinityAnthemCreatureColorEffect('U'),
+  affinityAnthemConditionalCreatureColorBlack: new AffinityAnthemCreatureColorEffect('B'),
+  affinityAnthemConditionalCreatureColorRed: new AffinityAnthemCreatureColorEffect('R'),
+  affinityAnthemConditionalCreatureColorGreen: new AffinityAnthemCreatureColorEffect('G'),
+  affinityAnthemConditionalCreatureColorColorless: new AffinityAnthemCreatureColorEffect('C'),
 
   //Unique
   traxos: new TraxosEffect(),

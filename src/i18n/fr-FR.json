@@ -113,7 +113,22 @@
       "hallar": "Hallar",
       "marwyn": "Marwyn",
       "freyalise": "Freyalise",
-      "shalai": "Shalaï"
+      "shalai": "Shalaï",
+      "cultivator-drone": "Drone cultivateur",
+      "murk-strider": "Enjambeur des eaux troubles",
+      "emrakul-s-hatcher": "Couveur d'Emrakul",
+      "hope-ender-coatl": "Coatl exterminateur d'espoir",
+      "glaring-fleshraker": "Ratisse-chair scrutateur",
+      "it-that-heralds-the-end": "Lui-qui-annonce-la-fin",
+      "breaker-of-armies": "Briseur d'armées",
+      "desolation-twin": "Jumeau de désolation",
+      "decimator-of-the-provinces": "Décimateur des provinces",
+      "it-that-betrays": "Lui-qui-trahit",
+      "sire-of-seven-deaths": "Père des Sept morts",
+      "emrakul": "Emrakul",
+      "kozilek": "Kozilek",
+      "herald-of-kozilek": "Héraut de Kozilek",
+      "ulamog": "Ulamog"
     }
   },
   "artifacts": {
@@ -154,7 +169,11 @@
       "braidwood-cup": "Coupe de Bois Natté",
       "wooden-sphere": "Sphère de bois",
       "zuran-orb": "Orbe zuranienne",
-      "staff-of-titania": "Bâton de Titania"
+      "staff-of-titania": "Bâton de Titania",
+      "idol-of-false-gods": "Idole de faux dieux",
+      "idol-of-oblivion": "Idole de l'oubli",
+      "dreamstone-hedron": "Hèdron pierre de rêve",
+      "forsaken-monument": "Monument abandonné"
     }
   },
   "enchantments": {
@@ -188,7 +207,11 @@
       "regeneration": "Régénération",
       "blanchwood-armor": "Armure de boisblanc",
       "enchantress-s-presence": "Présence de l'enchanteresse",
-      "overgrowth": "Luxuriance"
+      "overgrowth": "Luxuriance",
+      "awakening-zone": "Zone d'éveil",
+      "from-beyond": "Aux portes de l'au-delà",
+      "kozilek-s-unsealing": "Descellement de Kozilek",
+      "echoes-of-eternity": "Échos d'éternité"
     }
   },
   "spells": {
@@ -227,7 +250,11 @@
       "tromp-the-domains": "Fouler les domaines",
       "crop-rotation": "Assolement",
       "elvish-fury": "Fureur elfique",
-      "awaken-the-woods": "Éveil des bois"
+      "awaken-the-woods": "Éveil des bois",
+      "kozilek-s-command": "Commandement de Kozilek",
+      "calamity-of-the-titans": "Calamité des titans",
+      "all-is-dust": "Tout n'est que poussière",
+      "desecrate-reality": "Profanation de réalité"
     }
   },
   "planes": {
@@ -242,7 +269,8 @@
       "shiv": "Shiv",
       "llanowar": "Llanowar",
       "ravnica": "Ravnica",
-      "zendikar": "Zendikar"
+      "zendikar": "Zendikar",
+      "blind-eternities": "Éternités aveugles"
     }
   },
   "effects": {
@@ -442,6 +470,12 @@
       "affinity-anthem-low-hp-green": "Augmente l'affinité au vert de toute l'équipe de 7 tant que les PV sont inférieurs à 50%.",
       "affinity-anthem-low-hp-colorless": "Augmente l'affinité à l'incolore de toute l'équipe de 7 tant que les PV sont inférieurs à 50%.",
       "affinity-anthem-low-hp-all": "Augmente toutes les affinités de toute l'équipe de 2 tant que les PV sont inférieurs à 50%.",
+      "affinity-anthem-creature-color-white": "Augmente l'affinité au blanc de toute l'équipe de 7 tant qu'elle comporte au moins 3 créatures blanches.'.",
+      "affinity-anthem-creature-color-blue": "Augmente l'affinité au bleu de toute l'équipe de 7 tant qu'elle comporte au moins 3 créatures bleues.",
+      "affinity-anthem-creature-color-black": "Augmente l'affinité au noir de toute l'équipe de 7 tant qu'elle comporte au moins 3 créatures noires.",
+      "affinity-anthem-creature-color-red": "Augmente l'affinité au rouge de toute l'équipe de 7 tant qu'elle comporte au moins 3 créatures rouges.",
+      "affinity-anthem-creature-color-green": "Augmente l'affinité au vert de toute l'équipe de 7 tant qu'elle comporte au moins 3 créatures vertes.",
+      "affinity-anthem-creature-color-colorless": "Augmente l'affinité à l'incolore de toute l'équipe de 7 tant qu'elle comporte au moins 3 créatures incolores.",
       "minor-delay": "Ralentit les ennemis communs de 1 tour au début du combat.",
       "delay": "Ralentit la plupart des enenmis de 1 tour au début du combat.",
       "major-delay": "Ralentit les ennemis non-boss de 1 tour au début du combat.",
@@ -466,8 +500,18 @@
       "battle-start-minor-damage": "Au début du combat, inflige des dégâts équivalents à 10% des PV actuels de l'équipe.",
       "battle-start-damage": "Au début du combat, inflige des dégâts équivalents à 20% des PV actuels de l'équipe.",
       "battle-start-major-damage": "Au début du combat, inflige des dégâts équivalents à 30% des PV actuels de l'équipe.",
-      "firebreathing": "Lorsque des orbes rouges sont associés, inflige 25 dégâts.",
-      "major-firebreathing": "Lorsque des orbes rouges sont associés, inflige 50 dégâts.",
+      "firebreathing-white": "Lorsque des orbes blancs sont associés, inflige 25 dégâts.",
+      "firebreathing-blue": "Lorsque des orbes bleus sont associés, inflige 25 dégâts.",
+      "firebreathing-black": "Lorsque des orbes noirs sont associés, inflige 25 dégâts.",
+      "firebreathing-red": "Lorsque des orbes rouges sont associés, inflige 25 dégâts.",
+      "firebreathing-green": "Lorsque des orbes verts sont associés, inflige 25 dégâts.",
+      "firebreathing-colorless": "Lorsque des orbes incolores sont associés, inflige 25 dégâts.",
+      "major-firebreathing-white": "Lorsque des orbes blancs sont associés, inflige 50 dégâts.",
+      "major-firebreathing-blue": "Lorsque des orbes bleus sont associés, inflige 50 dégâts.",
+      "major-firebreathing-black": "Lorsque des orbes noirs sont associés, inflige 50 dégâts.",
+      "major-firebreathing-red": "Lorsque des orbes rouges sont associés, inflige 50 dégâts.",
+      "major-firebreathing-green": "Lorsque des orbes verts sont associés, inflige 50 dégâts.",
+      "major-firebreathing-colorless": "Lorsque des orbes incolores sont associés, inflige 50 dégâts.",
       "minor-damage-shield": "Les dégâts reçus ne peuvent pas excéder 50% des PV maximaux.",
       "damage-shield": "Les dégâts reçus ne peuvent pas excéder 30% des PV maximaux.",
       "major-damage-shield": "Les dégâts reçus ne peuvent pas excéder 10% des PV maximaux.",
@@ -484,6 +528,12 @@
       "battle-end-random-artifact-recharge": "À la fin du combat, réduit le temps de recharge d'un artefact aléatoire de 1 tour.",
       "battle-end-creature-recharge": "À la fin du combat, réduit le temps de recharge de la créature de sa colonne de 1 tour.",
       "battle-end-artifact-recharge": "À la fin du combat, réduit le temps de recharge de l'artefact de sa colonne de 1 tour.",
+      "battle-end-white-creature-recharge": "À la fin du combat, réduit le temps de recharge des créatures blanches de 1 tour.",
+      "battle-end-blue-creature-recharge": "À la fin du combat, réduit le temps de recharge des créatures bleues de 1 tour.",
+      "battle-end-black-creature-recharge": "À la fin du combat, réduit le temps de recharge des créatures noires de 1 tour.",
+      "battle-end-red-creature-recharge": "À la fin du combat, réduit le temps de recharge des créatures rouges de 1 tour.",
+      "battle-end-green-creature-recharge": "À la fin du combat, réduit le temps de recharge des créatures vertes de 1 tour.",
+      "battle-end-colorless-creature-recharge": "À la fin du combat, réduit le temps de recharge des créatures incolores de 1 tour.",
       "attacked-random-creature-recharge": "Quand vous subissez une attaque, réduit le temps de recharge d'une créature aléatoire de 1 tour.",
       "attacked-random-artifact-recharge": "Quand vous subissez une attaque, réduit le temps de recharge d'un artefact aléatoire de 1 tour.",
       "attacked-creature-recharge": "Quand vous subissez une attaque, réduit le temps de recharge de la créature de sa colonne de 1 tour.",
@@ -507,6 +557,7 @@
       "extra-rerolls": "Confère une relance supplémentaire aux étages impairs et augmente la limite de relances de 5.",
       "turn-end-regenerate-team": "À la fin de chaque tour, restaure 3% des PV de l'équipe.",
       "match-heal": "Lorsque des orbes blancs sont associés, restaure 2 fois ce nombre de PV.",
+      "match-damage": "Lorsque des orbes sont associés, inflige 100% de dégâts rouges ou incolores, selon sa meilleure affinité.",
       "offensive-heal": "Lorsque vous récupérez des PV, inflige moitié moins de dégâts.",
       "offensive-overheal": "Lorsque vous récupérez des PV au delà du maximum, inflige autant de dégâts.",
       "lifelink-white": "10% des dégâts blancs infligés sont convertis en PV.",
@@ -541,7 +592,14 @@
       "battle-start-major-damage": "Au début du combat, inflige 50 dégâts.",
       "firebreathing": "Lorsque des orbes rouges sont associés, inflige 200% de dégâts rouges.",
       "major-firebreathing": "Lorsque des orbes rouges sont associés, inflige 400% de dégâts rouges.",
-      "enchantment-firebreathing": "Lorsque des orbes rouges sont associés, la créature la plus forte de l'équipe inflige 200% de dégâts rouges."
+      "enchantment-firebreathing": "Lorsque des orbes rouges sont associés, la créature la plus forte de l'équipe inflige 200% de dégâts rouges.",
+      "damage-amplification-white": "Augmente de 20% tous les dégâts blancs subis par les ennemis.",
+      "damage-amplification-blue": "Augmente de 20% tous les dégâts bleus subis par les ennemis.",
+      "damage-amplification-black": "Augmente de 20% tous les dégâts noirs subis par les ennemis.",
+      "damage-amplification-red": "Augmente de 20% tous les dégâts rouges subis par les ennemis.",
+      "damage-amplification-green": "Augmente de 20% tous les dégâts verts subis par les ennemis.",
+      "damage-amplification-colorless": "Augmente de 20% tous les dégâts incolores subis par les ennemis.",
+      "eldrazi-emergence": "Lorsqu'au moins 15 orbes incolores sont associés, se détruit pour remplacer la créature de sa colonne par un Jumeau de désolation."
     }
   },
   "abilities": {
@@ -605,6 +663,12 @@
       "major-destruction-any": "Destruction majeure",
       "major-destruction-adaptive": "Destruction majeure : adaptation",
       "major-destruction-smart": "Destruction majeure : manamorphose",
+      "full-destruction-white": "Destruction totale : blanc",
+      "full-destruction-blue": "Destruction totale : bleu",
+      "full-destruction-black": "Destruction totale : noir",
+      "full-destruction-red": "Destruction totale : rouge",
+      "full-destruction-green": "Destruction totale : vert",
+      "full-destruction-colorless": "Destruction totale : incolore",
       "minor-healing": "Soin mineur",
       "healing": "Soin",
       "major-healing": "Soin majeur",
@@ -632,6 +696,7 @@
       "major-damage": "Attaque majeure",
       "damage-domain": "Frappe chromatique",
       "damage-firebreathing": "Souffle enflammé",
+      "damage-stampede": "Ruée",
       "immolating-gyre": "Spirale immolatrice",
       "minor-sacrifice-damage": "Attaque risquée",
       "sacrifice-damage": "Assaut frontal",
@@ -653,6 +718,7 @@
       "assassination": "Assassinat",
       "execution": "Exécution",
       "prismatic-ending": "Fin prismatique",
+      "all-is-dust": "Tout n'est que poussière",
       "destruction-conversion-white": "Façonnage : blanc",
       "destruction-conversion-blue": "Façonnage : bleu",
       "destruction-conversion-black": "Façonnage : noir",
@@ -678,7 +744,10 @@
       "tribute-to-urborg": "Hommage à Urborg",
       "elvish-fury": "Fureur elfique",
       "seismic-shift": "Bouleversement sismique",
-      "awaken-the-woods": "Éveil des bois"
+      "awaken-the-woods": "Éveil des bois",
+      "duplication": "Duplication",
+      "mind-control": "Contrôle mental",
+      "desecrate-reality": "Profanation de réalité"
     },
     "description": {
       "minor-convert-white": "Convertit 3 orbes aléatoires en orbes blancs.",
@@ -740,6 +809,12 @@
       "major-destruction-any": "Détruit 15 orbes aléatoires.",
       "major-destruction-adaptive": "Détruit 15 orbes aléatoires d'une couleur différente de celle définie par sa colonne : blanc, bleu, noir, rouge, vert (de gauche à droite).",
       "major-destruction-smart": "Détruit 15 orbes aléatoires d'une couleur différente de celle la plus adaptée à l'équipe.",
+      "full-destruction-white": "Détruit tous les orbes non-blancs.",
+      "full-destruction-blue": "Détruit tous les orbes non-bleus.",
+      "full-destruction-black": "Détruit tous les orbes non-noirs.",
+      "full-destruction-red": "Détruit tous les orbes non-rouges.",
+      "full-destruction-green": "Détruit tous les orbes non-verts.",
+      "full-destruction-colorless": "Détruit tous les orbes non-incolores.",
       "minor-healing": "Restaure 100 PV.",
       "healing": "Restaure 200 PV.",
       "major-healing": "Restaure 300 PV.",
@@ -767,6 +842,7 @@
       "major-damage": "Inflige 150 dégâts.",
       "damage-domain": "Inflige 30 dégâts pour chaque couleur représentée par au moins 4 orbes.",
       "damage-firebreathing": "La créature la plus forte de l'équipe inflige 1000% de dégâts rouges.",
+      "damage-stampede": "Chaque créature de l'équipe inflige 200% de dégâts verts ou incolores, selon sa meilleure affinité.",
       "immolating-gyre": "Inflige 100 dégâts à tous les ennemis et détruit 3 orbes rouges. Recommence tant qu'il y a des orbes rouges.",
       "minor-sacrifice-damage": "Inflige 100 dégâts au prix de 50 PV.",
       "sacrifice-damage": "Inflige 200 dégâts au prix de 75 PV.",
@@ -789,6 +865,7 @@
       "assassination": "Exécute un ennemi non-boss.",
       "execution": "Exécute un ennemi.",
       "prismatic-ending": "Exécute un ennemi commun. S'il y a au moins 4 orbes de chaque couleur, exécute un ennemi non-boss à la place.",
+      "all-is-dust": "Exécute un ennemi non-boss. S'il y a moins de 10 orbes incolores, vous perdez 100 PV.",
       "destruction-conversion-white": "Détruit 8 orbes non-blancs, puis convertit 3 orbes aléatoires en orbes blancs.",
       "destruction-conversion-blue": "Détruit 8 orbes non-bleus, puis convertit 3 orbes aléatoires en orbes bleus.",
       "destruction-conversion-black": "Détruit 8 orbes non-noirs, puis convertit 3 orbes aléatoires en orbes noirs.",
@@ -814,7 +891,10 @@
       "tribute-to-urborg": "Exécute un ennemi commun. S'il y a au moins 15 orbes noirs, exécute un ennemi non-boss à la place.",
       "elvish-fury": "Exécute un ennemi commun. Si l'affinité totale au vert de l'équipe est supérieure ou égale à 50, exécute un ennemi non-boss à la place.",
       "seismic-shift": "Détruit 10 orbes aléatoires non-rouges. Recommence jusqu'à ce qu'il y ait au moins 10 orbes rouges.",
-      "awaken-the-woods": "Convertit 15 orbes aléatoires en orbes verts, puis inflige 15 dégâts verts à tous les ennemis par orbe vert."
+      "awaken-the-woods": "Convertit 15 orbes aléatoires en orbes verts, puis inflige 15 dégâts verts à tous les ennemis par orbe vert.",
+      "duplication": "S'il n'y a pas d'autre créature de même nom qu'elle-même, remplace la créature à sa gauche par une copie d'elle-même.",
+      "mind-control": "Chaque ennemi s'inflige des blessures égales à sa force.",
+      "desecrate-reality": "Exécute un ennemi non-boss. Détruit 5 orbes aléatoires non-incolores. Convertit 5 orbes aléatoires en orbes incolores. Réduit le temps de recharge des créatures incolores de 2 tours."
     }
   },
   "results": {

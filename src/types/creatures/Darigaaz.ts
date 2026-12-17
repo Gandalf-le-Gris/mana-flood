@@ -26,7 +26,7 @@ export class Darigaaz extends Creature {
     'shiv': Rarity.BOSS,
   };
 
-  enemyEffects = [firebreathingEffects.enemy.major, turnEndConversionEffects.majorRedConversion];
+  enemyEffects = [firebreathingEffects.enemy.major.R, turnEndConversionEffects.majorRedConversion];
   teamEffects = [firebreathingEffects.team.major, affinityAnthemEffects.minorAffinityAnthemTeamRed];
   activatedAbility = conversionEffects.majorRedConversion;
 }

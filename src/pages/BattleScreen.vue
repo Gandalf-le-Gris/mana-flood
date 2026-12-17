@@ -97,7 +97,6 @@ import { useUnlockStore } from '@/stores/unlocksStore';
 import type { BattleContext, HealAmount } from '@/types/BattleContext';
 import type { ExtendedColor } from '@/types/Color';
 import type { Rarity } from '@/types/creatures/Creature';
-import { Effect } from '@/types/effects/Effect';
 import { EffectTrigger } from '@/types/effects/EffectTrigger';
 import { Game } from '@/types/Game';
 import { buildPlane } from '@/types/planes/planes';
@@ -282,7 +281,10 @@ function openShop() {
 async function commitFloor() {
   shopOpen.value = false;
   isBattleEnding.value = false;
-  if (game.floor % 10 !== 0) {
+  if (game.floor % 10 !== 0 || game.floor % 100 === 90) {
+    if (game.floor % 100 === 90) {
+      game.plane = 'blind-eternities';
+    }
     await GameUtils.nextFloor(game);
     useGameStore().saveGame();
     useUnlockStore().persist();

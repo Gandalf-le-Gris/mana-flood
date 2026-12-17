@@ -1,12 +1,15 @@
 import { AdamantWill } from './AdamantWill';
+import { AllIsDust } from './AllIsDust';
 import { AncestralRecall } from './AncestralRecall';
 import { AwakenTheWoods } from './AwakenTheWoods';
 import { BlessedLight } from './BlessedLight';
 import { CabalRitual } from './CabalRitual';
+import { CalamityOfTheTitans } from './CalamityOfTheTitans';
 import { CropRotation } from './CropRotation';
 import { DarkBargain } from './DarkBargain';
 import { DarkRitual } from './DarkRitual';
 import { Decimate } from './Decimate';
+import { DesecrateReality } from './DesecrateReality';
 import { ElvishFury } from './ElvishFury';
 import { FerventStrike } from './FerventStrike';
 import { FranticSearch } from './FranticSearch';
@@ -15,6 +18,7 @@ import { GoForTheThroat } from './GoForTheThroat';
 import { HealingSalve } from './HealingSalve';
 import { ImmolatingGyre } from './ImmolatingGyre';
 import { JointExploration } from './JointExploration';
+import { KozileksCommand } from './KozileksCommand';
 import { LightningBolt } from './LightningBolt';
 import { Miscast } from './Miscast';
 import { NaturesLore } from './NaturesLore';
@@ -68,6 +72,10 @@ export const spells: typeof Spell[] = [
   CropRotation,
   ElvishFury,
   AwakenTheWoods,
+  KozileksCommand,
+  CalamityOfTheTitans,
+  AllIsDust,
+  DesecrateReality,
 ];
 
 export function buildSpell(spell: string | Spell): Spell {

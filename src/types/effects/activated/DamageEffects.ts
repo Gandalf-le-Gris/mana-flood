@@ -46,11 +46,33 @@ class DomainDamageEffect extends ActivatedEffect {
 
 class FirebreathingDamageEffect extends ActivatedEffect {
   id = 'damage-firebreathing';
-  cooldown = 6;
+  cooldown = 5;
   async execute(context: BattleContext): Promise<boolean> {
     const damages = context.game.team.map((c, i) => c ? CreatureUtils.getDamage(buildCreature(c), 'R', 1, i, context.game) : 0);
     const damage = Math.round(10 * Math.max(...damages));
     await context.damageEnemy(damage, 'R');
+    return true;
+  }
+}
+
+class StampedeDamageEffect extends ActivatedEffect {
+  id = 'damage-stampede';
+  cooldown = 5;
+  async execute(context: BattleContext): Promise<boolean> {
+    for (let i = 0; i < context.game.team.length; i++) {
+      const creature = context.game.team[i] ? buildCreature(context.game.team[i]!) : null;
+      if (creature) {
+        const damages = {
+          G: CreatureUtils.getDamage(creature, 'G', 1, i, context.game),
+          C: CreatureUtils.getDamage(creature, 'C', 1, i, context.game),
+        };
+        if (damages.G > damages.C) {
+          await context.damageEnemy(Math.round(2 * damages.G), 'G');
+        } else {
+          await context.damageEnemy(Math.round(2 * damages.C), 'C');
+        }
+      }
+    }
     return true;
   }
 }
@@ -73,5 +95,6 @@ export const damageEffects = {
   majorDamage: new DamageEffect(DamageStrength.MAJOR),
   domainDamage: new DomainDamageEffect(),
   firebreathingDamage: new FirebreathingDamageEffect(),
+  stampedeDamage: new StampedeDamageEffect(),
   immolatingGyre: new ImmolatingGyreEffect(),
 }

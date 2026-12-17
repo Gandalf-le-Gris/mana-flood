@@ -115,11 +115,11 @@ async function dealDamageToEnemy(damage: number, color: ExtendedColor, targetInd
     }
 
     const enemyHp: number = CreatureUtils.getEnemyHp(enemy, game);
-    if (damage > enemyHp * .1 && enemy.enemyEffects.find(e => e.id === 'enemy.major-damage-shield}'))
+    if (damage > enemyHp * .1 && enemy.enemyEffects.find(e => e.id === 'enemy.major-damage-shield'))
       return Math.floor(enemyHp * .1);
-    else if (damage > enemyHp * .3 && enemy.enemyEffects.find(e => e.id === 'enemy.damage-shield}'))
+    else if (damage > enemyHp * .3 && enemy.enemyEffects.find(e => e.id === 'enemy.damage-shield'))
       return Math.floor(enemyHp * .3);
-    else if (damage > enemyHp * .5 && enemy.enemyEffects.find(e => e.id === 'enemy.minor-damage-shield}'))
+    else if (damage > enemyHp * .5 && enemy.enemyEffects.find(e => e.id === 'enemy.minor-damage-shield'))
       return Math.floor(enemyHp * .5);
     return damage;
   }

@@ -1,4 +1,5 @@
 import { ArcaneFlight } from './ArcaneFlight';
+import { AwakeningZone } from './AwakeningZone';
 import { BlanchwoodArmor } from './BlanchwoodArmor';
 import { CausticTar } from './CausticTar';
 import { Confiscate } from './Confiscate';
@@ -6,13 +7,16 @@ import { DemonicLore } from './DemonicLore';
 import { DemonicVigor } from './DemonicVigor';
 import { DivineSacrament } from "./DivineSacrament";
 import { Dub } from "./Dub";
+import { EchoesOfEternity } from './EchoesOfEternity';
 import type { Enchantment } from "./Enchantment";
 import { EnchantresssPresence } from './EnchantresssPresence';
 import { FertileGround } from './FertileGround';
+import { FromBeyond } from './FromBeyond';
 import { GhituFirebreathing } from './GhituFirebreathing';
 import { GlasswingGrace } from "./GlasswingGrace";
 import { GoblinOriflamme } from './GoblinOriflamme';
 import { Hammerhand } from './Hammerhand';
+import { KozileksUnsealing } from './KozileksUnsealing';
 import { ManaCannons } from './ManaCannons';
 import { MirarisWake } from "./MirarisWake";
 import { OneWithTheMultiverse } from './OneWithTheMultiverse';
@@ -59,6 +63,10 @@ export const enchantments: typeof Enchantment[] = [
   BlanchwoodArmor,
   EnchantresssPresence,
   Overgrowth,
+  AwakeningZone,
+  FromBeyond,
+  KozileksUnsealing,
+  EchoesOfEternity,
 ];
 
 export function buildEnchantment(enchantment: string | Enchantment): Enchantment {

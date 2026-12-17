@@ -24,7 +24,7 @@ export class ShivanDragon extends Creature {
     'shiv': Rarity.RARE,
   };
 
-  enemyEffects = [firebreathingEffects.enemy.major];
+  enemyEffects = [firebreathingEffects.enemy.major.R];
   teamEffects = [firebreathingEffects.team.major];
   activatedAbility = destructionEffects.majorRedDestruction;
 }

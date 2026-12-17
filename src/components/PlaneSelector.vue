@@ -79,7 +79,13 @@ function getOptions(): Plane[] {
     let p: Plane;
     do {
       p = new (choice(planes))();
-    } while (res.find(plane => plane.name === p.name) || leadsTo.includes(p.name) || game.plane === p.name || p.name === 'meditation-realm');
+    } while (
+      res.find(plane => plane.name === p.name)
+      || leadsTo.includes(p.name)
+      || game.plane === p.name
+      || p.name === 'meditation-realm'
+      || p.name === 'blind-eternities'
+    );
     return p;
   }
 }

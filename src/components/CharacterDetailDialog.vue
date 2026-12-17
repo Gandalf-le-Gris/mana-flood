@@ -35,7 +35,7 @@
                 v-if="!character.colors.length"
                 icon="mtg:C"
                 size="xs"
-                class="mt-1 ml-1"
+                class="mt-1"
               />
               <template v-else-if="character.colors.length < 5">
                 <v-icon
@@ -58,7 +58,7 @@
               <v-icon
                 icon="mdi-heart"
                 size="xs"
-                class="mt-1"
+                class="mt-1 ml-1"
                 color="pink-lighten-1"
               />
             </h1>

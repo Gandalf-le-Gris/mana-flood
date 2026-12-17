@@ -24,7 +24,7 @@ export class DragonWhelp extends Creature {
     'shiv': Rarity.UNCOMMON,
   };
 
-  enemyEffects = [firebreathingEffects.enemy.normal];
+  enemyEffects = [firebreathingEffects.enemy.normal.R];
   teamEffects = [firebreathingEffects.team.normal];
   activatedAbility = destructionEffects.redDestruction;
 }

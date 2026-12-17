@@ -7,32 +7,44 @@ import { Barrin } from './Barrin';
 import { Belzenlok } from './Belzenlok';
 import { BenalishHonorGuard } from './BenalishHonorGuard';
 import { BenalishMarshal } from './BenalishMarshal';
+import { BreakerOfArmies } from './BreakerOfArmies';
 import { CabalEvangel } from './CabalEvangel';
 import { CabalPaladin } from './CabalPaladin';
 import { CityscapeLeveler } from './CityscapeLeveler';
 import { CombatThresher } from './CombatThresher';
 import type { Creature } from "./Creature";
+import { CultivatorDrone } from './CultivatorDrone';
 import { DanithaCapashen } from './DanithaCapashen';
 import { Darigaaz } from './Darigaaz';
+import { DecimatorOfTheProvinces } from './DecimatorOfTheProvinces';
+import { DesolationTwin } from './DesolationTwin';
 import { DragonWhelp } from './DragonWhelp';
 import { DrudgeSentinel } from './DrudgeSentinel';
+import { Emrakul } from './Emrakul';
+import { EmrakulsHatcher } from './EmrakulsHatcher';
 import { Ertai } from './Ertai';
 import { Feldon } from './Feldon';
 import { FirefistAdept } from './FirefistAdept';
 import { ForgefireAutomaton } from './ForgefireAutomaton';
 import { Freyalise } from './Freyalise';
 import { GhituJourneymage } from './GhituJourneymage';
+import { GlaringFleshraker } from './GlaringFleshraker';
 import { GoblinPicker } from './GoblinPicker';
 import { GrizzlyBears } from './GrizzlyBears';
 import { GuardianOfNewBenalia } from './GuardianOfNewBenalia';
 import { Hallar } from './Hallar';
 import { HeavyweightDemolisher } from './HeavyweightDemolisher';
+import { HeraldOfKozilek } from './HeraldOfKozilek';
+import { HopeEnderCoatl } from './HopeEnderCoatl';
+import { ItThatBetrays } from './ItThatBetrays';
+import { ItThatHeraldsTheEnd } from './ItThatHeraldsTheEnd';
 import { Jhoira } from './Jhoira';
 import { Juggernaut } from './Juggernaut';
 import { Kaervek } from './Kaervek';
 import { Karnstruct } from './Karnstruct';
 import { KavuClimber } from './KavuClimber';
 import { KnightOfNewBenalia } from './KnightOfNewBenalia';
+import { Kozilek } from './Kozilek';
 import { LlanowarElves } from "./LlanowarElves";
 import { LlanowarLoamspeaker } from './LlanowarLoamspeaker';
 import { LlanowarTribe } from './LlanowarTribe';
@@ -43,6 +55,7 @@ import { LyraDawnbringer } from './LyraDawnbringer';
 import { Marwyn } from './Marwyn';
 import { Mishra } from './Mishra';
 import { Muldrotha } from './Muldrotha';
+import { MurkStrider } from './MurkStrider';
 import { PeregrineDrake } from './PeregrineDrake';
 import { PerennialBehemoth } from './PerennialBehemoth';
 import { ProdigalSorcerer } from './ProdigalSorcerer';
@@ -53,6 +66,7 @@ import { Serra } from './Serra';
 import { SerraAngel } from './SerraAngel';
 import { Shalai } from './Shalai';
 import { ShivanDragon } from './ShivanDragon';
+import { SireOfSevenDeaths } from './SireOfSevenDeaths';
 import { SkirkProspector } from "./SkirkProspector";
 import { Soldier } from './Soldier';
 import { SpotterThopter } from './SpotterThopter';
@@ -66,6 +80,7 @@ import { TolarianScholar } from './TolarianScholar';
 import { Tormod } from './Tormod';
 import { TorstenVonUrsus } from './TorstenVonUrsus';
 import { Traxos } from './Traxos';
+import { Ulamog } from './Ulamog';
 import { UndeadGladiator } from './UndeadGladiator';
 import { UniversalAutomaton } from './UniversalAutomaton';
 import { UrborgDrake } from './UrborgDrake';
@@ -153,6 +168,21 @@ export const creatures: typeof Creature[] = [
   Marwyn,
   Freyalise,
   Shalai,
+  CultivatorDrone,
+  MurkStrider,
+  EmrakulsHatcher,
+  HopeEnderCoatl,
+  GlaringFleshraker,
+  ItThatHeraldsTheEnd,
+  BreakerOfArmies,
+  DesolationTwin,
+  DecimatorOfTheProvinces,
+  ItThatBetrays,
+  SireOfSevenDeaths,
+  Emrakul,
+  Kozilek,
+  HeraldOfKozilek,
+  Ulamog,
 ];
 
 export function buildCreature(creature: string | Creature): Creature {

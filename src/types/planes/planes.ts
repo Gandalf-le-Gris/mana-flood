@@ -1,3 +1,4 @@
+import { BlindEternities } from './BlindEternities';
 import { Dominaria } from "./Dominaria";
 import { Llanowar } from './Llanowar';
 import { MeditationRealm } from './MeditationRealm';
@@ -22,6 +23,8 @@ export const planes: typeof Plane[] = [
   Ravnica,
 
   Zendikar,
+
+  BlindEternities,
 ];
 
 export function buildPlane(plane: string | Plane): Plane {

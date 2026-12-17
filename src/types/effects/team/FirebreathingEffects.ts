@@ -4,6 +4,7 @@ import { CreatureUtils } from '@/utils/CreatureUtils';
 import type { EventParams } from '@/utils/GameUtils';
 import { Effect } from '../Effect';
 import { EffectTrigger } from '../EffectTrigger';
+import { getColorName, type ExtendedColor } from '@/types/Color';
 
 class FirebreathingStrength {
   readonly name: string = '';
@@ -50,15 +51,17 @@ class EnemyFirebreathingEffect extends Effect {
   trigger = EffectTrigger.MATCH;
 
   readonly strength: FirebreathingStrength;
+  readonly color: ExtendedColor;
 
-  constructor(strength: FirebreathingStrength) {
+  constructor(strength: FirebreathingStrength, color: ExtendedColor) {
     super();
-    this.id = `enemy.${strength.name}`;
+    this.id = `enemy.${strength.name}-${getColorName(color)}`;
     this.strength = strength;
+    this.color = color;
   }
 
-  effect = async (context: BattleContext, { match, sourceIndex }: EventParams) => {
-    if (match?.color === 'R') {
+  effect = async (context: BattleContext, { match }: EventParams) => {
+    if (match?.color === this.color) {
       await context.damageTeam(this.strength.enemyValue);
     }
   };
@@ -70,8 +73,22 @@ export const firebreathingEffects = {
     major: new TeamFirebreathingEffect(FirebreathingStrength.MAJOR),
   },
   enemy: {
-    normal: new EnemyFirebreathingEffect(FirebreathingStrength.NORMAL),
-    major: new EnemyFirebreathingEffect(FirebreathingStrength.MAJOR),
+    normal: {
+      W: new EnemyFirebreathingEffect(FirebreathingStrength.NORMAL, 'W'),
+      U: new EnemyFirebreathingEffect(FirebreathingStrength.NORMAL, 'U'),
+      B: new EnemyFirebreathingEffect(FirebreathingStrength.NORMAL, 'B'),
+      R: new EnemyFirebreathingEffect(FirebreathingStrength.NORMAL, 'R'),
+      G: new EnemyFirebreathingEffect(FirebreathingStrength.NORMAL, 'G'),
+      C: new EnemyFirebreathingEffect(FirebreathingStrength.NORMAL, 'C'),
+    },
+    major: {
+      W: new EnemyFirebreathingEffect(FirebreathingStrength.MAJOR, 'W'),
+      U: new EnemyFirebreathingEffect(FirebreathingStrength.MAJOR, 'U'),
+      B: new EnemyFirebreathingEffect(FirebreathingStrength.MAJOR, 'B'),
+      R: new EnemyFirebreathingEffect(FirebreathingStrength.MAJOR, 'R'),
+      G: new EnemyFirebreathingEffect(FirebreathingStrength.MAJOR, 'G'),
+      C: new EnemyFirebreathingEffect(FirebreathingStrength.MAJOR, 'C'),
+    },
   },
   enchantment: new EnchantmentFirebreathingEffect(),
 }

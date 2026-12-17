@@ -1,4 +1,4 @@
-import type { ExtendedColor } from "@/types/Color";
+import { getColorName, type ExtendedColor } from "@/types/Color";
 import type { Game } from '@/types/Game';
 import { buildArtifact } from '@/types/artifacts/artifacts';
 import { Creature, Rarity } from "@/types/creatures/Creature";
@@ -24,7 +24,8 @@ export class CreatureUtils {
     const flatness = 5;
     let affinityModifier = this.getEffectiveAffinities(creature, index, game)[color] ?? 0;
     affinityModifier = affinityModifier / flatness + flatness * Math.log(affinityModifier / flatness + 1);
-    return Math.round(creature.damageModifier * affinityModifier * size);
+    let amplifier = 1 + .2 * GameUtils.countEffectActive(game, `team.damage-amplification-${getColorName(color)}`);
+    return Math.round(creature.damageModifier * affinityModifier * size * amplifier);
   }
 
   static getEnemyHp(creature: Creature, game?: Game) {
@@ -40,7 +41,7 @@ export class CreatureUtils {
     return Math.round(attacker.damageModifier
       * Creature.baseDamage
       * (attacker.speed - .2) / 2
-      * 1.02 ** ((game?.floor ?? 1) - 1)
+      * 1.01 ** ((game?.floor ?? 1) - 1)
       * (1 + .3 * Number(this.isBoss(attacker, game?.plane)))
       * (1 - .2 * Number(attacker.token))
       * (1 - .1 * (game?.currentEnemies.map(buildCreature).filter(c => c.token).length ?? 0) * Number(this.isBoss(attacker, game?.plane)))

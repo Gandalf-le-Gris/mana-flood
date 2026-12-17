@@ -1,3 +1,4 @@
+import { eldraziEmergenceEffect } from '../effects/shared/EldraziEmergenceEffect';
 import { AdaptiveOmnitool } from "./AdaptiveOmnitool";
 import type { Artifact } from "./Artifact";
 import { BarrinsCodex } from './BarrinsCodex';
@@ -7,10 +8,14 @@ import { BraidwoodCup } from './BraidwoodCup';
 import { CharcoalDiamond } from './CharcoalDiamond';
 import { ChromaticStar } from './ChromaticStar';
 import { CursedTotem } from './CursedTotem';
+import { DreamstoneHedron } from './DreamstoneHedron';
 import { FireDiamond } from './FireDiamond';
+import { ForsakenMonument } from './ForsakenMonument';
 import { GildedLotus } from './GildedLotus';
 import { GoblinFirebomb } from './GoblinFirebomb';
 import { HerosHeirloom } from "./HerosHeirloom";
+import { IdolOfFalseGods } from './IdolOfFalseGods';
+import { IdolOfOblivion } from './IdolOfOblivion';
 import { JoustingLance } from "./JoustingLance";
 import { LotusBlossom } from './LotusBlossom';
 import { MarbleDiamond } from './MarbleDiamond';
@@ -73,6 +78,10 @@ export const artifacts: typeof Artifact[] = [
   WoodenSphere,
   ZuranOrb,
   StaffOfTitania,
+  IdolOfFalseGods,
+  IdolOfOblivion,
+  DreamstoneHedron,
+  ForsakenMonument,
 ];
 
 export function buildArtifact(artifact: string | Artifact): Artifact {

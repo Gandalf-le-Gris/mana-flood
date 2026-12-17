@@ -3,6 +3,7 @@ import { Rarity } from '@/types/creatures/Creature';
 import { CreatureUtils } from '@/utils/CreatureUtils';
 import { OrbUtils } from "@/utils/OrbUtils";
 import { ActivatedEffect } from "./ActivatedEffect";
+import type { Game } from '@/types/Game';
 
 class ExecuteStrength {
   readonly value: Rarity = Rarity.COMMON;
@@ -57,6 +58,21 @@ class ElvishFuryEffect extends ActivatedEffect {
   }
 }
 
+class AllIsDustEffect extends ActivatedEffect {
+  id = 'all-is-dust';
+  cooldown = 15;
+  async execute(context: BattleContext): Promise<boolean> {
+    await context.executeEnemy(Rarity.RARE);
+    if (OrbUtils.countColor(context.game, 'C') < 10) {
+      await context.damageTeam(100);
+    }
+    return true;
+  }
+  condition = (game: Game) => {
+    return game.hp > 100 || OrbUtils.countColor(game, 'C') >= 10;
+  }
+}
+
 export const executionEffects = {
   murder: new ExecutionEffect(ExecuteStrength.MINOR),
   assassination: new ExecutionEffect(ExecuteStrength.NORMAL),
@@ -64,4 +80,5 @@ export const executionEffects = {
   prismaticEnding: new PrismaticEndingEffect(),
   tributeToUrborg: new TributeToUrborgEffect(),
   elvishFury: new ElvishFuryEffect(),
+  allIsDust: new AllIsDustEffect(),
 }

@@ -2,6 +2,8 @@ import { extendedColors, type ExtendedColor } from "@/types/Color";
 import type { Game } from "@/types/Game";
 
 export class OrbUtils {
+  static BOARD_SIZE: number = 30;
+
   static countColor(game: Game, color: ExtendedColor): number {
     return game.orbs.filter(o => o.color === color).length;
   }

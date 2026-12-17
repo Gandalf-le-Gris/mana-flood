@@ -3,6 +3,8 @@ import { Effect } from '../Effect';
 import { EffectTrigger } from '../EffectTrigger';
 import { choiceWithPredicate } from '@/utils/ArrayUtils';
 import type { EventParams } from '@/utils/GameUtils';
+import { getColorName, type ExtendedColor } from '@/types/Color';
+import { buildCreature } from '@/types/creatures/creatures';
 
 class BattleEndRandomCreatureRechargeEffect extends Effect {
   trigger = EffectTrigger.BATTLE_END;
@@ -52,9 +54,39 @@ class BattleEndArtifactRechargeEffect extends Effect {
   }
 }
 
+class BattleEndColoredCreatureRechargeEffect extends Effect {
+  trigger = EffectTrigger.BATTLE_END;
+
+  readonly color: ExtendedColor;
+
+  constructor(color: ExtendedColor) {
+    super();
+    this.id = `team.battle-end-${getColorName(color)}-creature-recharge`;
+    this.color = color;
+  }
+
+  effect = async (context: BattleContext) => {
+    for (let i = 0; i < context.game.team.length; i++) {
+      const creature = context.game.team[i] ? buildCreature(context.game.team[i]!) : null;
+      if (
+        (this.color === 'C' && !creature?.colors.length || creature?.colors.includes(this.color as 'W'))
+        && context.game.cooldowns[i]
+      ) {
+        await context.rechargeCreature(i, 1);
+      }
+    }
+  }
+}
+
 export const battleEndRechargeEffects = {
   randomCreatureRecharge: new BattleEndRandomCreatureRechargeEffect(),
   randomArtifactRecharge: new BattleEndRandomArtifactRechargeEffect(),
   creatureRecharge: new BattleEndCreatureRechargeEffect(),
   artifactRecharge: new BattleEndArtifactRechargeEffect(),
+  whiteCreatureRecharge: new BattleEndColoredCreatureRechargeEffect('W'),
+  blueCreatureRecharge: new BattleEndColoredCreatureRechargeEffect('U'),
+  blackCreatureRecharge: new BattleEndColoredCreatureRechargeEffect('B'),
+  redCreatureRecharge: new BattleEndColoredCreatureRechargeEffect('R'),
+  greenCreatureRecharge: new BattleEndColoredCreatureRechargeEffect('G'),
+  colorlessCreatureRecharge: new BattleEndColoredCreatureRechargeEffect('C'),
 }

@@ -12,7 +12,7 @@ class DestructionStrength {
 
   static MINOR: DestructionStrength = { value: 5, name: 'minor-destruction', cooldown: 3 };
   static NORMAL: DestructionStrength = { value: 10, name: 'destruction', cooldown: 5 };
-  static MAJOR: DestructionStrength = { value: 15, name: 'major-destruction', cooldown: 7 };
+  static MAJOR: DestructionStrength = { value: 15, name: 'major-destruction', cooldown: 6 };
 }
 
 class DestructionEffect extends ActivatedEffect {
@@ -75,6 +75,21 @@ class SmartDestructionEffect extends ActivatedEffect {
   }
 }
 
+class FullDestructionEffect extends ActivatedEffect {
+  readonly color: ExtendedColor;
+  readonly cooldown = 7;
+
+  constructor(color: ExtendedColor) {
+    super();
+    this.id = `full-destruction-${color ? getColorName(color) : 'any'}`;
+    this.color = color;
+  }
+
+  async execute(context: BattleContext): Promise<boolean> {
+    return await context.destroyOrbs(OrbUtils.BOARD_SIZE - OrbUtils.countColor(context.game, this.color), this.color);
+  }
+}
+
 class SeismicShiftEffect extends ActivatedEffect {
   id = 'seismic-shift';
   cooldown = 15;
@@ -114,5 +129,11 @@ export const destructionEffects = {
   majorDestruction: new DestructionEffect(undefined, DestructionStrength.MAJOR),
   majorAdaptiveDestruction: new AdaptiveDestructionEffect(DestructionStrength.MAJOR),
   majorSmartDestruction: new SmartDestructionEffect(DestructionStrength.MAJOR),
+  fullWhiteDestruction: new FullDestructionEffect('W'),
+  fullBlueDestruction: new FullDestructionEffect('U'),
+  fullBlackDestruction: new FullDestructionEffect('B'),
+  fullRedDestruction: new FullDestructionEffect('R'),
+  fullGreenDestruction: new FullDestructionEffect('G'),
+  fullColorlessDestruction: new FullDestructionEffect('C'),
   seismicShift: new SeismicShiftEffect(),
 }
