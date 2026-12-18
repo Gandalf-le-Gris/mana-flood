@@ -22,7 +22,7 @@ export const planes: typeof Plane[] = [
 
   Ravnica,
 
-  Zendikar,
+  // Zendikar,
 
   BlindEternities,
 ];

@@ -128,7 +128,13 @@
       "emrakul": "Emrakul",
       "kozilek": "Kozilek",
       "herald-of-kozilek": "Héraut de Kozilek",
-      "ulamog": "Ulamog"
+      "ulamog": "Ulamog",
+      "prismite": "Prismite",
+      "fencing-ace": "As de l'escrime",
+      "humongulus": "Monstrocule",
+      "burglar-rat": "Rat cambrioleur",
+      "dagger-caster": "Lanceuse de dagues",
+      "birds-of-paradise": "Oiseaux de paradis"
     }
   },
   "artifacts": {
@@ -479,7 +485,8 @@
       "minor-delay": "Ralentit les ennemis communs de 1 tour au début du combat.",
       "delay": "Ralentit la plupart des enenmis de 1 tour au début du combat.",
       "major-delay": "Ralentit les ennemis non-boss de 1 tour au début du combat.",
-      "artifact-destruction": "Lorsqu'un artefact est activé, détruit 5 orbes aléatoires non-rouges."
+      "artifact-destruction": "Lorsqu'un artefact est activé, détruit 5 orbes aléatoires non-rouges.",
+      "battle-start-shuffle": "Au début du combat, mélange les orbes."
     },
     "enemy": {
       "artifact-lock": "Les capacités des artefacts ne peuvent pas être activées.",

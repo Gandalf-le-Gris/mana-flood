@@ -7,13 +7,16 @@ import { Barrin } from './Barrin';
 import { Belzenlok } from './Belzenlok';
 import { BenalishHonorGuard } from './BenalishHonorGuard';
 import { BenalishMarshal } from './BenalishMarshal';
+import { BirdsOfParadise } from './BirdsOfParadise';
 import { BreakerOfArmies } from './BreakerOfArmies';
+import { BurglarRat } from './BurglarRat';
 import { CabalEvangel } from './CabalEvangel';
 import { CabalPaladin } from './CabalPaladin';
 import { CityscapeLeveler } from './CityscapeLeveler';
 import { CombatThresher } from './CombatThresher';
 import type { Creature } from "./Creature";
 import { CultivatorDrone } from './CultivatorDrone';
+import { DaggerCaster } from './DaggerCaster';
 import { DanithaCapashen } from './DanithaCapashen';
 import { Darigaaz } from './Darigaaz';
 import { DecimatorOfTheProvinces } from './DecimatorOfTheProvinces';
@@ -24,6 +27,7 @@ import { Emrakul } from './Emrakul';
 import { EmrakulsHatcher } from './EmrakulsHatcher';
 import { Ertai } from './Ertai';
 import { Feldon } from './Feldon';
+import { FencingAce } from './FencingAce';
 import { FirefistAdept } from './FirefistAdept';
 import { ForgefireAutomaton } from './ForgefireAutomaton';
 import { Freyalise } from './Freyalise';
@@ -36,6 +40,7 @@ import { Hallar } from './Hallar';
 import { HeavyweightDemolisher } from './HeavyweightDemolisher';
 import { HeraldOfKozilek } from './HeraldOfKozilek';
 import { HopeEnderCoatl } from './HopeEnderCoatl';
+import { Humongulus } from './Humongulus';
 import { ItThatBetrays } from './ItThatBetrays';
 import { ItThatHeraldsTheEnd } from './ItThatHeraldsTheEnd';
 import { Jhoira } from './Jhoira';
@@ -58,6 +63,7 @@ import { Muldrotha } from './Muldrotha';
 import { MurkStrider } from './MurkStrider';
 import { PeregrineDrake } from './PeregrineDrake';
 import { PerennialBehemoth } from './PerennialBehemoth';
+import { Prismite } from './Prismite';
 import { ProdigalSorcerer } from './ProdigalSorcerer';
 import { PyromanticPilgrim } from './PyromanticPilgrim';
 import { SageOfLatNam } from './SageOfLatNam';
@@ -183,6 +189,12 @@ export const creatures: typeof Creature[] = [
   Kozilek,
   HeraldOfKozilek,
   Ulamog,
+  Prismite,
+  FencingAce,
+  Humongulus,
+  BurglarRat,
+  DaggerCaster,
+  BirdsOfParadise,
 ];
 
 export function buildCreature(creature: string | Creature): Creature {

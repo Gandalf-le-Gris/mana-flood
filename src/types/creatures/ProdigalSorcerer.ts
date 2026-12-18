@@ -15,7 +15,7 @@ export class ProdigalSorcerer extends Creature {
     W: 0,
     U: 10,
     B: 0,
-    R: 3,
+    R: 2,
     G: 0,
     C: 0,
   };
