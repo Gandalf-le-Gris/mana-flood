@@ -67,7 +67,7 @@ export class PoolUtils {
   ): string | undefined {
     const rarityMap = new Map<number, T[]>();
     for (const item of instances) {
-      const itemRarity = this.getModifiedRarity(item.pool[poolKey], game);
+      const itemRarity = Math.floor(this.getModifiedRarity(item.pool[poolKey], game));
       if (itemRarity !== undefined && Number(itemRarity) > 0) {
         const r = Number(itemRarity);
         if (!rarityMap.has(r)) {
@@ -105,7 +105,9 @@ export class PoolUtils {
     if (!game) return rarity as number;
     switch (rarity) {
       case Rarity.COMMON:
-        return Math.max(40 - 3.5 * Math.sqrt(game.floor), 1);
+        return Math.max(25 - 3 * Math.sqrt(game.floor / 3), 5);
+      case Rarity.UNCOMMON:
+        return 5 + Math.log(game.floor);
       case Rarity.RARE:
         return game.floor < 20 ? 0 : Math.sqrt(.75 * (game.floor - 20));
       default:

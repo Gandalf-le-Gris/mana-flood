@@ -21,9 +21,9 @@ export class CreatureUtils {
   }
 
   static getDamage(creature: Creature, color: ExtendedColor, size: number, index: number, game: Game) {
-    const flatness = 5;
+    const flatness = 15;
     let affinityModifier = this.getEffectiveAffinities(creature, index, game)[color] ?? 0;
-    affinityModifier = affinityModifier / flatness + flatness * Math.log(affinityModifier / flatness + 1);
+    affinityModifier = flatness * Math.asinh(affinityModifier / flatness);
     let amplifier = 1 + .2 * GameUtils.countEffectActive(game, `team.damage-amplification-${getColorName(color)}`);
     return Math.round(creature.damageModifier * affinityModifier * size * amplifier);
   }
